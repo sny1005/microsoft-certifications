@@ -22,18 +22,24 @@ Learning path units are high-level and repetitive; the meat is in their linked r
 
 `materials/` holds one distilled-but-faithful markdown per module: `study-guide.md`, `learning-path.md`, `01-*.md` … `11-*.md`. Objectives, decision tables, limits, and reference URLs preserved. **Write lessons from these files; never re-fetch Microsoft Learn unless the cache looks stale or a gap is found.**
 
-## Lesson sequence (tentative)
+## Lesson sequence — content complete 2026-08-17 (lessons 0001–0012 = all 11 modules; M8 spread across 0009–0012; M3 U14 folded into lesson 0012; M3 U16/U17 deferred to spaced review)
 
 1. ✅ 0001 Platform decision ladder (Plan)
 2. ✅ 0002 Requirements & grounding data (Plan; M2) — +AI-103: retrieval/indexing
-3. ✅ 0003 AI strategy: CAF ↔ agent lifecycle, AI CoE, roles, multi-agent orchestration patterns (Plan; M3) — +AI-103: orchestrated multi-agent. Note: M3 U14 (regional compliance) deferred → fold into lesson 12; U16/U17 (multi-D365 design, prompt training) unplaced — candidates for review lessons.
+3. ✅ 0003 AI strategy: CAF ↔ agent lifecycle, AI CoE, roles, multi-agent orchestration patterns (Plan; M3) — +AI-103: orchestrated multi-agent
 4. ✅ 0004 ROI/TCO + build-buy-extend + model router + SLM/custom-model economics (Plan; M4 + M3 U9/U11) — +AI-103: model choice, quotas/cost
 5. ✅ 0005 Copilot Studio core: anatomy, orchestration modes, knowledge, topics, NLU/CLU/generative, reasoning modes, prompt actions, agent flows (Design; M5/M6) — +AI-103: CLU, prompt framework
 6. ✅ 0006 D365 CX Copilot: business terms, customization, connectors, contact center, voice/IVR (Design; M5 + M6 U7 voice) — +AI-103: speech solutions, OBO/managed identity
 7. ✅ 0007 Extensibility: custom models, 4 layers, M365 declarative agents, MCP, Computer Use, Teams/SharePoint agents (Design; M6) — +AI-103: tool schemas, fine-tuning paths
-8. Prebuilt agents: D365 CS agent types, F&O plugins/knowledge, Copilot for Sales/Service (Design; M7)
-9. Monitoring, telemetry, tuning (Deploy; M8)
-10. Testing AI solutions (Deploy; M9)
-11. ALM: data, agents, models, D365 (Deploy; M10)
-12. Security, governance, RAI, residency, audit trails (Deploy; M11 + M3 U14)
-13+. Spaced review sessions mixing domains; interleave earlier topics.
+8. ✅ 0008 Prebuilt agents: D365 CS agent types, F&O plugins/knowledge, Copilot for Sales/Service, AI hub/AI Builder (Design; M7)
+9. ✅ 0009 Monitoring, telemetry, tuning (Deploy; M8)
+10. ✅ 0010 Testing AI solutions (Deploy; M9)
+11. ✅ 0011 ALM: data, agents, models, D365 (Deploy; M10)
+12. ✅ 0012 Security, governance, RAI, residency, audit trails (Deploy; M11 + M3 U14)
+13. Spaced review sessions mixing domains; interleave earlier topics (M3 U16/U17: multi-D365 design + prompt-training fold in here).
+
+## Quiz-page convention (2026-08-17)
+
+- One quiz page per module: `quizzes/quiz-NN.html`, 8 scenario questions each, click-to-answer with live tally (quiz.js scoring), answer key + two task boxes at the end. quiz-06 covers lessons 0006+0007 together.
+- Quiz questions verified against materials/quiz-research/* (16 Learn pages; several facts sharper than the module caches — Copilot Agent Kit rename, implied-success Resolved, severity 0–7, Provisioned Utilization 429, DLP tenant-wide enforcement, API-key-not-for-MCP).
+- Next exam-prep move: take the official practice assessment (RESOURCES.md), then spaced review targeting missed skills.
