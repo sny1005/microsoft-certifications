@@ -36,6 +36,14 @@
 
 <p><strong>5. Single agent before multi-agent.</strong> Go multi-agent only when you cross security/compliance boundaries, have multiple owning teams, or a roadmap spanning 3–5+ functions. Persona switching and better retrieval solve many "multi-agent" needs more cheaply.</p>
 
+<h2>Finding prebuilt-agent use cases (Episode 4's scan)</h2>
+
+<p>Before choosing a rung, generate the candidate list. Scan the organization through four lenses: <strong>where do people waste time searching for information; which steps are bogged down with manual review; what questions keep hitting support teams; which tasks follow a predictable pattern?</strong> Then map need → capability: slow document searches → <em>retrieval</em>; repetitive writing → <em>summarization and generation</em>; recurring policy questions → <em>knowledge Q&amp;A</em>; daily-update assembly → <em>synthesis</em>. Each blueprint states <strong>business need → agent actions → expected outcome</strong> (named examples: HR policy assistant; operations daily-summary assistant; travel guidance assistant). Feasibility test — four yeses and prebuilt wins: <strong>(1)</strong> is the data actually in Microsoft 365? <strong>(2)</strong> does it fit a conversational interaction? <strong>(3)</strong> can you avoid complex multi-agent orchestration? <strong>(4)</strong> are users OK with retrieval-based answers rather than deep reasoning?</p>
+
+<h2>Solution rules and constraints — the pyramid</h2>
+
+<p>Whatever rung you pick, guardrails stack in three layers, designed <strong>bottom-up</strong>: the <strong>base</strong> is environment, governance, and operations (Copilot Studio stays inside the M365 tenant boundary; Foundry needs VNet/private endpoints; separate dev/test/prod; allow-listed external domains; SLOs with health monitoring and rollback); the <strong>middle</strong> is data and tool constraints (minimum necessary data, mask sensitive fields, curated sources, memory policy, restrict cross-department access, audit every tool invocation); the <strong>top</strong> is behavioral rules — explicit contracts for what the agent may and may not do ("may summarize, must never execute financial transactions"), with bias checks, source citations, and a human in the loop for high-impact decisions. Golden rule: define <strong>one set of organizational rules</strong>, then adapt it per platform — Copilot Studio gives platform-enforced governance (simpler); Foundry gives architect-led governance (flexible, more work). [<a href="https://learn.microsoft.com/en-us/training/modules/design-overall-ai-strategy-business-solutions/6-define-solution-rules-constraints-building-ai-components">source</a>]</p>
+
 <div class="recall">
 <span class="boxlabel">Recall before you continue</span>
 Close this tab's scroll position in your mind. From memory: name the five rungs in order, and state the SaaS-first principle in one sentence. Then check yourself against the table above.
@@ -122,7 +130,7 @@ Anything unclear — a quiz answer you disagree with, a rung boundary that feels
 </div>
 
 <footer>
-AB-100 study workspace · Lesson 0001 · Glossary: <a href="../reference/glossary.html">agentic platform terms</a> · Next: <a href="../lessons/0002-grounding-data-ai-ready-estate.html">lesson 0002 grounding data</a>
+AB-100 study workspace · Lesson 0001 · Glossary: <a href="../reference/glossary.html">agentic platform terms</a> · Prev: <a href="../lessons/0000-foundations-architect-role-ai-ecosystem.html">lesson 0000 foundations</a> · Next: <a href="../lessons/0002-grounding-data-ai-ready-estate.html">lesson 0002 grounding data</a>
 </footer>
 
 <script src="../assets/quiz.js"></script>

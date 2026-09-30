@@ -26,6 +26,12 @@
 <tr><td>Agent lifecycle (CAF)</td><td>Plan agents → Govern &amp; secure agents → Build agents → Operate agents; maps onto CAF phases.</td></tr>
 <tr><td>AI CoE</td><td>AI Center of Excellence; owns strategy, governance, standards, intake/prioritization, skilling. Evolves centralized → hybrid → advisory.</td></tr>
 <tr><td>Power Platform WAF</td><td>Well-Architected Framework pillars for low-code: Reliability, Security, Operational Excellence, Performance Efficiency, Experience Optimization.</td></tr>
+<tr><td>Generative page</td><td>Power Apps model-driven app surface: a plain-language description generates page layout, data connections, and UI structure from Dataverse; escalate to code-first (JS handlers, PCF controls) only for precision/compliance needs.</td></tr>
+<tr><td>Agent feed</td><td>The intelligence layer inside an app: monitors context, surfaces insights and anomaly notifications, recommends next best actions in real time; the page owns structure, the feed owns intelligence.</td></tr>
+<tr><td>Model card</td><td>Documented metrics, constraints, and recommended usage boundaries for a model version — "the model's resume"; a required custom-model ALM artifact.</td></tr>
+<tr><td>Grounding data gateway</td><td>Policy enforcement point between consumers (users/agents) and role-aligned data partitions (finance, HR, product, documentation); enforces connection-level authorization, query filtering, DLP/labels on all stores, and region-aligned retrieval.</td></tr>
+<tr><td>Graceful degradation</td><td>Human-AI collaboration design: when AI confidence is low at any step, the workflow hands off to a human without losing context or adding delay.</td></tr>
+<tr><td>Highest-classification rule</td><td>When an agent pulls from multiple data sources, its response should surface the highest sensitivity classification among them.</td></tr>
 </table>
 
 <h2>Agent anatomy (Copilot Studio)</h2>
@@ -53,6 +59,8 @@
 <tr><td>Site context</td><td>SharePoint agent behavior: the agent automatically knows its host site, treats it as primary grounding, and adapts to its structure.</td></tr>
 <tr><td>Deep reasoning</td><td>Copilot Studio reasoning mode (preview) for multi-step, constraint-heavy tasks; slower and costlier than standard.</td></tr>
 <tr><td>Standard reasoning</td><td>Copilot Studio's default reasoning mode: fast, low-compute responses for high-volume, simple tasks; contrast deep reasoning.</td></tr>
+<tr><td>Behavior pattern (five)</td><td>Behavior-design checklist: step-by-step reasoning, validation prompting, context reuse, intent routing, behavioral guardrails — combine all five for reliable, safe agents.</td></tr>
+<tr><td>Conversation booster</td><td>D365 customer-experience AI asset type in ALM scope (alongside routing/context rules and system messages); versioned and promoted with the solution.</td></tr>
 </table>
 
 <h2>Dynamics 365 customer experience</h2>

@@ -2,6 +2,10 @@
 
 ## Knowledge
 
+- [Official AB-100 course video series (YouTube playlist)](https://www.youtube.com/playlist?list=PLWkuMDqdJEw4)
+  The recorded official course "Architecting agentic AI business solutions" (AB-100T00) presented by Georgia Kalyva, Microsoft Lead Technical Trainer — 16 videos: course preview + 15 sessions mapping 1:1 to the AB-100 skills-measured sections (intro → requirements → AI strategy ×2 → costs/benefits → AI agents ×2 → extensibility → prebuilt agents → monitoring → testing → ALM → responsible AI → closing). Verified 2026-01-10. Use for: presenter-level framing, decision-tree emphasis, and the course-only numeric checkpoints now folded into the `materials/*.md` caches ("Course-video checkpoints" sections). Full transcripts + extraction notes live in `review-workspace/`.
+- [AB-100T00: Architecting agentic AI business solutions (course page)](https://www.globalknowledge.com/en-eg/courses/microsoft/data/m-ab100/p/langen)
+  The instructor-led course the video series records; useful to confirm the official module structure and audience/prereq framing.
 - [Study guide for Exam AB-100 — Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100)
   The authoritative skills-measured list (updated 2026-07-22). Use for: scoping every lesson; checking domain weights (Plan 25–30%, Design 25–30%, Deploy 40–45%).
 - [Learning path: Architect AI solutions for business productivity — Microsoft Learn](https://learn.microsoft.com/en-us/training/paths/architect-agentic-ai-business-solutions/)

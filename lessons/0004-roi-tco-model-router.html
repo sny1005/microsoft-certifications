@@ -98,6 +98,11 @@
 
 <p>Three traps to internalize: dividing minutes by 60 <em>before</em> multiplying by runs (order doesn't change the result, but forgetting the ÷60 entirely inflates benefits 60× — an instant sanity check); computing ROI on <em>gross</em> benefit ($486k ÷ $300k = 162%) instead of net; and reporting payback against gross monthly benefit while quietly ignoring run costs in years 2+. [<a href="https://learn.microsoft.com/en-us/training/modules/evaluate-costs-benefits-ai-powered-business-solution/">source</a>]</p>
 
+<div class="recall">
+<span class="boxlabel">Official course video — checkpoint numbers</span>
+From the official AB-100 course video (Episode 6, Georgia Kalyva): organizations routinely <strong>underestimate AI project costs by more than 10%, many by over 25%</strong>; budget <strong>20–30% of initial development cost annually</strong> for ongoing operations; expect to replace deployed models in <strong>18–24 months</strong> (design for portability); legacy-system integration runs <strong>25–35% over projection</strong>; <strong>data preparation consumes 60–80% of initial project timelines</strong> (most underestimated driver — change management is the most skipped); plan operational-cost scenarios for <strong>2× and 5× current volume</strong> and size infrastructure for <strong>peak load with burst capacity</strong>. On the router: six routing criteria (task type, complexity, cost, latency, domain specificity, <strong>safety &amp; compliance</strong>), complexity tiers simple→SLM / moderate→fine-tuned / complex→LLM, and complexity-based routing cutting inference cost <strong>30–60%</strong>; the router supports third-party and open-source models, and its governance (model add/remove rights, cost thresholds, baselines, RAI compliance) is established <strong>before</strong> deployment.
+</div>
+
 <h3>Sensitivity bands — because every input is a guess</h3>
 
 <p>Adoption, minutes saved, and labor rates are estimates, so a single-point ROI is false precision. Present <strong>three bands — optimistic, expected, conservative</strong> — varying adoption rate, minutes saved, labor rates, and rework effects. Holding the triage example's other inputs constant and flexing adoption alone:</p>

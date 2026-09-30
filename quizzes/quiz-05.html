@@ -9,9 +9,9 @@
 <body>
 
 <h1>Module 5 quiz</h1>
-<p class="subtitle">Design AI agents · covers <a href="../lessons/0005-copilot-studio-orchestration-knowledge.html">lesson 0005</a> — orchestration modes, topics, knowledge, agent flows, prompt actions, and PP WAF</p>
+<p class="subtitle">Design AI agents · covers <a href="../lessons/0005-copilot-studio-orchestration-knowledge.html">lesson 0005</a> — orchestration modes, topics, knowledge, agent flows, prompt actions, generative pages &amp; agent feeds, PP WAF, and success criteria</p>
 
-<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+<p>Ten questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
 
 <div id="quiz-score"></div>
 
@@ -87,6 +87,24 @@
   <p class="why">Event triggers — including schedules — must be explicitly authorized, their payloads carry data/instructions/context into the run, and they affect billing. Authorization applies to system triggers too, and the billing rides Copilot message capacity, not Power Automate.</p>
 </div>
 
+<div class="quiz-q" data-answer="b">
+  <p class="q">9. A maker types "create a customer overview page showing recent orders, open cases, and satisfaction score" into a model-driven app, and the page's layout, data connections, and UI are generated. Which surface produced this?</p>
+  <button class="opt" data-key="a">An agent feed embedded in the app's intelligence layer</button>
+  <button class="opt" data-key="b">A generative page in the model-driven app</button>
+  <button class="opt" data-key="c">A Copilot Studio agent flow</button>
+  <button class="opt" data-key="d">A code-first PCF control authored in Visual Studio Code</button>
+  <p class="why">Generative pages turn a plain-language description into layout, data connections, and UI structure on Dataverse data in model-driven apps. An agent feed is the app's intelligence layer (insights, next-best actions) — it monitors context rather than generating pages. Agent flows automate tasks; PCF controls are the code-first path you escalate to when generative pages can't meet precision, custom-UI, integration, performance, or compliance requirements.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">10. Which set matches the five success-criteria categories for an AI business solution?</p>
+  <button class="opt" data-key="a">Latency, throughput, cost, adoption, sentiment</button>
+  <button class="opt" data-key="b">Scope, schedule, budget, quality, risk</button>
+  <button class="opt" data-key="c">Accuracy, precision, recall, F1, drift</button>
+  <button class="opt" data-key="d">Business value, operational efficiency, user experience, quality &amp; accuracy, risk &amp; compliance</button>
+  <p class="why">Success criteria span business value (e.g., 40% processing-time cut), operational efficiency (30% fewer manual tasks), user experience (20% faster completion), quality &amp; accuracy (≥85% AI accuracy), and risk &amp; compliance (100% reviewed before deployment). Options (a) and (c) are metric vocabularies, (b) is project management — none is the exam's five-category list. Unclear success criteria are the #1 named cause of AI-solution failure.</p>
+</div>
+
 <div class="task">
 <span class="boxlabel">Take it further</span>
 <p><strong>A.</strong> Write the NLU/CLU/generative decision table from memory — for each mode: what it does best, and one scenario. Then check against lesson 0005's table: standard NLU (structured commands, regulated determinism), CLU (varied phrasing, bounded topics, multilingual), generative (unpredictable input, grounding, reasoning, multi-turn).</p>
@@ -95,7 +113,7 @@
 
 <div class="key">
 <span class="boxlabel">Answer key</span>
-<p>1-b · 2-c · 3-d · 4-a · 5-b · 6-c · 7-a · 8-d — one point each; 7+ is ready for module 6.</p>
+<p>1-b · 2-c · 3-d · 4-a · 5-b · 6-c · 7-a · 8-d · 9-b · 10-d — one point each; 8+ is ready for module 6.</p>
 </div>
 
 <footer>

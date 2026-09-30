@@ -30,9 +30,9 @@
 </details>
 </div>
 
-<h2>Warmup: where agents help</h2>
+<h2>Where agents help — and where they don't</h2>
 
-<p>Microsoft frames agent value in three buckets. Keep this light — it's context, not the lesson. [<a href="https://learn.microsoft.com/en-us/training/modules/business-value-microsoft-copilot-solutions/3-explore-copilot-experiences">source</a>]</p>
+<p>Microsoft frames agent value in three buckets — and Episode 3 of the course spends most of its runtime on the judgment that goes with them, so learn it as a decision, not a context slide. [<a href="https://learn.microsoft.com/en-us/training/modules/business-value-microsoft-copilot-solutions/3-explore-copilot-experiences">source</a>]</p>
 
 <table>
   <tr><th>Bucket</th><th>Examples</th><th>Typical surface</th></tr>
@@ -41,7 +41,11 @@
   <tr><td><strong>Decision-making</strong></td><td>Scenario recommendations, risk identification via patterns, context summaries, knowledge-backed recommendations</td><td>Copilot + org knowledge</td></tr>
 </table>
 
-<p>The best-practice filter for all three: start from a business outcome, automate repetitive work (not critical thinking), apply Responsible AI principles, monitor performance, train the teams. [<a href="https://learn.microsoft.com/en-us/training/modules/business-value-microsoft-copilot-solutions/3-explore-copilot-experiences">source</a>]</p>
+<p><strong>The agent-vs-automation test</strong> (the course video's driving question): <em>"does this task require adaptive behavior, or is it purely deterministic?"</em> Agents shine where <strong>inputs are unstructured and steps require judgment</strong>; a deterministic, rule-shaped process is a job for simpler automation (Power Automate), not an agent. The five core components of any AI agent — plan each deliberately: <strong>the generative AI model (the reasoning engine), clear instructions defining scope and boundaries, retrieval for grounding data, actions that let the agent do things, and memory for continuity across interactions</strong>.</p>
+
+<p><strong>Analytics agents earn their complexity only when</strong>: users need ad hoc analysis prebuilt dashboards can't cover, data literacy varies across the user base, or multiple sources must be correlated on the fly — otherwise the dashboards you already have win. <strong>Decision-making agents need the most guardrails</strong>, and the course names exactly three boundaries: <strong>decision boundaries</strong> (what the agent may decide autonomously vs. what requires human approval), <strong>confidence thresholds</strong> (below a certainty level, escalate — e.g., a reconciliation agent auto-resolves high-confidence matches and routes low-confidence ones to human review), and <strong>audit requirements</strong> (how decisions are logged for review and compliance). "Wrong decisions from agents have direct business impact — these guardrails are non-negotiable."</p>
+
+<p>The best-practice filter for all three buckets: start from a business outcome, automate repetitive work (not critical thinking — humans stay in the loop for judgment calls), apply Responsible AI principles, monitor performance, train the teams. [<a href="https://learn.microsoft.com/en-us/training/modules/business-value-microsoft-copilot-solutions/3-explore-copilot-experiences">source</a>]</p>
 
 <h2>The five grounding dimensions</h2>
 
