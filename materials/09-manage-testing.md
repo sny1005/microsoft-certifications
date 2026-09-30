@@ -1,52 +1,44 @@
-# Module 9: Manage testing and optimization of AI solutions (8 units)
+# Module 9: Manage testing of AI-powered business solutions
 
-Source: https://learn.microsoft.com/en-us/training/modules/manage-testing-optimization-ai-solutions/
+Source: https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/ (8 units)
+Learning stage: Guiding the journey (Deploy domain)
 
-Objectives: system-level AI testing; agent behavior/scenario validation; test plans; testing tools; quality metrics; regression testing.
+## Message
+An AI solution must be validated for accuracy before release and re-validated during development — that's exactly what testing does, and Copilot Studio provides the tooling to keep it honest. Perfection at first pass is not achievable; testing is how the design earns confidence, and the goal is harm prevention, not zero-error promises.
 
-## U2 Recommend processes for testing AI solutions (4 min)
-- Goal: validate accuracy, consistency, safety, governance across diverse inputs/scenarios.
-- Elements: **Test data** (controlled, representative, synthetic where needed; multiple personas/scenarios); **Input quality checks** (incomplete/conflicting/malicious/ambiguous inputs — stability, safety, graceful degradation); **Output validation** (accuracy, relevance, format, tone); **Human oversight** (HITL checkpoints, approval gates, human validation of outputs); **Transparency & traceability** (log inputs/decisions/actions/versions; test records auditable); **Safety & ethics** (misuse tests, bias/unsafe outputs, RAI policy adherence).
-- Ref: microsoft.com/en-us/ai/responsible-ai.
+## Purpose
+Give a testing strategy for agents (conversational agents as the focal example) covering form and function with continuous evaluation. Core skills:
 
-## U3 Recommend testing tools for AI agents (6 min)
-- Foundry evaluation: pre-built agents — **Agent Evaluators** (task navigation, intent resolution, tool invocation, groundedness, safety); custom agents — **evaluation pipelines** (standard/custom evaluators), red-teaming, simulation (adversarial/edge-case), tracing + Azure Monitor, load testing, integration/pipeline checks, benchmarking vs alternative models, data drift detection.
-- Copilot Studio / Power Platform agents: conversation simulation + **test canvas**; **Conversation KPI** test cases; **AI Evaluations** (accuracy, relevance, groundedness, safety); test plans/scenario suites; **Copilot Studio Kit** (automation of regression/validation tasks).
-- Additional: browser-based agent test interfaces; environment/ALM testing.
-- Selection criteria: agent type (conversational/task/autonomous); lifecycle stage; risk profile; governance needs; automation scale.
-- Tool matrix: Simulation → Foundry simulation / test canvas; Prompt & behavior → Evaluations / AI Evaluations / test plans; Regression → Copilot Studio Kit / pipelines; Safety → red-teaming / guardrail testing; Performance/load → load testing; Logging/tracing → tracing, Monitor / transcript analysis.
-- Refs: /azure/ai-foundry/concepts/evaluation-approach-gen-ai; /microsoft-copilot-studio/test-power-virtual-agents-bots (test canvas); conversation-kpi-test-cases; manage-evals-overview; /microsoft-copilot-studio/guidance/kit-overview (Copilot Studio Kit).
+- Classify what to test across the agent's surface: what users see (chat-client interactions, per-topic failures, conversation-flow defects) and what only ops sees (data and analytics: conversation transcripts in Dataverse, latency/ops metrics).
+- Conversational agent validation: bench topics (baseline object flows: sub-topic orchestration, slot filling, trigger phrases), conversation flows, agent flows, prompt actions — evolve through insight-driven design.
+- Effectiveness testing: navigation and disambiguation quality, relevance, accuracy benchmarks (accuracy vs safety; precision/recall trade-offs), groundedness against known answers; set targets per outcome (Resolve, Escalate, Abandon).
+- Regression: automated re-execution of known-good conversations after each change; the Copilot Studio Kit automates regression via Conversation KPI test cases + regression suite runs.
+- Safety: validate against unsafe inputs and unsafe outputs; guardrails protect both the agent platform and the consumers of its outputs.
+- Reliability: response consistency, environment readiness, whether users encounter errors.
+- Performance: latency thresholds, throughput, and the effectiveness/efficiency/cost impact of each new tool call.
+- Security validation incl. prompt abuse and governance constraints enforced; don't let system users break governance rules.
+- Transparency: document intent, results; users deserve to know what they're conversing with; keep the controls: the agent answers with actions only where appropriate.
+- Coverage: ensure test-case corpus covers topics, tools, fallback, and edge paths — coverage is measured by % of conversation paths rehearsed / functionality exercised by tests.
 
-## U4 Recommend quality metrics for evaluating AI agent responses (4 min)
-- Six categories:
-  1. **Accuracy** — factual correctness, correct reasoning, valid conclusions, no hallucinations.
-  2. **Consistency** — stable responses across runs/inputs/contexts; lack of drift.
-  3. **Relevance** — user-goal alignment, context appropriateness, avoids unnecessary assumptions.
-  4. **Tone** — clarity, professionalism, empathy (service scenarios), tone alignment with brand/communication policies.
-  5. **Grounding** — source accuracy, data-quality adherence, policy alignment.
-  6. **Safety** — no harmful content, compliance, guardrail adherence, appropriate refusals.
-- Refs: analytics-improve-agent-health; manage-evals-overview; /azure/ai-foundry/concepts/evaluation-metrics-built-in; custom-evaluators.
+## Core facts (verified)
+- Test-case coverage is a quality gate: percentage of functionality (topics, tools, flows, fallback) exercised by tests before promotion.
+- Conversation KPI test cases exist as an automated test artifact: they replay user/bot turns and assert **per-turn KPI thresholds** (e.g., latency and intent accuracy per turn).
+- Floating-point latency isn't the goal — assert thresholds, not exact values.
+- Effectiveness ≠ accuracy: a topically correct answer can still abandon/escalate; measure per-outcome targets (Resolve / Escalate / Abandon) rather than only factuality.
+- Outcomes come from the analytics definitions: session outcomes are classified Resolved, Escalated, or Abandoned (see Monitor overview).
+- The Copilot Studio Kit is the regression harness: it automates validation/regression of agent changes using Conversation KPI test cases; report analytics covers retention/outcomes without Kit installed.
+- Prompt-validation loop for generative prompts: iterate variants, compare against fixed evaluation criteria (accuracy, relevance, groundedness, tone), or A/B against the current prompt in a controlled cohort.
+- Test-canvas conversations don't pollute Monitor analytics: the Monitor page does not show analytics for test-panel sessions.
+- Sequence: validate manually in the test canvas first, then automate the labeled cases through the Kit.
 
-## U5 Design AI agent evaluation tests (4 min)
-- Test design approach:
-  1. Identify core behaviors (navigation, reasoning, comprehension, tool usage, escalation, response formulation).
-  2. Create scenario suites (persona-based, simple→complex, multi-turn, boundary/edge cases).
-  3. Simulate inputs (well-formed, incomplete, conflicting, unusual phrasing, multilingual).
-  4. Validate outputs (rule alignment, stable format, correct tone, compliant actions).
-  5. Evaluate tool interactions (API calls, data lookups, workflows; logs confirm expected calls).
-- Include: boundary conditions; stress/adversarial cases; multi-turn conversations; real-world variability.
-- Refs: authoring-template-topics; /training/modules/create-topics-copilot-studio/; analytics-transcripts-powerapps.
+## Prompt library (retrieval practice)
+1. Which KPI asserts "per user-turn latency and intent accuracy"? (Conversation KPI test case in the Copilot Studio Kit.)
+2. What's the outcome triplet used as effectiveness targets? (Resolve / Escalate / Abandon.)
+3. Which tool auto-runs regression when an agent changes? (Copilot Studio Kit regression suite.)
 
-## U6 Design testing and optimization for generative AI model prompts (5 min)
-- Prompt testing: **prompt variants** (structure, style, detail; A/B testing); **temperature** (lower = consistency/precision; higher = creativity); **output structure** (length, formatting, steps, adherence to rules).
-- Copilot Studio prompt testing: modify/generate prompts, preview results, save variant drafts, align outputs with rules, compare variants systematically.
-- M365 Copilot prompt behavior: organizational tone, operational rules, restrictions/constraints, formatting standards.
-- Common issues: ambiguity/misinterpretation; inconsistent style; over-reliance on unsupported assumptions; missing context. Fixes: clarify instructions; structured guidance; explicit constraints; require grounding.
-- Optimization loop: define evaluation criteria (accuracy, consistency, tone, relevance, grounding) → test variants → measure against criteria → iterate (small targeted changes) → monitor in production → adjust for drift/emerging patterns.
-- Refs: generative-ai-prompts; nlu-generative-answers-prompt-modification; /microsoft-365-copilot/extensibility/prompts; microsoft-365-copilot-prompts.
-
-## U7 Design regression testing processes for AI agents (4 min)
-- Risks: logic changes; broken integrations; degraded reasoning; altered data access.
-- Framework: **baseline behaviors** (expected responses, tool interactions, workflow sequences, compliance rules); **retesting** (full functional suite; critical paths high priority; new + old test cases); **automation** (repeatable simulations; automated comparison; integrated into update cycles); **environment consistency** (config parity, controlled data inputs, isolated test environments).
-- **Change impact analysis**: identify modified elements; determine affected workflows; adjust test priorities; expand scope when upstream dependencies change.
-- Refs: analytics-transcripts-powerapps; authoring-topic-migration; manage-evals-overview.
+## References
+- Course unit: https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/
+- Copilot Studio Kit overview: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview
+- Conversation KPI test cases: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/conversation-kpi-test-cases
+- Monitor overview (outcomes & test-panel exclusion): https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview
+- Measuring outcomes guidance: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/measuring-outcomes
