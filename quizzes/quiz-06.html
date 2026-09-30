@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 6: D365 customer experience Copilot and extensibility</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 6 quiz</h1>
+<p class="subtitle">D365 customer experience + extensibility · covers <a href="../lessons/0006-d365-customer-experience-copilot.html">lesson 0006</a> and <a href="../lessons/0007-extensibility-mcp-computer-use-m365.html">lesson 0007</a> — business terms, connectors, contact center, MCP, Computer Use, and M365 agents</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lessons mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. Copilot's D365 summaries misinterpret case categories and use outdated terminology. Which design artifact is misconfigured?</p>
+  <button class="opt" data-key="a">The omnichannel workstream routing rules</button>
+  <button class="opt" data-key="b">Business terms mapped to Dataverse fields and classifications</button>
+  <button class="opt" data-key="c">The Power BI dashboards for supervision</button>
+  <button class="opt" data-key="d">The customer's contact-preference settings</button>
+  <p class="why">Business terms — the standardized organizational vocabulary in Dataverse fields, option sets, and classification metadata — are what Copilot reads to interpret CRM data; mis-mapped fields yield exactly these failures. Routing and dashboards don't feed summaries; contact preferences are customer-facing settings.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. A regulated industry requires conversation summaries in fixed sections — Customer Issue, Actions Taken, Pending Items, Next Steps, Resolution Status. Which summary format?</p>
+  <button class="opt" data-key="a">Paragraph format</button>
+  <button class="opt" data-key="b">Free-form narrative</button>
+  <button class="opt" data-key="c">Structured format</button>
+  <button class="opt" data-key="d">Bullet format</button>
+  <p class="why">Those five sections are the structured summary format's definition — built for documentation standards and regulated industries. Paragraph/narrative format serves quick escalations; "bullet" isn't the named format.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">3. A Copilot in Sales custom connector must call an external API as the calling seller. Which requirement set is correct?</p>
+  <button class="opt" data-key="a">API key auth, created in the default environment</button>
+  <button class="opt" data-key="b">Basic auth, created in any environment, one app registration</button>
+  <button class="opt" data-key="c">Certificate auth, created by IT outside Power Platform</button>
+  <button class="opt" data-key="d">OAuth 2.0 + Entra ID, two app registrations, OBO login enabled, D365-enabled environment</button>
+  <p class="why">The full chain: OAuth 2.0 with Microsoft Entra ID, two app registrations, Enable onbehalfOf login = true so the backend receives OBO tokens as the seller — and the connector must be created in an environment with Dynamics 365 apps enabled (the default environment is unsupported). Actions may take up to 7 days to appear; sign out/in accelerates.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">4. A voice agent for D365 Contact Center must handle interruptions and backtracking gracefully. Which channel design constraint is this?</p>
+  <button class="opt" data-key="a">Voice — telephony demands short phrasing and interruption tolerance</button>
+  <button class="opt" data-key="b">Live chat — suggested replies and knowledge retrieval</button>
+  <button class="opt" data-key="c">Digital messaging — SMS and WhatsApp flows</button>
+  <button class="opt" data-key="d">Omnichannel widget — embedded assistant framing</button>
+  <p class="why">Interruption and backtracking tolerance are voice-channel constraints — the IVR front end demands short phrasing, confirmation steps, and tolerance for barge-in. Chat, digital messaging, and the widget each carry different interaction patterns.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. Contact Center agent context is structured data with fields like CaseID, CustomerType, Channel, and SentimentScore. Why expose only needed attributes?</p>
+  <button class="opt" data-key="a">To reduce Power Platform licensing tier</button>
+  <button class="opt" data-key="b">To make transcripts smaller for storage</button>
+  <button class="opt" data-key="c">For accuracy, less noise, and privacy</button>
+  <button class="opt" data-key="d">To speed up Dataverse provisioning</button>
+  <p class="why">Agent context fields are exposed selectively for three reasons: accuracy (the AI reasons over what it's given), noise reduction, and privacy. Licensing, storage, and provisioning aren't the design rationale.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">6. An existing service agent works well, but leadership wants escalation rules rewritten so billing disputes over $10,000 always route to a human — no new tools or data. Which Copilot Studio extensibility layer?</p>
+  <button class="opt" data-key="a">Skill/capability layer</button>
+  <button class="opt" data-key="b">Instruction-level layer</button>
+  <button class="opt" data-key="c">Integration layer</button>
+  <button class="opt" data-key="d">Pro-code (VS Code) layer</button>
+  <p class="why">Purpose, role/constraints, action patterns, and escalation rules are the instruction-level layer's remit — prompt modification without a rebuild. A new skill adds capability nobody requested; integration wires external systems; pro-code rewrites logic.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Every morning, ops staff copy invoice data from a vendor's web portal into the ERP. The portal has no API and no connector. Best approach?</p>
+  <button class="opt" data-key="a">A Computer Use agent driving the portal's UI</button>
+  <button class="opt" data-key="b">A custom connector wrapping the vendor portal's API</button>
+  <button class="opt" data-key="c">An MCP contract exposing the vendor's entities</button>
+  <button class="opt" data-key="d">An agent flow with the standard ERP connector</button>
+  <p class="why">"No API/connector" plus a repetitive UI-driven task plus a vendor portal hits all three Computer Use suitability conditions — and the golden rule licenses Computer Use precisely because the API doesn't exist. Option (b) requires the missing API; MCP is about shared semantics; the ERP connector never touches the portal.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. Which pair correctly matches an M365 agent pattern to its surface?</p>
+  <button class="opt" data-key="a">Site owner support agent → Teams channels</button>
+  <button class="opt" data-key="b">Org policy assistant → one SharePoint site's libraries</button>
+  <button class="opt" data-key="c">Teams project assistant → Outlook email drafting</button>
+  <button class="opt" data-key="d">SharePoint knowledge assistant → site-scoped Q&amp;A over pages and lists</button>
+  <p class="why">The SharePoint knowledge assistant is site-scoped Q&amp;A over pages, libraries, and lists — automatic site context included. The site owner agent helps owners draft and organize; the policy assistant serves org-wide content; the Teams project assistant lives in channels with message-triggered tasks.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Reproduce the extend-vs-build comparison matrix from memory — all six dimensions (autonomy, custom logic, data variety, actions, orchestration, governance). Then apply it: for your own current work project, which row decides it?</p>
+<p><strong>B.</strong> Design the F&amp;O MCP exposure for a finance agent: name what the contract exposes (entities, relationships, labels, metadata, domain objects), pick the integration pattern, and write the five-part instruction block (purpose, role, behavior rules, context consumption logic, action boundaries). Compare with lesson 0007's case study B.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-b · 2-c · 3-d · 4-a · 5-c · 6-b · 7-a · 8-d — one point each; 7+ is ready for module 7.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 6 · Lessons: <a href="../lessons/0006-d365-customer-experience-copilot.html">lesson 0006</a> · <a href="../lessons/0007-extensibility-mcp-computer-use-m365.html">lesson 0007</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-05.html">module 5</a> · Next: <a href="quiz-07.html">module 7</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
