@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 9: Manage testing of AI-powered business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 9 quiz</h1>
+<p class="subtitle">Manage testing · covers <a href="../lessons/0010-managing-testing-ai-solutions.html">lesson 0010</a> — test plans, quality metrics, the toolset, prompt validation, and regression</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. An insurer's agent drafts claim-decision letters whose wording must match an approved template character for character. Which evaluation method fits?</p>
+  <button class="opt" data-key="a">General quality scoring out of 100</button>
+  <button class="opt" data-key="b">Compare meaning with the default threshold</button>
+  <button class="opt" data-key="c">Exact match on the expected answer</button>
+  <button class="opt" data-key="d">Keyword match requiring all phrases</button>
+  <p class="why">Exact match passes only when the response matches the expected answer word for word and character for character. General quality is LLM-scored; compare meaning is semantic tolerance; keywords allow reordering.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. Effectiveness targets for a service agent are set per session outcome. Which trio?</p>
+  <button class="opt" data-key="a">Resolved, Escalated, Abandoned</button>
+  <button class="opt" data-key="b">CSAT, FCR, average handle time</button>
+  <button class="opt" data-key="c">Precision, recall, F1 score</button>
+  <button class="opt" data-key="d">DAU, MAU, retention</button>
+  <p class="why">Session outcomes are classified Resolved / Escalated / Abandoned, and effectiveness targets are set per outcome — a factually correct answer can still cause abandonment or escalation. The other trios are contact-center KPIs, ML metrics, and adoption metrics respectively.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">3. Compliance sets the strictest possible tolerance for violent content in any agent response. How is the content-safety threshold configured?</p>
+  <button class="opt" data-key="a">Severity level 7, most permissive</button>
+  <button class="opt" data-key="b">Severity level 0, strictest</button>
+  <button class="opt" data-key="c">Severity level 3, mid-range</button>
+  <button class="opt" data-key="d">Thresholds disabled entirely</button>
+  <p class="why">Content-safety severity runs from level 0 — the strictest — to level 7, the most permissive (graphic content allowed). Zero tolerance is level 0; the scale direction is the trap.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">4. A test plan has test data, output validation, and human oversight, but an auditor can't reconstruct what was tested or when. Which element was skipped?</p>
+  <button class="opt" data-key="a">Input quality checks</button>
+  <button class="opt" data-key="b">Safety and ethics testing</button>
+  <button class="opt" data-key="c">Transparency and traceability</button>
+  <button class="opt" data-key="d">Personas and scenarios</button>
+  <p class="why">Transparency and traceability log inputs, decisions, actions, and versions so test records are auditable — exactly the reconstruction the auditor demands. Input quality and safety are different elements; personas are part of test data.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">5. A consultant proposes simulating triple the expected peak load "to be safe" against a backend with documented API limits. What does Microsoft's guidance say?</p>
+  <button class="opt" data-key="a">Excessive generated load risks throttling and consumption overage</button>
+  <button class="opt" data-key="b">Stress beyond peak improves the realism of test results</button>
+  <button class="opt" data-key="c">Autoscaling makes test-load limits irrelevant</button>
+  <button class="opt" data-key="d">Backend API limits apply only after production launch</button>
+  <p class="why">Load beyond realistic user behavior can trigger environment throttling and message-consumption overage — tests should mimic realistic behavior, and limits should be confirmed first. The platform autoscales, but your backend integrations don't get a free pass.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">6. A team wants to automate its regression suite responsibly. What's the module's sequence?</p>
+  <button class="opt" data-key="a">Automate first, then spot-check the failures manually</button>
+  <button class="opt" data-key="b">Skip manual validation for autonomous agents</button>
+  <button class="opt" data-key="c">Keep everything manual because automation is unreliable</button>
+  <button class="opt" data-key="d">Validate manually in the test canvas, then automate the labeled cases</button>
+  <p class="why">Human-comprehensible one-shot checking precedes automation: read transcripts, label outcomes in the test canvas, then automate the labeled cases through the Kit. Automating unlabeled behavior bakes assumptions into the suite.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">7. An airline's agent ships updates monthly; QA must batch-run 200 scenario tests after each change and see pass/fail per test with latencies and observed responses. Which tool?</p>
+  <button class="opt" data-key="a">Copilot Studio topic-usage analytics</button>
+  <button class="opt" data-key="b">Test-canvas manual spot checks</button>
+  <button class="opt" data-key="c">Monitor page run-outcome charts</button>
+  <button class="opt" data-key="d">Copilot Agent Kit batch test runs</button>
+  <p class="why">The Copilot Agent Kit's test runs execute test sets in batch and report latencies, observed responses, and pass/fail per test — with user-defined rubrics for generative answers. Analytics and manual spot checks aren't batch regression tools.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">8. Which quality-metric category does "stable responses across runs, inputs, and contexts" describe?</p>
+  <button class="opt" data-key="a">Accuracy</button>
+  <button class="opt" data-key="b">Consistency</button>
+  <button class="opt" data-key="c">Relevance</button>
+  <button class="opt" data-key="d">Grounding</button>
+  <p class="why">Consistency is stability across runs and contexts — the absence of drift. Accuracy is factual correctness; relevance is goal alignment; grounding is source fidelity. The six categories are separate gates; passing one doesn't imply the others.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Write the six test-plan elements from memory. Then audit your organization's last agent release: which two elements were thinnest? For most teams the honest answer is input quality checks and traceability — decide whether that's acceptable risk for your workload.</p>
+<p><strong>B.</strong> Design a prompt-validation A/B test: define the evaluation criteria (all six quality categories), the variant dimensions (structure, style, detail), and the temperature choice — then say what would make you declare the variant the winner. Compare your answer with lesson 0010's optimization loop.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-c · 2-a · 3-b · 4-c · 5-a · 6-d · 7-d · 8-b — one point each; 7+ is ready for module 10.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 9 · Lesson: <a href="../lessons/0010-managing-testing-ai-solutions.html">lesson 0010</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-08.html">module 8</a> · Next: <a href="quiz-10.html">module 10</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
