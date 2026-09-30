@@ -131,6 +131,36 @@
 <tr><td>Prompt maturity model</td><td>L1 basic → L2 guided → L3 structured → L4 optimized → L5 enterprise governed prompt library.</td></tr>
 </table>
 
+<h2>Deploy domain: observability, testing & release vocabulary</h2>
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Monitor page</td><td>Copilot Studio's analytics surface for an agent: summary insights, conversation outcomes, active users, topic-level analytics; data retained up to 360 days, transcripts 28 days; does not count test-canvas sessions.</td></tr>
+<tr><td>Agent Insights Hub</td><td>Copilot Studio analytics hub for agent owners and admins: conversation outcomes, resolution rates, engagement dashboards, escalation analysis; part of Copilot Studio guidance/kit tooling.</td></tr>
+<tr><td>Session outcome</td><td>Per-session classification in Copilot Studio analytics: Resolved, Escalated, Abandoned (or Engaged/Unengaged); the basis for resolution and abandonment rates.</td></tr>
+<tr><td>Abandonment rate</td><td>Share of sessions/endings classified as abandoned (user gives up or exits unresolved); a quality/UX signal, not an error count.</td></tr>
+<tr><td>Resolution rate</td><td>Share of sessions ending resolved without human handoff; the primary agent effectiveness KPI.</td></tr>
+<tr><td>CSAT (score)</td><td>Customer Satisfaction score — post-session survey rating (1–5 by default) collected at session end; tracked per period and per topic in Monitor analytics.</td></tr>
+<tr><td>Conversation KPI test case</td><td>Copilot Studio Kit test-case type defining a conversation flow (user turns + bot turns) plus per-turn KPI thresholds (latency, intent accuracy) to assert.</td></tr>
+<tr><td>Regression test suite</td><td>Collection of tests re-run on each agent change to catch broken behaviors; in Copilot Studio, automated via the Copilot Studio Kit regression tool + Conversation KPI test cases.</td></tr>
+<tr><td>Test-case coverage</td><td>Degree to which test cases span the agent's functionality (topics, tools, knowledge, fallback paths); the pre-release quality gate metric.</td></tr>
+<tr><td>Gold-path test case</td><td>Test asserting a known-good conversation flow end to end (payload → tools → outputs) for one scenario; contrast negative/edge-case tests.</td></tr>
+<tr><td>Canary rollout</td><td>Deployment pattern releasing a new agent version to a small user subset before full fleet; limits blast radius of regressions.</td></tr>
+<tr><td>Blue-green deployment</td><td>Deployment pattern running two versions (blue=stable, green=new) in parallel environments; traffic switches after validation.</td></tr>
+<tr><td>A/B test</td><td>Splitting traffic between variants/models/prompts and comparing conversion/quality metrics; valid only with a matched baseline and adoption controls.</td></tr>
+<tr><td>Baseline metric</td><td>The pre-change measurement (e.g., resolution rate, latency, CSAT) a change is compared against;"improved" is meaningless without the baseline.</td></tr>
+<tr><td>Adoption metric</td><td>Usage-based measure of value delivery: returning users, sessions/user, or share of target cohort actively using the agent weekly.</td></tr>
+<tr><td>Deployment pipeline (Power Platform)</td><td>Automated Build → Test (UAT) → Release (Prod) pipeline moving solutions between environments with gates, commonly via Power Platform pipelines or the ALM Accelerator/DevOps tooling.</td></tr>
+<tr><td>ALM Accelerator</td><td>Power Platform tooling (CoE Starter Kit) that automates solution deployment, pre/post steps, approvals, and version control for low-code assets.</td></tr>
+<tr><td>Feature flag</td><td>Config value (env var, toggle) gating a new agent capability per environment or cohort so it can be enabled/disabled without redeploying.</td></tr>
+<tr><td>Deprecation notice</td><td>Vendor announcement that a product/API/feature will be retired, with dates and migration pointers; must be folded into upgrade and ALM plans.</td></tr>
+<tr><td>Solution twin file</td><td>Companion <code>.metadata</code> JSON file alongside a managed solution .zip (packed solution "twin") carrying metadata Power Platform pipelines use; needed for pipeline-based deployment.</td></tr>
+<tr><td>Connector ALM</td><td>Lifecycle of custom connectors (definitions, policies, secrets/Entra app updates) between environments — connectors carry auth state that must be re-established post-deployment.</td></tr>
+<tr><td>Prompt versioning</td><td>Treating crafted/agentic prompts as versioned artifacts (stored in source control, diffed, rolled back) like code — the basis for Copilot prompt ALM.</td></tr>
+<tr><td>Model versioning</td><td>Pinning model + version in each environment and validating replacements before promotion; keeps dev/test/prod model parity discoverable.</td></tr>
+<tr><td>Observability</td><td>Degree to which agent internal states (tool calls, latencies, decisions, guardrail hits) can be reconstructed from telemetry — logs, metrics, traces — not just end-user visible output.</td></tr>
+<tr><td>Telemetry signal</td><td>Raw emitted event (API call, token usage, tool error, topic transition) from which higher-level metrics and alerts are derived.</td></tr>
+</table>
+
 <footer>
 AB-100 study workspace · Reference · Terms added per-lesson; lessons link here.
 </footer>
