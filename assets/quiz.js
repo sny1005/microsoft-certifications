@@ -16,5 +16,19 @@ document.addEventListener('click', function (e) {
   q.querySelectorAll('.opt').forEach(function (o) {
     if (o.getAttribute('data-key') === answer) o.classList.add('correct');
   });
-  if (btn.getAttribute('data-key') !== answer) btn.classList.add('incorrect');
+  var correct = btn.getAttribute('data-key') === answer;
+  if (!correct) btn.classList.add('incorrect');
+  q.setAttribute('data-user', correct ? 'correct' : 'incorrect');
+  updateQuizTally();
 });
+
+// Quiz module pages (not lessons) add <div id="quiz-score"> to get a live tally.
+function updateQuizTally() {
+  var out = document.getElementById('quiz-score');
+  if (!out) return;
+  var total = document.querySelectorAll('.quiz-q').length;
+  var right = document.querySelectorAll('.quiz-q[data-user="correct"]').length;
+  var txt = 'Answered ' + right + ' of ' + total + ' correctly so far';
+  if (right === total) txt = 'Perfect — ' + right + '/' + total + ' correct';
+  out.textContent = txt;
+}
