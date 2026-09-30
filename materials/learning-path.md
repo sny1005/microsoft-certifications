@@ -19,3 +19,7 @@ Prereqs: basic AI concepts, business process analysis, Microsoft platform knowle
 | 11 | Design responsible AI security, governance, risk management, and compliance | 11 | training/modules/design-responsible-ai-security-governance-risk-management-compliance/ |
 
 All links under https://learn.microsoft.com/en-us/. Per-module cached notes: `01-*.md` … `11-*.md` in this directory.
+
+## Learning-quality note (2026-08-17 refresh)
+
+The Deploy-domain modules (8–11) are scenario-driven and are checked by short retrieval quizzes on dedicated quiz pages — one quiz page per module, each mapped to the module's "Core facts" section. Lessons teach; quiz pages test; both live in this repo and are linked from index.html.
