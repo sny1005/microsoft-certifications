@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0008 — Orchestrating prebuilt agents and apps</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Orchestrating prebuilt agents and apps</h1>
+<p class="subtitle">D365 service agents, M365 agent proposals, Copilot for Sales/Service, Power Platform AI, and F&O Copilot — configuration as architecture</p>
+
+<p>Lesson 8 of your AB-100 course — the last of the Design domain, and the pivot into Deploy. Everything so far dealt with <em>building</em>. This lesson deals with <em>orchestrating what already exists</em>: Microsoft ships autonomous agents, in-app Copilots, and AI features across Dynamics 365, Microsoft 365, and Power Platform, and the exam wants an architect who can configure, connect, and govern them rather than rebuild them. The judgment to internalize: <strong>prebuilt-first is the default; your design job is the wiring, the grounding, and the governance.</strong> [<a href="https://learn.microsoft.com/en-us/training/modules/orchestrate-configuration-prebuilt-agents-apps/">source</a>]</p>
+
+<div class="recall">
+<span class="boxlabel">Recall so far</span>
+<p>Don't scroll back to earlier lessons. Answer each from memory, then open the reveal.</p>
+<p><strong>1.</strong> (Lesson 5) Name the three Copilot Studio knowledge levels and the two hard knowledge limits.</p>
+<details><summary>Reveal</summary>
+<p>Node-level (prioritized), topic-level, and agent-level sources. Limits: <strong>500 knowledge objects per agent</strong> and at most <strong>five unstructured sources in simultaneous retrieval</strong>. This lesson attaches knowledge to prebuilt surfaces, where the same permission-trimming rules still apply.</p>
+</details>
+<p><strong>2.</strong> (Lesson 6) In Copilot for D365 Sales, what are <em>business terms</em>, and what breaks when field mappings are wrong?</p>
+<details><summary>Reveal</summary>
+<p>Standardized organizational vocabulary stored as Dataverse field/option-set/classification metadata that Copilot reads to interpret CRM data. Mis-mapped fields yield misinterpreted categories, outdated terminology, and wrong next-step recommendations — the same grounding-quality failure as lesson 2's five dimensions.</p>
+</details>
+<p><strong>3.</strong> (Lesson 7) State the Computer Use golden rule.</p>
+<details><summary>Reveal</summary>
+<p>Use Computer Use only when no API or connector exists — it is the bridge of last resort. Keep it ready: this lesson's F&O section shows the sanctioned alternative (client plugins) for the systems you <em>do</em> own.</p>
+</details>
+</div>
+
+<h2>Dynamics 365 Customer Service: the autonomous agent catalog</h2>
+
+<p>Customer Service is the deepest prebuilt-agent surface, organized in three capability types. First, the <strong>Agent hub</strong> — the one-stop admin/supervisor hub for adopting autonomous agents safely: monitor impact, control rollout, make responsible decisions. Second, the <strong>autonomous service agents</strong> themselves — four named agents to memorize exactly: [<a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/overview-agent-hub">source</a>]</p>
+
+<table>
+  <tr><th>Agent</th><th>What it automates</th></tr>
+  <tr><td><strong>Customer Intent Agent</strong></td><td>Discovers intents from past and current cases and conversations; builds and maintains the intent model</td></tr>
+  <tr><td><strong>Case Management Agent</strong></td><td>Automates the case lifecycle: create, update, resolve, close</td></tr>
+  <tr><td><strong>Customer Knowledge Management Agent</strong></td><td>Authors and maintains knowledge articles</td></tr>
+  <tr><td><strong>Quality Evaluation Agent</strong></td><td>Evaluates conversation quality against defined criteria</td></tr>
+</table>
+
+<p>Third, <strong>Copilot in Contact Center</strong> — real-time assistance for the human agent: ask questions, compose email, summarize cases and conversations; embedded in the workspace or standalone, with availability varying by feature. Underneath, three <em>AI experience models</em> describe <em>how</em> AI appears in the app: <strong>conversational Copilot</strong> (the sidecar), <strong>embedded intelligent features</strong> (proactive suggestions on case forms, timelines, knowledge articles), and <strong>automated AI behaviors</strong> (case routing, sentiment tagging, predictive escalation). An exam scenario that says "the agent acts without being asked" points at automated behaviors; "assists while typing" points at embedded features.</p>
+
+<p><strong>Orchestration models</strong> — how a solution stitches AI across the service workflow: <strong>case-centric</strong> (read description/notes/conversations → suggest actions → resolution summaries), <strong>interaction-centric</strong> (messages, KB links, troubleshooting procedures), and <strong>multi-system</strong> (Customer Service + Field Service / Finance / Power Automate). Design considerations: data quality first (CRM fields, history, SLAs, knowledge), security and privacy, service consistency (policies, tone, approved workflows), and modularized AI behaviors with extensibility (custom prompts, Power Automate, plugins, Azure OpenAI, knowledge-retrieval extensions).</p>
+
+<h2>Proposing M365 agents for business scenarios</h2>
+
+<p>The module's most quotable design principle: <strong>treat an agent like a product, not a prompt</strong> — backlog, guardrails, metrics, support, sunset. An agent proposal carries four attribute groups: a defined mission and scope; grounding data plus tools; operational guardrails (identity, authorization, DLP, reviewability); and telemetered outcomes (usage, quality, cost, business impact). [<a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/agent-essentials/agent-essentials-overview">source</a>]</p>
+
+<h3>The readiness checklist — eight domains, memorized as a loop</h3>
+
+<ol>
+  <li><strong>Business value</strong> — owner, users, measurable outcome, definition of done.</li>
+  <li><strong>Identity &amp; access</strong> — the runs-as model: user, app, or service identity; least privilege.</li>
+  <li><strong>Data scope</strong> — corpus enumerated, sensitivity labeled, access validated.</li>
+  <li><strong>Actions &amp; tools</strong> — connectors, failure paths, human approval points.</li>
+  <li><strong>Security &amp; compliance</strong> — DLP, eDiscovery/audit, logging.</li>
+  <li><strong>Change control</strong> — versioning, rollout rings, rollback, sunset criteria.</li>
+  <li><strong>Measurement</strong> — adoption, quality, latency, cost, KPIs.</li>
+  <li><strong>Support</strong> — ownership, incident runbook, ethics review, communications/adoption plan.</li>
+</ol>
+
+<p>The five-step design framework compresses to: <strong>frame the job-to-be-done → map inputs/knowledge/actions → define guardrails → prototype the critical path → operationalize</strong> (telemetry, quality checks, cost controls, rollout rings, training). Note the order: value before data, data before guardrails, guardrails before prototyping, and a <em>narrow</em> happy path with <em>real</em> artifacts for the first prototype.</p>
+
+<h3>Pilot KPI targets — the numbers the exam can quote</h3>
+
+<table>
+  <tr><th>KPI</th><th>Pilot target</th></tr>
+  <tr><td>Adoption</td><td>≥ 30% weekly active users of the target cohort</td></tr>
+  <tr><td>Quality</td><td>≥ 70% first-output acceptance</td></tr>
+  <tr><td>Speed</td><td>≥ 25% median time saved</td></tr>
+  <tr><td>Safety</td><td>≤ 1 policy violation per 1,000 runs</td></tr>
+  <tr><td>Cost</td><td>baseline ± 10%</td></tr>
+</table>
+
+<p>Before building anything custom, assess OOB pilots — the catalog names ready-to-pilot agents such as the Executive Briefing Pack Generator, Portfolio Risk Insights Analyzer, Content Localization Workpack Builder, and Compliance-Aware Content Redactor, each published with entry point, inputs/tools, guardrails, and KPIs. Governance baseline is a <strong>RACI</strong> across Architect, Product owner, Security, and Support: use-case triage is R/A/C/C (architect responsible); data scoping is C/A/R/C (product owner responsible, architect consulted); tool setup R/C/C/A; guardrails C/A/R/C; telemetry &amp; cost R/A/C/C; change control C/A/R/R. You don't need the grid memorized — you need the <em>shape</em>: the architect leads triage and telemetry; the product owner leads data and change control; security owns tool setup approval.</p>
+
+<h2>Copilot for Sales and Copilot for Service configuration</h2>
+
+<p>Both products follow the same skeleton — <strong>connect the data, map the fields, enable the behaviors, govern the output</strong> — but ground on different records. [<a href="https://learn.microsoft.com/en-us/training/modules/configure-copilot/">source</a>]</p>
+
+<table>
+  <tr><th></th><th>Copilot for Sales</th><th>Copilot for Service</th></tr>
+  <tr><td><strong>Prerequisites</strong></td><td>CRM connected and synced (D365 Sales or third-party); standardized opportunity/account/contact/activity fields; sensitivity-labeled docs in OneDrive/SharePoint; role visibility controls</td><td>Case engine connected; KB repositories validated; SLA targets and escalation paths defined</td></tr>
+  <tr><td><strong>Grounding</strong></td><td>CRM records, email, meetings, documents</td><td>Case forms, records, transcripts, knowledge articles, SLA targets, escalation paths, agent notes</td></tr>
+  <tr><td><strong>Behaviors</strong></td><td>Email summarization, opportunity review, proposal drafting, meeting prep</td><td>Summarization, knowledge lookup, guided resolution</td></tr>
+  <tr><td><strong>Loop</strong></td><td>Inbound email → Copilot summary → CRM opportunity update → proposal draft → seller review → engagement</td><td>Intake → summary → knowledge retrieval → suggested actions → agent review → resolution logged</td></tr>
+  <tr><td><strong>Governance</strong></td><td>Least-privilege permissions; sensitivity labels on customer-facing docs</td><td>Power Automate for escalation/routing/approvals; role-based access for sensitive actions</td></tr>
+</table>
+
+<p>Shared KPIs: Sales tracks prep-time reduction, lead→opportunity speed, and proposal consistency; Service tracks handle/resolution time, first-contact resolution, and KB accuracy/retrieval speed. Operational metrics for both: adoption rate, response accuracy, rework reduction. AI Builder contributes use cases in both flows — classify case types, extract from emails/attachments, predict lead quality/sentiment.</p>
+
+<h2>Power Platform AI: the hub, the builder, the studio</h2>
+
+<p>Four components, one sentence each: <strong>AI Hub</strong> is the central experience to manage, discover, and orchestrate AI across Power Apps, Power Automate, and Copilot Studio; <strong>Copilot in Power Platform</strong> creates apps, flows, tables, and logic from natural language; <strong>AI Builder</strong> supplies prebuilt + custom models (classification, prediction, extraction, detection, translation, document understanding) with a full lifecycle — data acquisition/labeling → training/validation → deployment → drift/accuracy monitoring → retraining/retirement triggers; and <strong>Copilot Studio</strong> builds multi-turn agents that publish to Teams, M365, web, and D365, under DLP/audit. [<a href="https://learn.microsoft.com/en-us/power-platform/copilot/">source</a>, <a href="https://learn.microsoft.com/en-us/ai-builder/overview">source</a>]</p>
+
+<table>
+  <tr><th>Need</th><th>Reach for</th></tr>
+  <tr><td>Text generation</td><td>Copilot in Power Platform / AI Hub / Copilot Studio</td></tr>
+  <tr><td>Prediction (churn, lead scoring)</td><td>AI Builder custom prediction model / AI Hub</td></tr>
+  <tr><td>Document extraction</td><td>AI Builder document processing / AI Hub</td></tr>
+  <tr><td>Conversational agent</td><td>Copilot Studio</td></tr>
+  <tr><td>Automation creation</td><td>Copilot in Power Platform / AI Hub</td></tr>
+</table>
+
+<p>Architect responsibilities across all four: governance/security (environment strategy, sensitivity labels, DLP, RBAC, connector validation); data strategy (sources and quality, Dataverse mapping, compliant training data, refresh/retention); extensibility (connectors, CRM/ERP/HRIS integration, automation pipelines, AI Builder insights feeding agents); monitoring/optimization (model performance, Copilot adoption metrics, telemetry, iteration).</p>
+
+<div class="recall">
+<span class="boxlabel">Recall before you continue</span>
+Close your scroll position. From memory: <strong>(1)</strong> name the four D365 Customer Service autonomous agents; <strong>(2)</strong> recite the pilot KPI targets — adoption, quality, speed, safety, cost; <strong>(3)</strong> state the first two steps of the five-step agent design framework. These are the lesson's most-quotable facts.
+</div>
+
+<h2>Finance &amp; Operations Copilot: sidecar, embedded, outside</h2>
+
+<p>F&amp;O's Copilot experiences split by <em>where</em> the AI lives relative to the app — the same triad that will structure your Deploy-domain answers:</p>
+
+<table>
+  <tr><th>Model</th><th>Shape</th><th>Named capabilities</th><th>Design considerations</th></tr>
+  <tr><td><strong>Sidecar</strong></td><td>Chat alongside the app</td><td>Generative help/guidance; workflow summaries (journal history, approvals, status); chat with F&amp;O data via natural-language queries on business data models</td><td>Domain-vocabulary prompts; role-based access; standardized entity metadata for cross-module queries</td></tr>
+  <tr><td><strong>Embedded</strong></td><td>In-page contextual AI</td><td>PO change analysis, customer collections summaries, demand planning insights, supplier communication drafting</td><td>Authoritative data entities; business-rule alignment; extensions must survive AI workflow changes</td></tr>
+  <tr><td><strong>Outside</strong></td><td>External agents orchestrating beyond the app UI</td><td>Cross-app automations, role-specific copilots in Teams, workflow routing/notifications</td><td>Dataverse/custom APIs; residency and privacy honored; external triggers must match D365 security and approval constraints</td></tr>
+</table>
+
+<p>Finance capabilities: collections coordinator summaries, customer page summaries, statement posting summaries, opportunity/risk analysis. Supply Chain: AI demand planning, warehouse workload insights, supplier communication agent, confirmed-PO change review. Cross-app: generative help, feedback loops, natural-language data assistance.</p>
+
+<p><strong>Extending F&amp;O Copilot.</strong> Custom scripts/extensions ride the developer framework; prompt-defined behaviors live in the sidecar; custom data sources attach; business event triggers fire Power Automate/Azure Functions; custom actions close the loop. Two mechanisms deserve exact names: <strong>application context</strong> — three types — embeds Copilot in the flow of work, and <strong>client plugins</strong> invoke client code (an X++ method is required in-app). [<a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-client-plugins">source</a>]</p>
+
+<h3>Interoperability: the plugin question map</h3>
+
+<p>How F&amp;O Copilot interoperates: user asks → agent determines intent → selects a source (F&amp;O data / plugin action / external KB) → synthesizes a grounded response → optionally acts (create a record). Plugins add custom actions, structured responses, business-logic enforcement, and multi-step workflows. The design pattern is a <strong>question-to-source map</strong>: "vendor credit limit" → F&amp;O data; "compliance certificate" → SharePoint KB; "update payment terms" → plugin action. Governance: plugins respect F&amp;O security roles; external sources enforce their own access control; RAI discipline (transparency, no unsupported assumptions, logged plugin actions); ongoing monitoring of usage, source freshness, and response review.</p>
+
+<h3>In-app help: the five-step knowledge process</h3>
+
+<p>Adding knowledge sources to F&amp;O in-app help/guidance follows a fixed pipeline — <strong>prepare → ingest → test → publish → govern</strong>:</p>
+
+<ol>
+  <li><strong>Prepare</strong> — validate accuracy, task-connection, consistent terminology, sensitivity labels.</li>
+  <li><strong>Ingest via Copilot Studio</strong> — select the F&amp;O environment → Agents → open the agent → Knowledge tab → Add knowledge → upload → wait for <strong>Ready</strong> status.</li>
+  <li><strong>Test</strong> — scenario-based questioning; responses reflect the source; no unrelated contamination; adjust and reprocess.</li>
+  <li><strong>Publish</strong> — publish, then close/reopen Copilot sessions to refresh; review early feedback.</li>
+  <li><strong>Govern</strong> — version control; labeling/DLP; quarterly review or per release wave; test after each D365 release.</li>
+</ol>
+
+<p>Supported content: PDF/RTF/Word with validated business processes, KB articles for Finance/Supply Chain workflows, task guides, task-connected policy docs. <strong>Not supported or recommended:</strong> Dataverse virtual entities from F&amp;O, content unrelated to product usage (it contaminates results), and sensitive unclassified data. General LLM knowledge stays enabled only where natural-language explanations help and risks are mitigated — restrict it where precision is critical (regulatory, financial workflows).</p>
+
+<h2>Check yourself</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A service team wants autonomous handling of intent discovery, case lifecycle automation, and article maintenance, supervised from one admin hub. Which composition?</p>
+  <button class="opt" data-key="a">Copilot in Contact Center plus embedded case-form suggestions</button>
+  <button class="opt" data-key="b">Agent hub supervising Customer Intent, Case Management, and Knowledge Management agents</button>
+  <button class="opt" data-key="c">A custom Copilot Studio agent with a case-topic and a knowledge-topic</button>
+  <button class="opt" data-key="d">Case-centric orchestration with sentiment tagging and predictive escalation</button>
+  <p class="why">The scenario names exactly three autonomous agents — Intent, Case Management, Knowledge Management — supervised by the Agent hub, which is the hub's stated purpose: safe adoption and impact monitoring of autonomous agents. Contact Center Copilot assists humans; custom topics rebuild what prebuilt agents already do.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">2. A pilot agent proposal must state how the agent authenticates, what data it may touch, and who approves releases. Which checklist domains?</p>
+  <button class="opt" data-key="a">Business value, measurement, and support</button>
+  <button class="opt" data-key="b">Business value, data scope, and measurement</button>
+  <button class="opt" data-key="c">Identity &amp; access, measurement, and support</button>
+  <button class="opt" data-key="d">Identity &amp; access, data scope, and change control</button>
+  <p class="why">Authentication runs-as is the identity &amp; access domain; permitted data is data scope; release approval is change control. Business value and measurement belong to other domains, and support is the runbook/ethics domain — none of the named requirements.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. A collections coordinator wants account statements summarized next to the customer page, without leaving it. Which F&amp;O experience model?</p>
+  <button class="opt" data-key="a">Embedded AI on the customer page</button>
+  <button class="opt" data-key="b">Sidecar chat over business data models</button>
+  <button class="opt" data-key="c">An outside agent in Teams</button>
+  <button class="opt" data-key="d">A client plugin invoked from the sidecar</button>
+  <p class="why">Customer page summaries are a named embedded capability — in-page contextual AI. The sidecar is chat alongside the app; the outside model works beyond the UI entirely; a client plugin extends the sidecar but isn't needed for a prebuilt summary that already exists.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">4. Finance wants F&amp;O Copilot to answer "vendor credit limit" from ERP data, "compliance certificate" from a SharePoint library, and to update payment terms. What's the core design artifact?</p>
+  <button class="opt" data-key="a">Three separate agents, one per source, stitched by A2A</button>
+  <button class="opt" data-key="b">A Computer Use flow that navigates the three systems</button>
+  <button class="opt" data-key="c">A question-to-source map with plugins for actions and KBs</button>
+  <button class="opt" data-key="d">An MCP contract exposing all vendor entities</button>
+  <p class="why">The interoperability pattern is exactly the question-to-source map: F&amp;O data for credit limits, external KBs for certificates, plugin actions for updates — one agent, grounded response synthesis. A2A multiplies agents needlessly; Computer Use violates the API-first golden rule; MCP is about shared semantics, not this routing.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. Admins upload process PDFs to the F&amp;O agent's Knowledge tab and must now verify ingestion succeeded. What confirms it?</p>
+  <button class="opt" data-key="a">The Publish button becomes clickable</button>
+  <button class="opt" data-key="b">The knowledge source shows Ready status</button>
+  <button class="opt" data-key="c">A test session answers one question correctly</button>
+  <button class="opt" data-key="d">The environment shows the agent as managed</button>
+  <p class="why">The ingest step ends when the uploaded source reaches Ready status — that's the named completion signal before testing and publishing. Publish comes later in the sequence, and neither a test answer nor a solution state certifies ingestion.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">6. HR builds a Copilot for Service rollout. Which grounding set is correct?</p>
+  <button class="opt" data-key="a">Opportunity fields, email threads, meeting prep notes</button>
+  <button class="opt" data-key="b">Sales quotas, proposal drafts, engagement history</button>
+  <button class="opt" data-key="c">Vendor records, approval chains, financial dimensions</button>
+  <button class="opt" data-key="d">Case forms, transcripts, knowledge articles, SLA targets</button>
+  <p class="why">Copilot for Service grounds on the service surface: case forms and records, transcripts, knowledge articles, SLA targets, escalation paths, agent notes. Options a–b are the Sales grounding set; option c is F&amp;O business semantics from lesson 7's MCP section.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. A manufacturer wants churn prediction and invoice extraction inside Power Platform, governed centrally with its other AI. Which component pair?</p>
+  <button class="opt" data-key="a">AI Builder custom models, orchestrated via AI Hub</button>
+  <button class="opt" data-key="b">Copilot Studio topics with prompt actions</button>
+  <button class="opt" data-key="c">Foundry custom models published to Teams</button>
+  <button class="opt" data-key="d">Copilot in Power Automate generating flows</button>
+  <p class="why">Prediction and document extraction are AI Builder's named model families, and AI Hub is the central management surface — the feature-selection matrix maps both needs there. Prompt actions generate text, not predictions; Foundry is the pro-code rung below; flow generation creates automation, not models.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">8. The steering committee asks what adoption and quality numbers justify expanding the M365 agent pilot. Which targets?</p>
+  <button class="opt" data-key="a">50% weekly active; 60% acceptance; 10% time saved</button>
+  <button class="opt" data-key="b">30% weekly active; 50% acceptance; 50% time saved</button>
+  <button class="opt" data-key="c">30% weekly active; 70% acceptance; 25% time saved</button>
+  <button class="opt" data-key="d">40% weekly active; 70% acceptance; 10% time saved</button>
+  <p class="why">The published pilot targets: adoption ≥30% of the target cohort weekly active, quality ≥70% first-output acceptance, speed ≥25% median time saved — with ≤1 policy violation per 1,000 runs and cost within ±10% of baseline. Every distractor mangles at least one number.</p>
+</div>
+
+<h2>Apply it: two orchestration designs</h2>
+
+<p>Decide each before opening the reveal.</p>
+
+<p><strong>A.</strong> Northwind support runs D365 Customer Service with 40k cases/month. Leadership wants: auto-created and resolved routine cases, intent discovery over historical cases, fresh knowledge articles maintained automatically, and supervisor oversight of all of it — while human agents get real-time help in the workspace. Design the prebuilt-agent composition.</p>
+<details><summary>Your design?</summary>
+<p><strong>Autonomous layer:</strong> Agent hub as the supervisory surface; <strong>Customer Intent Agent</strong> mines past/current cases and conversations for intents; <strong>Case Management Agent</strong> automates create/update/resolve/close for routine cases; <strong>Customer Knowledge Management Agent</strong> authors and maintains articles. <strong>Quality gate:</strong> the <strong>Quality Evaluation Agent</strong> scores conversation quality against defined criteria. <strong>Human layer:</strong> Copilot in Contact Center for real-time assistance — questions, email composition, case and conversation summaries, embedded or standalone. <strong>Orchestration model:</strong> case-centric (description/notes/conversations → suggested actions → resolution summaries), extended multi-system where Power Automate handles cross-service steps. <strong>Design considerations:</strong> data quality first (CRM fields, history, SLAs, knowledge), service consistency (policies, tone, approved workflows), security/privacy, and modular AI behaviors so each capability can evolve independently. [<a href="https://learn.microsoft.com/en-us/dynamics365/customer-service/overview-agent-hub">source</a>]</p>
+</details>
+
+<p><strong>B.</strong> Contoso runs F&amp;O. Buyers ask the F&amp;O Copilot three classes of question: ERP data ("vendor credit limit"), policy content ("submission rules for supplier onboarding", kept in a SharePoint SOP library), and mutations ("put vendor Contoso on payment hold"). Auditors require that mutations follow D365 approval constraints. Design the interoperability and help-knowledge approach.</p>
+<details><summary>Your design?</summary>
+<p><strong>Question-to-source map:</strong> ERP facts answer from F&amp;O data via the sidecar; policy questions ground on the SharePoint SOP library as an additional knowledge source; the payment-hold mutation goes through a <strong>client plugin</strong> (custom action invoking client code, X++ method in-app) so business logic and validation stay enforced. <strong>Flow:</strong> user asks → agent determines intent → selects F&amp;O data / plugin action / external KB → synthesizes grounded response → optionally acts. <strong>Governance:</strong> plugins respect F&amp;O security roles; the SharePoint library enforces its own access control; plugin actions are logged; no unsupported assumptions. <strong>In-app help:</strong> follow prepare → ingest (Copilot Studio Knowledge tab, wait for Ready) → test for contamination-free answers → publish and refresh sessions → govern with versioning, labels/DLP, and retest per D365 release. [<a href="https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-client-plugins">source</a>]</p>
+</details>
+
+<div class="ai103">
+<span class="boxlabel">AI-103 accelerator</span>
+Two bridges from this lesson. <strong>(a) Tool selection under governance:</strong> the feature-selection matrix (text generation, prediction, extraction, conversational agent, automation) is AB-100's design-level version of AI-103's "choose the appropriate Foundry tool/model for a task" — there you justify the choice with latency, cost, and modality numbers from the model catalog. <strong>(b) Document processing:</strong> AI Builder's prebuilt invoice/receipt models reappear in AI-103 as Foundry Document Intelligence pipelines — same extraction problem, code-first implementation with custom training when prebuilt confidence fails. When you get to AI-103, reuse this lesson's KPI targets as the acceptance numbers for your evals.
+</div>
+
+<div class="win">
+<span class="boxlabel">Today's win</span>
+You can now staff a prebuilt-agent solution end to end: pick the named agents, wire their knowledge and plugins, propose the agent as a product with checklist and KPIs, and run the F&O sidecar/embedded/outside playbook.
+</div>
+
+<div class="source-box">
+<span class="boxlabel">Primary source to read</span>
+<a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/agent-essentials/agent-essentials-overview">Microsoft 365 Copilot Agent Management Essentials</a> (~25 min) — prerequisites, blueprint, checklist, and admin guide behind this lesson's readiness checklist and KPI table.
+</div>
+
+<div class="teacher">
+Which prebuilt surface felt most under-specified for real governance — the Agent hub's rollout controls, or the F&O plugin model? Push back; next lesson opens the Deploy domain with the monitoring stack that watches all of it.
+</div>
+
+<footer>
+AB-100 study workspace · Lesson 0008 · Prev: <a href="0007-extensibility-mcp-computer-use-m365.html">lesson 0007</a> · Glossary: <a href="../reference/glossary.html">orchestration terms</a> · Quiz: <a href="../quizzes/quiz-07.html">module 7</a> · Next: Deploy domain — monitoring and tuning
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
