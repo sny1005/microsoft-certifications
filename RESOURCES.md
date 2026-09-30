@@ -28,6 +28,18 @@
   Use for: monitoring/tuning lessons (Deploy domain).
 - [Exam sandbox](https://aka.ms/examdemo)
   Use for: familiarizing with question formats before exam day.
+- [Free official AB-100 practice assessment](https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/)
+  Use for: full-length exam-style rehearsal — the AB-100 exam page carries the "Take a free practice assessment" callout delivered through Microsoft Learn (mirrors exam style/wording/difficulty; some items AI-generated, SME-reviewed). Verified 2026-08-17.
+- [Exam Readiness Zone](https://learn.microsoft.com/en-us/shows/exam-readiness-zone/)
+  Use for: free MCT-led prep videos mapped to the skills-measured sections.
+- [Copilot Agent Kit guidance hub](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview)
+  Use for: the testing-and-governance toolkit behind M9/M11 — batch tests with rubrics, Compliance Hub, Conversation KPIs, Agent Inventory. (Formerly "Copilot Studio Kit"; heavily refreshed 2026.)
+- [Foundry model-deployment monitoring](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models)
+  Use for: model telemetry — Provisioned Utilization ≥100% ⇒ HTTP 429 throttling; resource logs require diagnostic settings while metrics are automatic. (The old /azure/ai-foundry/observability/ path is gone.)
+- [M365 Copilot plugin authentication](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-authentication)
+  Use for: auth schemes for API and MCP plugins — API key is API-plugins-only, never MCP plugins; Entra SSO/OAuth 2.0 for MCP. (Successor to a dead enterprise-authentication URL.)
+- [Copilot Studio data loss prevention](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention)
+  Use for: DLP data policies — tenant-wide enforcement since early 2025 (no legacy exemptions), Business/Non-business/Blocked connector groups, capability-scoped blocks (unauthenticated chat, knowledge sources, HTTP, channels, triggers). (Successor to a dead security-data-loss-prevention URL.)
 
 ## Wisdom (Communities)
 
@@ -40,4 +52,4 @@
 
 ## Gaps
 
-- No official AB-100 practice assessment found yet — search for one as exam approaches.
+- ~~No official AB-100 practice assessment found yet — search for one as exam approaches.~~ Resolved 2026-08-17: free official practice assessment confirmed on the AB-100 exam page (see Knowledge list).

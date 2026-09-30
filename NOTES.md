@@ -10,6 +10,9 @@
 - Ponytail mode: disabled for this repo (2026-08-16).
 - Cert plan (2026-08-16): AB-100 first, then **AI-103** (user found AB-100 prereq certs missing; sequence doesn't matter). AI-103 cache lives in `materials/ai-103/` (overview, study-guide, learning-paths). AI-103 suits user's Foundry strength; unit-level module content NOT yet cached — fetch on demand when AI-103 study starts.
 - Exam weights: Deploy 40–45% is the biggest domain — bias the lesson sequence toward it once Plan/Design foundations exist.
+- Exam intel (2026-08-17, verified on the AB-100 exam page): **free official practice assessment exists** on the exam page (Microsoft Learn-delivered); exam sandbox aka.ms/examdemo; English exam updates **Oct 14, 2026** — re-verify study guide if studying past that date; pass mark 700.
+- Platform renames/refreshes (2026-08-17 research): "Copilot Studio Kit" → **Copilot Agent Kit** (batch tests + rubrics, Compliance Hub, Conversation KPIs auto-generated twice daily). Content-safety severity scale: 0 = strictest … 7 = most permissive. Session outcome Resolved includes the timed-out-implied-success case. Foundry: Provisioned Utilization ≥100% ⇒ 429; resource logs need diagnostic settings. DLP: tenant-wide since early 2025, no legacy exemptions. API-key auth: API plugins only, NOT MCP plugins.
+- Dead URLs found in lessons (2026-08-17) and fixed inline: conversation-kpi-test-cases (→ guidance/kit-conversation-kpi), /azure/ai-foundry/observability/ (→ monitor-applications + monitor-models), /microsoft-copilot-studio/analytics-transcripts-powerapps variants still live. Any new material must use the successor URLs recorded in materials/quiz-research/.
 
 ## Material quality note (from full read-through, 2026-08-16)
 

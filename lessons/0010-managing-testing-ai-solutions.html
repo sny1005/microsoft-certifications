@@ -52,14 +52,14 @@
   <tr><td><strong>Simulation</strong></td><td>Adversarial and edge-case simulation pipelines</td><td>Conversation simulation + the interactive test canvas</td></tr>
   <tr><td><strong>Prompt &amp; behavior</strong></td><td>Evaluation pipelines — standard and custom evaluators</td><td>AI Evaluations (accuracy, relevance, groundedness, safety); test plans and scenario suites</td></tr>
   <tr><td><strong>Prebuilt-agent checks</strong></td><td><strong>Agent Evaluators</strong>: task navigation, intent resolution, tool invocation, groundedness, safety</td><td>Topic-level test cases; fallback behavior checks</td></tr>
-  <tr><td><strong>Regression</strong></td><td>Pipelines re-run eval suites on change</td><td><strong>Copilot Studio Kit</strong> — automated regression via Conversation KPI test cases</td></tr>
+  <tr><td><strong>Regression</strong></td><td>Pipelines re-run eval suites on change</td><td><strong>Copilot Agent Kit</strong> — automated regression via Kit test runs over Conversation KPIs</td></tr>
   <tr><td><strong>Safety</strong></td><td>Red-teaming; guardrail testing</td><td>Guardrail bypass attempts; edge-case review</td></tr>
   <tr><td><strong>Performance/load</strong></td><td>Load testing</td><td>Conversation KPI thresholds (per-turn latency)</td></tr>
   <tr><td><strong>Logging/tracing</strong></td><td>Tracing + Azure Monitor</td><td>Transcript analysis in Dataverse</td></tr>
   <tr><td><strong>Model comparison</strong></td><td>Benchmarking against alternative models; data-drift detection</td><td>—</td></tr>
 </table>
 
-<p><strong>Conversation KPI test cases</strong> deserve the exact definition: they replay user/bot turns and assert <em>per-turn</em> KPI thresholds — latency and intent accuracy at each turn — and the Copilot Studio Kit automates running them as a regression suite. Thresholds, not exact values: you assert "under 2 seconds," never "1.83 seconds."</p>
+<p><strong>Conversation KPIs</strong> deserve the exact definition: the Copilot Agent Kit aggregates sessions, turns, and outcomes (including partially resolved) into Dataverse with sample Power BI reports — <strong>generated automatically twice per day</strong> (auto runs process up to 75,000 transcripts; on-demand runs up to 50,000) with indefinite retention. Per-turn thresholds belong to the Kit's test runs: assert "under 2 seconds," never "1.83 seconds." [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-conversation-kpi">source</a>]</p>
 
 <h2>Quality metrics: the six categories</h2>
 
@@ -95,7 +95,7 @@
 
 <div class="recall">
 <span class="boxlabel">Recall before you continue</span>
-Close your scroll position. From memory: <strong>(1)</strong> the six test-plan elements; <strong>(2)</strong> the six quality-metric categories; <strong>(3)</strong> what a Conversation KPI test case asserts. Two "six lists" in one lesson — don't blend them.
+Close your scroll position. From memory: <strong>(1)</strong> the six test-plan elements; <strong>(2)</strong> the six quality-metric categories; <strong>(3)</strong> what Conversation KPIs aggregate and how often they generate. Two "six lists" in one lesson — don't blend them.
 </div>
 
 <h2>End-to-end scenarios and Copilot-built test cases</h2>
@@ -119,9 +119,9 @@ Close your scroll position. From memory: <strong>(1)</strong> the six test-plan 
   <p class="q">2. Which toolset replays user/bot turns and asserts per-turn latency and intent accuracy?</p>
   <button class="opt" data-key="a">Foundry Agent Evaluators</button>
   <button class="opt" data-key="b">AI Evaluations in Copilot Studio</button>
-  <button class="opt" data-key="c">Conversation KPI test cases in the Copilot Studio Kit</button>
+  <button class="opt" data-key="c">Conversation KPIs in the Copilot Agent Kit</button>
   <button class="opt" data-key="d">Red-teaming simulation pipelines</button>
-  <p class="why">Conversation KPI test cases are the Kit's regression artifact: defined turn sequences with per-turn KPI thresholds — latency, intent accuracy. Agent Evaluators score prebuilt-agent behaviors; AI Evaluations score response quality; red-teaming hunts safety failures.</p>
+  <p class="why">Conversation KPIs are the Kit's regression telemetry — sessions, turns, and outcomes aggregated into Dataverse (including partially resolved), generating automatically twice per day. Agent Evaluators score prebuilt-agent behaviors; AI Evaluations score response quality; red-teaming hunts safety failures.</p>
 </div>
 
 <div class="quiz-q" data-answer="a">
@@ -184,7 +184,7 @@ Close your scroll position. From memory: <strong>(1)</strong> the six test-plan 
 
 <p><strong>A.</strong> Northwind's returns agent (lesson 9's case) now has a fix pending: refreshed policy knowledge plus a repaired order-lookup connector. The release board asks what proves the fix is safe to ship. Design the test and regression package.</p>
 <details><summary>Your design?</summary>
-<p><strong>Change impact analysis first:</strong> two modified elements — knowledge sources and the order-lookup connector — so affected workflows are returns-policy answers and refund-status lookups; test priorities focus there, with the full suite re-run after. <strong>Test package:</strong> (1) scenario suites replaying the real failure transcripts from the baseline as regression cases — superseded-policy questions must now cite current policy; lookup sessions must complete without timeout; (2) input quality checks with incomplete and ambiguous refund requests; (3) Conversation KPI test cases asserting per-turn latency on the lookup path; (4) AI Evaluations for accuracy, relevance, groundedness, tone on sample outputs; (5) safety/adversarial edge cases on refund exceptions. <strong>Gates:</strong> coverage of topics/tools/fallback, thresholds met in a validated environment, auditable records retained, rollback plan ready. <strong>Then</strong> ship, and validate with before/after telemetry against lesson 9's baseline — the testing loop and the monitoring loop meet here. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">source</a>]</p>
+<p><strong>Change impact analysis first:</strong> two modified elements — knowledge sources and the order-lookup connector — so affected workflows are returns-policy answers and refund-status lookups; test priorities focus there, with the full suite re-run after. <strong>Test package:</strong> (1) scenario suites replaying the real failure transcripts from the baseline as regression cases — superseded-policy questions must now cite current policy; lookup sessions must complete without timeout; (2) input quality checks with incomplete and ambiguous refund requests; (3) Kit test runs asserting latency thresholds on the lookup path; (4) AI Evaluations for accuracy, relevance, groundedness, tone on sample outputs; (5) safety/adversarial edge cases on refund exceptions. <strong>Gates:</strong> coverage of topics/tools/fallback, thresholds met in a validated environment, auditable records retained, rollback plan ready. <strong>Then</strong> ship, and validate with before/after telemetry against lesson 9's baseline — the testing loop and the monitoring loop meet here. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">source</a>]</p>
 </details>
 
 <div class="ai103">
@@ -199,7 +199,7 @@ You can now write a complete agent test plan — six elements, matched toolset, 
 
 <div class="source-box">
 <span class="boxlabel">Primary source to read</span>
-<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">Copilot Studio Kit overview</a> (~20 min) — the regression and Conversation KPI test-case machinery this lesson's automation story rests on.
+<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">Copilot Agent Kit overview</a> (~20 min) — the regression, batch-test, and Conversation KPI machinery this lesson's automation story rests on.
 </div>
 
 <div class="teacher">
