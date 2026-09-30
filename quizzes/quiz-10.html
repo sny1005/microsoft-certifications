@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 10: Design the ALM process for AI-powered business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 10 quiz</h1>
+<p class="subtitle">Design the ALM process · covers <a href="../lessons/0011-designing-alm-ai-solutions.html">lesson 0011</a> — environments, version control, pipelines, model lifecycle, and rollback</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. A retailer prepares an order-status agent for release. The architecture board requires performance, end-to-end, and regression validation against realistic data before any user sees the change. Which environment hosts that work?</p>
+  <button class="opt" data-key="a">Development environment with sample data</button>
+  <button class="opt" data-key="b">Managed production environment</button>
+  <button class="opt" data-key="c">User acceptance testing environment</button>
+  <button class="opt" data-key="d">Default environment shared tenant-wide</button>
+  <p class="why">The UAT/test tier exists for realistic-data validation — performance, end-to-end, and regression before release. Dev uses isolated/sample data; prod is stable and governed; the default environment is never a validation tier.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">2. A maker hard-codes a sandbox API key inside an agent's flow. Security review fails, and the key must differ per environment. Which ALM construct fixes both findings?</p>
+  <button class="opt" data-key="a">Environment-specific Dataverse tables</button>
+  <button class="opt" data-key="b">Manual re-export per target environment</button>
+  <button class="opt" data-key="c">Direct connector sharing from production</button>
+  <button class="opt" data-key="d">Connection references with environment variables</button>
+  <p class="why">Connection references plus environment variables decouple per-environment credentials and configuration from agent logic; secrets belong in Key Vault or environment variables — never literals. Re-export and prod sharing are anti-patterns.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">3. What does the YAML-based representation of Copilot Studio agents enable?</p>
+  <button class="opt" data-key="a">Automatic channel publishing to Teams</button>
+  <button class="opt" data-key="b">File-based, diff-friendly version control with GitHub/Azure DevOps</button>
+  <button class="opt" data-key="c">Runtime encryption of conversation payloads</button>
+  <button class="opt" data-key="d">License-neutral agent consumption billing</button>
+  <p class="why">The YAML representation is file-based agent state that diffs cleanly and works with GitHub/Azure DevOps — enabling source-controlled agent definitions and consistent versioning across environments. It's a source-control story, not runtime or billing.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">4. An insurance firm must move a Copilot Studio agent — topics, knowledge configuration, actions — from dev to test to prod with approval gates and an audit trail of each import. Which mechanism?</p>
+  <button class="opt" data-key="a">Managed solution promoted through pipelines</button>
+  <button class="opt" data-key="b">Copying the agent definition file manually</button>
+  <button class="opt" data-key="c">Rebuilding the agent in each environment</button>
+  <button class="opt" data-key="d">Sharing the agent URL with testers</button>
+  <p class="why">Solutions are the unit of movement between environments, and pipelines automate promotion with tracked import history and approval gates. Manual copying and rebuilding forfeit both gates and audit; a shared URL isn't a deployment.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. What does import history give an ALM process?</p>
+  <button class="opt" data-key="a">A marketing audit of feature adoption</button>
+  <button class="opt" data-key="b">Billing reconciliation across environments</button>
+  <button class="opt" data-key="c">A tracked record of each promotion for audit and rollback</button>
+  <button class="opt" data-key="d">License-compliance evidence per maker</button>
+  <p class="why">Each solution import into a target is tracked in import history — the audit trail that pairs with versioning to make last-known-good rollback possible. It records deployments, not marketing, billing, or licensing.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">6. Two hours after a finance agent update, transcripts show guardrail violations and integration failures. What is the designed first response?</p>
+  <button class="opt" data-key="a">Rebuild the agent from the dev branch</button>
+  <button class="opt" data-key="b">Wait for the next scheduled release window</button>
+  <button class="opt" data-key="c">Disable logging to reduce error volume</button>
+  <button class="opt" data-key="d">Roll back to the last-known-good version</button>
+  <p class="why">Guardrail violations and integration failures are rollback triggers; the rollback design restores the last-known-good version from solution versioning and import history. Rebuilding is slow, waiting extends exposure, and disabling logging is malpractice.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">7. Which release strategy runs two environments in parallel and switches traffic after validation?</p>
+  <button class="opt" data-key="a">Incremental cohort-based rollout</button>
+  <button class="opt" data-key="b">Blue-green deployment</button>
+  <button class="opt" data-key="c">Staged deployment dev→UAT→prod</button>
+  <button class="opt" data-key="d">A/B testing of prompt variants</button>
+  <p class="why">Blue-green runs two versions (blue stable, green new) in parallel environments and switches traffic after validation. Cohort rollout meters user exposure; staged deployment governs environments, not traffic; A/B compares variants, not environments.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">8. A bank pins a Foundry model version per environment; production quality slowly degrades against its baseline over several weeks. Which lifecycle process is designed for this?</p>
+  <button class="opt" data-key="a">Scheduled evaluation with documented retrain-or-replace decisions</button>
+  <button class="opt" data-key="b">Immediate fine-tuning on production traffic</button>
+  <button class="opt" data-key="c">Leaving the version pinned indefinitely</button>
+  <button class="opt" data-key="d">Raising token limits to improve quality</button>
+  <p class="why">The model lifecycle pairs monitoring with regular evaluation against the baseline, documented retraining triggers, and rollback criteria when degradation is detected. Fine-tuning on prod traffic is ungoverned; pinning forever ignores drift; token limits don't fix a degrading model.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> List the five version-controlled asset classes from memory (code, prompts/instructions, knowledge configs, connectors, environment configuration). Then walk your last project: which class was missing from source control, and what would its absence break during rollback?</p>
+<p><strong>B.</strong> Write your rollback plan for a live agent: triggers, version history, automated mechanisms, staged re-introduction, recovery workflow order, and documentation ownership. Then check the six-element table in lesson 0011 — a plan missing "staged re-introduction" tends to re-break production.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-c · 2-d · 3-b · 4-a · 5-c · 6-d · 7-b · 8-a — one point each; 7+ is ready for module 11.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 10 · Lesson: <a href="../lessons/0011-designing-alm-ai-solutions.html">lesson 0011</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-09.html">module 9</a> · Next: <a href="quiz-11.html">module 11</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

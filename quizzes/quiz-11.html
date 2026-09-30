@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 11: Responsible AI, security, governance, risk, and compliance</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 11 quiz</h1>
+<p class="subtitle">Responsible AI, security, governance · covers <a href="../lessons/0012-responsible-ai-security-governance.html">lesson 0012</a> — principles, guardrails, prompt injection, residency, and audit trails</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. A maker's new agent combines a SharePoint lookup connector classified Business with a public-website knowledge connector classified Non-business. Publishing fails with a data-policy error. Why?</p>
+  <button class="opt" data-key="a">Public websites need premium licensing first</button>
+  <button class="opt" data-key="b">SharePoint sources require managed environments</button>
+  <button class="opt" data-key="c">Connectors in different data groups cannot share data</button>
+  <button class="opt" data-key="d">Knowledge sources must be tenant-approved lists</button>
+  <p class="why">In a data policy, connectors sit in Business / Non-business / Blocked groups, and data cannot be shared among connectors in different groups — the agent can't mix them. Licensing and managed-environment status are unrelated to the policy error.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. A compliance officer claims agents built before 2025 stay exempt from data-policy enforcement under a legacy exemption. What is the current enforcement state?</p>
+  <button class="opt" data-key="a">Enforcement applies to all tenants; exemptions are no longer supported</button>
+  <button class="opt" data-key="b">Exemptions persist until each agent is republished</button>
+  <button class="opt" data-key="c">Only newly created environments fall under enforcement</button>
+  <button class="opt" data-key="d">Enforcement requires opting in per environment</button>
+  <p class="why">Since early 2025, data-policy enforcement is in effect for all tenants and previously exempted agents are all subject to enforcement. There is no grandfathering and no per-environment opt-in.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">3. Security mandates that no unauthenticated visitor can ever chat with a company agent. Which data-policy control enforces this?</p>
+  <button class="opt" data-key="a">Blocking the Omnichannel connector</button>
+  <button class="opt" data-key="b">Blocking Chat without Microsoft Entra ID authentication</button>
+  <button class="opt" data-key="c">Blocking the HTTP connector</button>
+  <button class="opt" data-key="d">Blocking the Microsoft Copilot Studio connector</button>
+  <p class="why">Blocking the "Chat without Microsoft Entra ID authentication in Copilot Studio" connector forces makers to configure Microsoft or Entra ID authentication. The other blocks target channels, HTTP calls, and evaluations/triggers — not authentication.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">4. A team exposes an orders MCP server to a declarative Microsoft 365 Copilot agent. A developer proposes authenticating with a shared API key. Why is that wrong?</p>
+  <button class="opt" data-key="a">API keys need Microsoft certification first</button>
+  <button class="opt" data-key="b">API-key authentication is unsupported for MCP plugins</button>
+  <button class="opt" data-key="c">MCP servers cannot require any authentication</button>
+  <button class="opt" data-key="d">Declarative agents prohibit external calls</button>
+  <p class="why">API-key authentication is supported for API plugins only — never MCP plugins. MCP plugins use Entra SSO, OAuth 2.0, or dynamic client registration, with credentials in the Microsoft Enterprise token store.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. Red-team testers plant text inside a support ticket that instructs the agent to email internal data to an external address. Which mitigation set matches Microsoft's guidance?</p>
+  <button class="opt" data-key="a">Longer system prompts restating the policy</button>
+  <button class="opt" data-key="b">Disabling all connectors in the environment</button>
+  <button class="opt" data-key="c">Prompt shields plus least-privilege tool scoping and approval gates</button>
+  <button class="opt" data-key="d">Rotating service accounts each release cycle</button>
+  <p class="why">Prompt injection is mitigated in layers: prompt shields and input filtering, treating retrieved content as untrusted, least-privilege tool scoping so a hijacked agent can't do damage, and human approval gates for consequential actions. Longer prompts and credential rotation don't stop the class; disabling connectors kills the solution.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">6. Which set lists Microsoft's six Responsible AI principles?</p>
+  <button class="opt" data-key="a">Fairness, Reliability &amp; Safety, Privacy &amp; Security, Inclusiveness, Transparency, Accountability</button>
+  <button class="opt" data-key="b">Fairness, Safety, Privacy, Equality, Openness, Responsibility</button>
+  <button class="opt" data-key="c">Fairness, Reliability, Security, Inclusion, Clarity, Ownership</button>
+  <button class="opt" data-key="d">Trust, Safety, Privacy, Fairness, Clarity, Duty</button>
+  <p class="why">The six are exact — and they pair up: Reliability &amp; Safety, Privacy &amp; Security. The distractors are plausible paraphrases; precision on this list is exam currency.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">7. Which guardrail category is configured through approved knowledge sources and data boundaries?</p>
+  <button class="opt" data-key="a">Topic-level, via restricted topics</button>
+  <button class="opt" data-key="b">Behavioral, via system instructions</button>
+  <button class="opt" data-key="c">Safety, via content filtering</button>
+  <button class="opt" data-key="d">Grounding/data, via approved knowledge sources</button>
+  <p class="why">Grounding/data guardrails are the approved-sources-and-boundaries pair. Topic-level uses restricted topics, behavioral uses system instructions (tone, prohibited actions, escalation), and safety uses content filtering — four categories, four surfaces.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. GDPR Article 22 surfaces in an agent design where?</p>
+  <button class="opt" data-key="a">Choosing between blocklists and allowlists</button>
+  <button class="opt" data-key="b">Pinning the Copilot Studio environment region</button>
+  <button class="opt" data-key="c">Rotating connector credentials quarterly</button>
+  <button class="opt" data-key="d">Human oversight for automated decisions with legal or significant effects</button>
+  <p class="why">Article 22 governs automated decision-making: decisions with legal or similarly significant effects require human oversight, escalation paths, and documented approval gates. Region pinning is residency; rotation is hygiene; blocklists are content safety.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Recite all six RAI principles with one agent-specific control each (e.g., Accountability → audit trails; Transparency → AI-content disclosure). Then run your current project's last design review against them — which principle had no named control?</p>
+<p><strong>B.</strong> Build the layered defense against prompt injection for an agent that reads customer emails and triggers refunds: shields, untrusted-input treatment, tool scoping, approval gates, monitoring. Then note which layer your organization would actually skip under deadline pressure — that's your residual risk.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-c · 2-a · 3-b · 4-b · 5-c · 6-a · 7-d · 8-d — one point each; 7+ means the full course content is behind you — on to the practice assessment.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 11 · Lesson: <a href="../lessons/0012-responsible-ai-security-governance.html">lesson 0012</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-10.html">module 10</a> · Next: the <a href="https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/">official practice assessment</a> and the exam sandbox
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
