@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 2: Analyze requirements for AI-powered business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 2 quiz</h1>
+<p class="subtitle">Analyze requirements · covers <a href="../lessons/0002-grounding-data-ai-ready-estate.html">lesson 0002</a> — agents' value, the five grounding dimensions, and the AI-ready estate</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. Which option is NOT one of the five grounding-data dimensions?</p>
+  <button class="opt" data-key="a">Accuracy of the content</button>
+  <button class="opt" data-key="b">Scalability of the storage tier</button>
+  <button class="opt" data-key="c">Timeliness of the content</button>
+  <button class="opt" data-key="d">Cleanliness of the content</button>
+  <p class="why">The five dimensions are accuracy, relevance, timeliness, cleanliness, and availability. Storage scalability is an infrastructure concern, not a grounding-content dimension — the distractor pattern swaps a platform property in for a content property.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. "Data pollution" in a grounding corpus refers to:</p>
+  <button class="opt" data-key="a">Content that has grown stale since its last review</button>
+  <button class="opt" data-key="b">Permissions that were never granted to end users</button>
+  <button class="opt" data-key="c">Duplicates, stray metadata, and noise degrading retrieval</button>
+  <button class="opt" data-key="d">Sensitive records stored without encryption at rest</button>
+  <p class="why">Data pollution is the cleanliness dimension's failure mode: duplicates, stray metadata, and noise degrade embeddings and retrieval precision. Staleness is timeliness; permission gaps are availability; unencrypted PII is security, not grounding quality.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. The Copilot Retrieval API never returns content beyond the calling user's access. Which grounding dimension does this protect?</p>
+  <button class="opt" data-key="a">Availability, as access-bounded retrievability</button>
+  <button class="opt" data-key="b">Relevance, as intent-matched retrieval</button>
+  <button class="opt" data-key="c">Timeliness, as continuously indexed content</button>
+  <button class="opt" data-key="d">Accuracy, as SME-verified content</button>
+  <p class="why">Availability means the content is both accessible and indexable — and retrieval is bounded by the user's permissions, so the API simply never surfaces content the caller can't see. Relevance, timeliness, and accuracy describe the content itself, not the access path.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. Which sequence is the RAG grounding pipeline?</p>
+  <button class="opt" data-key="a">Chunk → ingest → embed → clean → index → retrieve → assemble</button>
+  <button class="opt" data-key="b">Embed → chunk → ingest → clean → retrieve → index → assemble</button>
+  <button class="opt" data-key="c">Retrieve → index → chunk → embed → clean → ingest → assemble</button>
+  <button class="opt" data-key="d">Ingest → clean → chunk → embed → index → retrieve → assemble</button>
+  <p class="why">The pipeline is ordered: ingestion/preparation first, cleaning, chunking to fit model context and semantic boundaries, embedding, indexing, retrieval, then prompt assembly with citations. Every distractor starts or connects the stages out of order — you can't chunk what you haven't ingested, or retrieve from what you haven't indexed.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. A manager types a natural-language question and gets last quarter's churn trend with outliers highlighted. Which agent value category is this?</p>
+  <button class="opt" data-key="a">Task automation</button>
+  <button class="opt" data-key="b">Data analytics</button>
+  <button class="opt" data-key="c">Decision automation</button>
+  <button class="opt" data-key="d">Document storage</button>
+  <p class="why">Natural language to insights — trends, outliers, on-demand visualizations, dashboard interpretation — is the data-analytics category. Task automation would perform an operation; decision-making assistance would recommend an action.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">6. When selecting processes for agent automation, the module's best practice is:</p>
+  <button class="opt" data-key="a">Automate repetitive work; reserve critical thinking for people</button>
+  <button class="opt" data-key="b">Automate critical-thinking tasks first for maximum value</button>
+  <button class="opt" data-key="c">Automate whichever process has the largest dataset</button>
+  <button class="opt" data-key="d">Automate whatever leadership personally ranks highest</button>
+  <p class="why">Start with the business outcome and automate repetitive work — critical thinking stays with people. The biggest dataset and the executive's pet process are not selection criteria; automating judgment calls first is the anti-pattern.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">7. Which lists the Azure data-estate layers in feeding order for AI?</p>
+  <button class="opt" data-key="a">AI apps → intelligence → analytical → operational</button>
+  <button class="opt" data-key="b">Intelligence → operational → analytical → AI apps</button>
+  <button class="opt" data-key="c">Operational → analytical → intelligence → AI apps/agents</button>
+  <button class="opt" data-key="d">Analytical → operational → intelligence → AI apps</button>
+  <p class="why">Data flows upward: operational databases (Cosmos DB, SQL, PostgreSQL) feed analytical stores (Fabric Lakehouse/Warehouse), which feed the intelligence layer (Azure AI Search, semantic ranking, vector search), which serves AI apps and agents. Both reverse orders and both scrambled orders break the dependency chain.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. A policy KB is refreshed weekly, but the agent still cites last month's version. Which dimension failed?</p>
+  <button class="opt" data-key="a">Accuracy</button>
+  <button class="opt" data-key="b">Cleanliness</button>
+  <button class="opt" data-key="c">Relevance</button>
+  <button class="opt" data-key="d">Timeliness</button>
+  <p class="why">Timeliness is about content currency — the semantic index updates continuously, but refresh schedules can lag, and a stale index yields stale citations. The content itself is accurate and clean; it's simply not current.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Draw the five grounding dimensions from memory and write one failure mode for each. Then check: accuracy → misinformation; relevance → conceptually-similar-but-wrong retrieval; timeliness → stale citations; cleanliness → data pollution; availability → content missing from retrieval (permissions or indexing). Any failure mode you couldn't name is an exam question waiting.</p>
+<p><strong>B.</strong> For each content type, name its best home in the AI-ready estate: transactional records, structured knowledge for precise retrieval, unstructured documents, analytical aggregates. Then check: Dataverse · Azure AI Search (semi-structured/large volume) · SharePoint/OneDrive (ingested via Dataverse) · Fabric Lakehouse/Warehouse. If you placed two in the same tier, say why that content differs.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-b · 2-c · 3-a · 4-d · 5-b · 6-a · 7-c · 8-d — one point each; 7+ is ready for module 3.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 2 · Lesson: <a href="../lessons/0002-grounding-data-ai-ready-estate.html">lesson 0002</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-01.html">module 1</a> · Next: <a href="quiz-03.html">module 3</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
