@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0011 — Designing the ALM process for AI solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Designing the ALM process for AI solutions</h1>
+<p class="subtitle">Environments, version control, pipelines, model lifecycle, and rollback — shipping agents without shipping chaos</p>
+
+<p>Lesson 11 of your AB-100 course. ALM for agents is classic ALM with four new species of artifact: <strong>data, prompts, models, and agents themselves</strong> all version and promote across environments. The exam bullet list makes this concrete — design the ALM process for data used in AI models and agents, for Copilot Studio agents/connectors/actions, for Foundry Agents Service, for custom AI models, and for AI in both D365 families. One theme binds them: <strong>everything an agent depends on must be versioned, environment-pinned, and promotable through gates.</strong> [<a href="https://learn.microsoft.com/en-us/training/modules/design-alm-ai-powered-business-solutions/">source</a>]</p>
+
+<div class="recall">
+<span class="boxlabel">Recall so far</span>
+<p>Don't scroll back to earlier lessons. Answer each from memory, then open the reveal.</p>
+<p><strong>1.</strong> (Lesson 2) What distinguished <em>red</em> from <em>gold</em> datasets?</p>
+<details><summary>Reveal</summary>
+<p><strong>Red</strong> = mutable, experimental data for development; <strong>gold</strong> = frozen, promoted, immutable evaluation and production data. ALM formalizes that split: red lives in dev, gold is what validation gates run against, and promotion is the act of freezing.</p>
+</details>
+<p><strong>2.</strong> (Lesson 10) Name three artifacts a regression package must carry.</p>
+<details><summary>Reveal</summary>
+<p>Baseline behaviors, retest suites (critical paths first), automated execution wired into update cycles — plus environment consistency (config parity, controlled inputs, isolated environments). This lesson supplies the environments and the pipeline that move it all.</p>
+</details>
+<p><strong>3.</strong> (Lesson 7) Which Copilot Studio representation makes agents version-controllable?</p>
+<details><summary>Reveal</summary>
+<p>The <strong>YAML-based representation</strong> — file-based agent state that diffs cleanly and works with GitHub/Azure DevOps, enabling source-controlled agent definitions and consistent versioning across environments.</p>
+</details>
+</div>
+
+<h2>Environment strategy: the delivery chassis</h2>
+
+<p>Three tiers, each with a stated purpose: <strong>Development</strong> (build and modify, isolated testing, prompt/knowledge updates), <strong>UAT</strong> (realistic data, performance testing, stakeholder review, approval gates), <strong>Production</strong> (controlled, governed, monitored). Managed environments add the governance layer — DLP policies, usage insights, controlled sharing. [<a href="https://learn.microsoft.com/en-us/power-platform/alm/environment-strategy">source</a>]</p>
+
+<p>Design considerations: <strong>isolation</strong> (security boundaries, controlled access, separated data sets), <strong>data residency and region constraints</strong>, <strong>environment-specific configuration</strong> (connectors, secrets, API keys, model versions), and <strong>controlled promotion</strong> through dev→UAT→prod gates. Multi-region adds regional availability, language/localization, latency, and compliance rules to the same grid. Models are pinned per environment with version consistency validated across tiers before deployment.</p>
+
+<h2>Version control: what goes in the repo</h2>
+
+<p>Version-controlled assets for an AI solution: code components; <strong>prompts and instructions</strong>; knowledge-source configurations; connectors and integrations; environment configurations (as variables, never literals). Practices: small focused commits with descriptive messages; feature-based branching with dev branches, staging for UAT, release branches for prod; tagging for release markers, rollback points, and model/prompt versions. Rollback works by reverting to a prior version, redeploying the stable configuration, or disabling recent changes — tags identify stable builds. Traceability ties commits to requirements and incidents, aligns tags with releases, and documents approvals. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/alm-accelerator-source-control-strategy">source</a>]</p>
+
+<h2>Pipelines: build → test → deploy</h2>
+
+<p>Pipeline stages: <strong>Build</strong> (package artifacts, validate configurations, run automated checks) → <strong>Test</strong> (quality gates: accuracy, safety, consistency, performance thresholds — lesson 10's package) → <strong>Deployment</strong> (environment-specific configs, staged rollout, approval gates). Automated validation covers prompt/schema validation, test-case execution, data-integrity checks, and connector/dependency checks. [<a href="https://learn.microsoft.com/en-us/power-platform/alm/pipelines-overview">source</a>]</p>
+
+<p>Tooling by team profile: <strong>Azure DevOps</strong> pipelines (YAML, repos), <strong>GitHub Actions</strong>, and <strong>Power Platform pipelines</strong> — the out-of-the-box stages that suit low-code teams; large D365/AI programs often blend DevOps tooling with the Power Platform build tools. Best practices: environment-specific variables, secrets management, rollback logic, deployment approvals. Release strategies: <strong>staged deployment</strong> (dev→UAT→prod), <strong>incremental rollout</strong> (cohort-based), <strong>blue-green</strong> (parallel environments with a traffic switch). Deployment gates: testing complete, approval sign-offs, compliance checks, rollback plan readiness.</p>
+
+<h2>Model lifecycle and deployment</h2>
+
+<p>The model lifecycle: <strong>Development</strong> (choose model/version, prompt design, grounding config) → <strong>Validation</strong> (eval metrics, safety testing, red-teaming, quality thresholds) → <strong>Deployment</strong> (environment promotion, config management, approval gates) → <strong>Monitoring</strong> (drift detection, quality signals, guardrail activity, usage patterns) → <strong>Improvement/Retirement</strong> (model updates, grounding refreshes, prompt refinement, rollback). Drift management runs regular eval cycles, compares outputs, performs error analysis, updates knowledge/training, and reverts on degradation. [<a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/operational-excellence/machine-learning-operations-genaiops">source</a>]</p>
+
+<p>In <strong>Foundry</strong>, deployment approaches split by workload shape: <strong>serverless</strong> (rapid, minimal setup, on-demand scaling) versus <strong>managed compute</strong> (predictable workloads, custom configs, cost optimization). Release process: staged rollout cohort-by-cohort, blue-green with a traffic switch, A/B comparisons on metrics between versions. Safety checks: eval thresholds, safety validations, deployment approvals, rollback triggers. Governance: clear ownership, documented configs, access controls, audit trails. [<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/model-catalog-overview">source</a>]</p>
+
+<p>In <strong>D365 and Power Platform</strong>: deployment patterns include enabling Copilot features, embedded AI workflows, background AI processes, and AI-generated content/actions. Considerations: version compatibility with feature and module updates, per-environment feature configuration (enable/disable, role-based access, prompt/behavior config), regional availability (residency, latency, feature availability). Power Platform adds environment configuration (default vs dedicated, region, DLP), connectors/integrations (connection configs, credential and secret management, authentication), and dependency management (solution dependencies, component ordering, environment alignment). Strategies: staged rollout, targeted group deployments, feature-flagged enablement.</p>
+
+<h2>Monitoring, maintenance, and rollback</h2>
+
+<p>ALM's operational half: monitor performance (latency, throughput, failures), quality (accuracy/consistency checks, sampling, scoring), usage (adoption, volumes, patterns), and compliance (guardrail events, policy violations, audit logs). <strong>Drift detection</strong> compares current against baseline outputs, catches subtle degradation, triggers alerts, and schedules evals. Maintenance refreshes knowledge, refines prompts, updates models, and keeps integrations (connector updates, credential rotation) healthy — on a scheduled review cycle with stakeholder approval, versioned updates, and regression testing before promotion. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/alm-accelerator-monitor-telemetry">source</a>]</p>
+
+<p><strong>Rollback design</strong> — the exam's favorite ALM scenario:</p>
+
+<table>
+  <tr><th>Element</th><th>Content</th></tr>
+  <tr><td><strong>Triggers</strong></td><td>Degraded accuracy; unexpected behavior; safety/guardrail violations; performance regression; integration failures</td></tr>
+  <tr><td><strong>Version history</strong></td><td>Prior configs, prompts, model versions, knowledge sources retained; releases tracked</td></tr>
+  <tr><td><strong>Automated mechanisms</strong></td><td>Revert to last known good; scripted redeployment; feature toggles</td></tr>
+  <tr><td><strong>Staged re-introduction</strong></td><td>Test before re-deploy; staged rollout after rollback; validation before full usage resumes</td></tr>
+  <tr><td><strong>Recovery workflow</strong></td><td>Detect issue → trigger rollback → validate environment stability → notify stakeholders → corrective actions</td></tr>
+  <tr><td><strong>Documentation</strong></td><td>Rollback criteria and steps, ownership, escalation procedures — written before the incident</td></tr>
+</table>
+
+<div class="recall">
+<span class="boxlabel">Recall before you continue</span>
+Close your scroll position. From memory: <strong>(1)</strong> the three environment tiers and what UAT uniquely adds; <strong>(2)</strong> the five lifecycle stages of a model; <strong>(3)</strong> five rollback triggers. Then the pipeline stage order: build, test, deploy.
+</div>
+
+<h2>Check yourself</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A UAT gate for a customer-service agent must do something dev never did. What?</p>
+  <button class="opt" data-key="a">Run unit tests on prompt templates</button>
+  <button class="opt" data-key="b">Validate against realistic data with stakeholder review and approval gates</button>
+  <button class="opt" data-key="c">Apply DLP policies to connectors</button>
+  <button class="opt" data-key="d">Pin model versions for the tenant</button>
+  <p class="why">UAT's stated purpose: realistic data, performance testing, stakeholder review, approval gates — validation against production-shaped reality. Unit tests belong to dev/build; DLP and version pinning exist across tiers as configuration, not as UAT's distinguishing act.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. A low-code team must move a Copilot Studio agent from dev to prod with approvals, without writing pipeline YAML. Best fit?</p>
+  <button class="opt" data-key="a">Hand-rolled PowerShell deployment scripts</button>
+  <button class="opt" data-key="b">Manual solution export/import with a checklist</button>
+  <button class="opt" data-key="c">Power Platform pipelines' out-of-the-box stages</button>
+  <button class="opt" data-key="d">Foundry managed compute deployments</button>
+  <p class="why">Power Platform pipelines provide the build→test→release stages with approvals natively — the tool designed for low-code audiences. Scripts and manual imports lack gates and auditability; Foundry deployment is the model-plane, not the agent-plane.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. Which artifact set must be version-controlled for an agent solution?</p>
+  <button class="opt" data-key="a">Code, prompts/instructions, knowledge configs, connectors, environment configurations</button>
+  <button class="opt" data-key="b">Code and solution zips only — knowledge stays governed in-app</button>
+  <button class="opt" data-key="c">Prompts and models only — connectors are vendor-managed</button>
+  <button class="opt" data-key="d">Environment configurations only — agents version themselves</button>
+  <p class="why">The module's list is exactly: code components; prompts + instructions; knowledge sources/configurations; connectors/integrations; environment configurations. Leaving any behind breaks rollback completeness — an agent restored without its knowledge config isn't the same agent.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. A predictable-throughput finance summarization model needs custom configuration and steady cost. Which Foundry deployment approach?</p>
+  <button class="opt" data-key="a">Serverless, for on-demand scaling</button>
+  <button class="opt" data-key="b">Batch endpoints with hourly scheduling</button>
+  <button class="opt" data-key="c">Bring-your-own container on Kubernetes</button>
+  <button class="opt" data-key="d">Managed compute</button>
+  <p class="why">Managed compute is the stated choice for predictable workloads, custom configuration, and cost optimization; serverless suits rapid, minimal-setup, on-demand scaling. Batch endpoints and hand-rolled containers aren't the module's named dichotomy.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. Production accuracy degrades slowly over six weeks; no release went out. What ALM mechanism was missing?</p>
+  <button class="opt" data-key="a">Deployment approval gates</button>
+  <button class="opt" data-key="b">Scheduled drift detection against baseline outputs</button>
+  <button class="opt" data-key="c">Environment-specific connection references</button>
+  <button class="opt" data-key="d">Feature-flagged enablement</button>
+  <p class="why">Slow degradation with no release is drift's signature — drift detection compares current outputs to baselines on a schedule and triggers alerts. Gates, connection refs, and flags govern releases and config, not quality decay between them.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. Mid-rollout, guardrail violations spike. Put the recovery workflow in order.</p>
+  <button class="opt" data-key="a">Notify stakeholders → rollback → validate stability → corrective actions</button>
+  <button class="opt" data-key="b">Corrective actions → validate → rollback → notify</button>
+  <button class="opt" data-key="c">Detect → trigger rollback → validate environment stability → notify stakeholders → corrective actions</button>
+  <button class="opt" data-key="d">Validate stability → detect → notify → rollback</button>
+  <p class="why">The documented workflow: detect issue, trigger rollback, validate environment stability, notify stakeholders, then corrective actions — safety first (stop the bleeding), then stability, then communication, then the fix. Reordering any of it trades user exposure for process comfort.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. A rollout wants 10% of users on the new agent version before fleet-wide release. Which release strategy pair fits?</p>
+  <button class="opt" data-key="a">Incremental (cohort-based) rollout; canary ring within it</button>
+  <button class="opt" data-key="b">Blue-green with full traffic switch on day one</button>
+  <button class="opt" data-key="c">Staged deployment dev→UAT→prod only</button>
+  <button class="opt" data-key="d">A/B testing against the retired agent</button>
+  <p class="why">Incremental/cohort rollout is exactly the cohort-based strategy — and the canary ring is its small-first instance. Blue-green switches traffic wholesale after validation; staged dev→UAT→prod governs environments, not user exposure; A/B against a retired agent isn't a comparison.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">8. Which connector-ALM practice is correct?</p>
+  <button class="opt" data-key="a">Hard-code API keys in the solution for reproducibility</button>
+  <button class="opt" data-key="b">Use connection references; store secrets in Key Vault or env vars</button>
+  <button class="opt" data-key="c">Recreate connectors manually in each environment</button>
+  <button class="opt" data-key="d">Copy production connection strings into UAT solutions</button>
+  <p class="why">Connection references decouple per-environment credentials and instances from agent logic; secrets live in Key Vault or environment variables, never literals. Manual recreation forfeits traceability, and copying prod strings into UAT is a security incident, not a practice.</p>
+</div>
+
+<h2>Apply it: design the ALM spine</h2>
+
+<p>Decide before opening the reveal.</p>
+
+<p><strong>A.</strong> Contoso's procurement agent suite runs in Copilot Studio with two custom Foundry models, F&amp;O client plugins, and a SharePoint knowledge base. Procurement demands: audited releases, quarterly UAT cycles with stakeholders, and a documented path back from any bad release. Design the ALM spine — environments, versioning, pipeline, and rollback — naming where each artifact type lives.</p>
+<details><summary>Your design?</summary>
+<p><strong>Environments:</strong> dedicated dev (red, experimental), UAT with realistic data and stakeholder sign-off (the quarterly cycle), managed production — each region-pinned for residency. <strong>Version control:</strong> Copilot Studio agents via their YAML representation in the repo; prompts and instructions as versioned files; knowledge-source configs documented; plugin code in feature branches; model versions pinned per environment; environment configuration as variables + connection references, secrets in Key Vault. <strong>Pipeline:</strong> Build (package managed solution, validate configs, prompt/schema checks) → Test (lesson 10's regression package as the quality gate: coverage, thresholds, KPI test cases) → Deploy (staged to UAT with approval gates, then prod; incremental cohort rollout for the agents). <strong>Model ALM:</strong> validation thresholds + red-teaming before promotion; blue-green switch for model versions; drift monitoring with scheduled evals. <strong>Rollback:</strong> triggers (accuracy, guardrail violations, performance, integration failures), retained version history across all artifact types, automated revert to last-known-good plus feature toggles, staged re-introduction after validation, and the recovery workflow documented — detect, rollback, validate, notify, correct — with ownership and escalation written before the incident. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/alm-accelerator-pipelines">source</a>]</p>
+</details>
+
+<div class="ai103">
+<span class="boxlabel">AI-103 accelerator</span>
+ALM is where your MLOps instincts pay rent in AI-103: model deployment via endpoints (serverless vs managed compute), deployment scripts and environment promotion, monitoring with drift detection, and rollback tooling. The AB-100 deltas you must bolt on: solution-aware ALM for low-code agents (managed solutions, connection references, Power Platform pipelines), prompt-as-artifact versioning, and the data ALM layer (red/gold, residency) that code-first projects often neglect.
+</div>
+
+<div class="win">
+<span class="boxlabel">Today's win</span>
+You can now design an agent solution's ALM spine — environment tiers, a complete versioned-asset list, a gated pipeline, model lifecycle with drift management, and a rollback plan written before the incident.
+</div>
+
+<div class="source-box">
+<span class="boxlabel">Primary source to read</span>
+<a href="https://learn.microsoft.com/en-us/power-platform/alm/pipelines-overview">Power Platform pipelines overview</a> (~15 min) — the out-of-the-box promotion machinery behind this lesson's pipeline stage.
+</div>
+
+<div class="teacher">
+Where does your current org's release process fall short of this spine — versioned prompts, pinned model versions, or rollback documentation? Push back; next lesson closes the course content with responsible AI, security, and governance in production.
+</div>
+
+<footer>
+AB-100 study workspace · Lesson 0011 · Prev: <a href="0010-managing-testing-ai-solutions.html">lesson 0010</a> · Glossary: <a href="../reference/glossary.html">ALM terms</a> · Quiz: <a href="../quizzes/quiz-10.html">module 10</a> · Next: lesson 0012 — responsible AI, security, and governance
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
