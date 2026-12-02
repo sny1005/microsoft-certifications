@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Retrieval evaluation</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>Retrieval evaluation</h1>
+<p class="subtitle">HNSW study — what the 90%+ figure is, and what it is not</p>
+
+<p>The role conversation will spend more time on quality, groundedness, relevance, safety, latency, and cost than on graph trivia. This page is the walk-through for the number that is already on the helpdesk CV line, and the refusal for any number on the other system.</p>
+
+<h2>Helpdesk RAG — the 90%+ figure</h2>
+
+<article class="system-card helpdesk">
+  <h3>Helpdesk RAG — confirmed</h3>
+  <ul>
+    <li>The tailored CV attaches <strong>90%+ retrieval accuracy</strong> to this system.</li>
+    <li>The figure came <strong>after BM25 was added to vector search</strong>.</li>
+    <li>The November note “semantic search” meant that same hybrid change. It did not mean Microsoft’s semantic ranker.</li>
+    <li>The evaluation was <strong>manual</strong>.</li>
+    <li>It covered <strong>100+ queries</strong>.</li>
+    <li><strong>Recall was not calculated.</strong></li>
+    <li>Who judged was <strong>not named</strong>.</li>
+  </ul>
+</article>
+
+<p>Those are the facts to say. The page does not leave 90%+ as an unknown, and it does not leave a blank that implies a recall@k figure can still be produced. Recall was not calculated. Do not convert 90%+ into recall@k, hit rate, or any other metric he did not compute. Do not invent who judged.</p>
+
+<h2>Vocabulary, for when a metric really was computed</h2>
+<p>Definitions only. Using the right word later is not permission to rename the helpdesk figure.</p>
+<ul>
+  <li><strong>Unit of retrieval.</strong> Document, chunk, or passage. A recall number is meaningless if the unit is unspoken. The unit for the 90%+ figure is still to confirm.</li>
+  <li><strong>Query set.</strong> A fixed set of questions. For the helpdesk, the known size is 100+ queries, judged manually.</li>
+  <li><strong>Gold labels.</strong> Which documents or chunks count as relevant, and who decided. Who judged this evaluation was not named.</li>
+  <li><strong>recall@k.</strong> Of the relevant items, the fraction that appear in the top <code>k</code>. Using the term means a <code>k</code> was chosen and misses were counted. He did not calculate recall for the 90%+ figure. Do not offer a <code>k</code>.</li>
+  <li><strong>precision@k / hit rate.</strong> Of the top <code>k</code>, how many are relevant; or whether at least one gold item is in the top <code>k</code>. People sometimes say “accuracy” when they mean a hit rate. He should keep the name “retrieval accuracy” unless he has a more precise name he actually computed. This tutorial does not supply one.</li>
+  <li><strong>MRR / nDCG.</strong> Only if they were actually used. Do not adopt them for colour.</li>
+</ul>
+<p>Be ready to say what changed in the system when the number was measured: BM25 was added to vector search. Do not invent a further change. Index quality and answer quality are different. A relevant document in the top results can still yield an ungrounded answer if the model ignores the citation.</p>
+
+<div class="win">
+<span class="boxlabel">Honesty line</span>
+<p>On the Helpdesk RAG, retrieval accuracy was 90%+ on a manual evaluation of 100+ queries. That figure appeared after BM25 was added to vector search — the change a November note called “semantic search”. Recall was not calculated, so I am not going to produce a recall@k number. Who judged relevance was not named. A correct retrieved document can still yield an ungrounded answer if the model ignores the citation.</p>
+</div>
+
+<h2>Company-secretary agent — evaluation still in progress</h2>
+
+<article class="system-card secretary">
+  <h3>Company-secretary agent</h3>
+  <p>Separate system. Retrieval evaluation is still in progress. There is no 90%+ here, and no other accuracy number. Do not present a completed score.</p>
+</article>
+
+<p>If asked how he would evaluate this system once the evaluation is ready, the same vocabulary applies: query set, gold labels, a named metric, groundedness, latency, cost. At this scale he may need a sample and a plan. He cannot casually brute-force every quality check. He should not imply that plan has already produced a number. HNSW recall, if it were ever measured against an exhaustive scan, would still be index recall, not answer quality, and no such benchmark is claimed.</p>
+
+<div class="eval-card" id="eval-helpdesk" tabindex="0" aria-label="Evaluation talk-track card"></div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. What is confirmed about the 90%+ figure?</p>
+  <button class="opt" data-key="a">It is recall@10 on the company-secretary agent</button>
+  <button class="opt" data-key="b">Helpdesk only: manual evaluation, 100+ queries, after BM25 was added to vector search. Recall was not calculated.</button>
+  <button class="opt" data-key="c">A Foundry IQ metric for the HNSW index</button>
+  <button class="opt" data-key="d">The query count is unknown, so any plausible k is fine in the interview</button>
+  <p class="why">The figure is helpdesk retrieval accuracy. The query count is 100+, the method was manual, and recall was not calculated. The company-secretary evaluation is still in progress and has no score.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. The interviewer asks for the recall@k behind 90%+. What do you say?</p>
+  <button class="opt" data-key="a">Recall@10 was about 0.9 on 100 queries</button>
+  <button class="opt" data-key="b">Recall was not calculated. I will not produce a recall@k figure.</button>
+  <button class="opt" data-key="c">Retrieval accuracy and recall@k are two names for the same thing, so 90%+ is recall@5</button>
+  <button class="opt" data-key="d">I can reconstruct k from the CV wording</button>
+  <p class="why">He has not calculated recall. Inventing k, or promising a recall@k number from notes that do not contain one, is the failure mode this page is here to prevent.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="05-hybrid-retrieval.html">prev</a> · <a href="07-grounding-guardrails.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>The 90%+ facts on this page are Stanley’s confirmed account of the Helpdesk RAG, not a vendor benchmark. Index recall as used in the HNSW paper: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. Product name, if the company-secretary platform comes up: <a href="https://learn.microsoft.com/en-us/azure/search/whats-new">Foundry IQ (Azure AI Search)</a>.</p>
+</div>
+</footer>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

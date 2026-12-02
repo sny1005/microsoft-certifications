@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Two RAG systems</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>HNSW, hybrid retrieval, and two RAG systems</h1>
+<p class="subtitle">Personal interview study notes — approximate nearest neighbours, hybrid retrieval, and how to talk about two separate systems</p>
+
+<p>These notes are for explaining the work in an interview. They are not CV text. Do not add HNSW to the CV. Do not add an accuracy number for the company-secretary agent, and do not rewrite the helpdesk 90%+ as a recall@k figure.</p>
+
+<div class="systems-reminder">
+  <article class="system-card helpdesk">
+    <h2>Helpdesk RAG (small)</h2>
+    <p>About 20 Word documents, about 10 pages each. On hold. Retrieval is BM25 plus vector search: hybrid lexical and dense. No HNSW. This tutorial uses it to explain when exact search is enough, and how to talk about the 90%+ retrieval-accuracy figure.</p>
+  </article>
+  <article class="system-card secretary">
+    <h2>Company-secretary agent (large)</h2>
+    <p>A separate system. About 700,000 documents, 8–10 pages each. HNSW was provided by Foundry IQ (Azure AI Search). Retrieval evaluation is still in progress. This tutorial uses it as the scale at which approximate nearest neighbour search matters.</p>
+  </article>
+</div>
+
+<p>On the company-secretary agent, HNSW was there because the platform provided it. The point of the graph pages is to be able to explain that index honestly. They are not a claim that the algorithm was written from scratch, and they are not a claim that <code>m</code> or <code>ef</code> were tuned in production.</p>
+
+<p>Foundry IQ (Azure AI Search) is the November 2026 name for the same service that was called Azure AI Search. Endpoints, SDKs, and invoices may still say Azure AI Search. The AB-100 lessons in this repo still use the older name; those lessons are course material, and this tutorial does not rewrite them.</p>
+
+<details>
+<summary>What the rename does not change</summary>
+<p>From Microsoft Learn, “What's New — Foundry IQ (Azure AI Search)”: the resource provider stays <code>Microsoft.Search</code> / <code>Microsoft.Search/searchServices</code>; endpoints stay <code>https://{service-name}.search.windows.net</code>; REST, SDK, and package names stay; Azure RBAC role names stay (for example Search Index Data Reader); error messages, logs, and billing meter names stay. “Azure Search”, “Azure Cognitive Search”, “Azure AI Search”, and “Foundry IQ” are the same product.</p>
+</details>
+
+<h2>Two sentences that must not be merged</h2>
+<ul>
+  <li><strong>Helpdesk RAG.</strong> BM25 plus vector search, no HNSW. The 90%+ retrieval-accuracy figure belongs here. It came after BM25 was added to vector search. A November note called that change “semantic search”; it meant that hybrid step, not Microsoft’s semantic ranker. The evaluation was manual, on 100+ queries. Recall was not calculated. Who judged was not named.</li>
+  <li><strong>Company-secretary agent.</strong> Separate corpus, HNSW provided by Foundry IQ (Azure AI Search), an Azure Function sending Foundry IQ requests to Content Understanding for OCR. No accuracy number. Retrieval evaluation is still in progress.</li>
+</ul>
+
+<p>The tailored CV currently describes the helpdesk work as: “Designed and built a RAG assistant for the IT helpdesk on a corpus of ~20 Word documents, applying prompt engineering, embeddings and vector search to reach 90%+ retrieval accuracy, with LangGraph orchestrator-worker flows, guardrails and citation-backed answers; the assistant is on hold.” That is CV wording. The retrieval design is since confirmed as BM25 plus vector search, with no HNSW. A CV stack list (Microsoft Foundry, Foundry IQ, Content Understanding, Azure Functions, LangGraph, RAG, Guardrails, ServiceNow REST) is a list of tools, not a bill of materials for both systems. LangGraph and ServiceNow REST go with the helpdesk. Foundry IQ HNSW and the OCR function go with the company-secretary agent. The helpdesk vector store is not assumed to be Foundry IQ.</p>
+
+<h2>Learning objectives</h2>
+<ul>
+  <li>Explain nearest-neighbour search, why exhaustive kNN grows with the number of vectors, and what HNSW’s layered graph does (Malkov &amp; Yashunin).</li>
+  <li>Step a tiny graph: enter point, greedy descent, layer change, and the candidate list <code>ef</code>.</li>
+  <li>Explain <code>M</code> / <code>m</code>, <code>efConstruction</code>, and <code>efSearch</code>, and that hnswlib, FAISS, and Foundry IQ defaults differ. Documented defaults are not production settings.</li>
+  <li>Keep HNSW, the embedding model, index recall, and RAG answer quality as separate ideas.</li>
+  <li>Describe the Helpdesk RAG as a small, on-hold, BM25-plus-vector system with no HNSW, and say why exact search is enough there.</li>
+  <li>Describe the company-secretary agent as the separate large system, with HNSW provided by the service and evaluation still in progress.</li>
+  <li>Explain hybrid retrieval (exact tokens versus paraphrases) without naming a fusion method that has not been confirmed.</li>
+  <li>Walk the 90%+ figure with the facts that are known, and refuse a recall@k number, because recall was not calculated.</li>
+  <li>Talk about groundedness, citations, and guardrails, and treat Circular 24EC55 as reading rather than legal advice or a compliance claim.</li>
+</ul>
+
+<h2>How to use this</h2>
+<p>Work in order. Step the widgets before the interview page. Do not memorise a number that is not sourced on the page. Leave every “Still to confirm” blank empty until there is a real answer.</p>
+<ol>
+  <li><a href="01-intuition.html">Graphs, greedy search, layers</a></li>
+  <li><a href="02-search.html">How search works</a></li>
+  <li><a href="03-parameters.html">M, efConstruction, efSearch</a></li>
+  <li><a href="04-when-exact-is-enough.html">When exact search is enough</a></li>
+  <li><a href="05-hybrid-retrieval.html">Hybrid retrieval</a></li>
+  <li><a href="06-evaluation.html">Retrieval evaluation</a></li>
+  <li><a href="07-grounding-guardrails.html">Groundedness and guardrails</a></li>
+  <li><a href="08-interview.html">Interview rehearsal</a></li>
+</ol>
+<p><a href="01-intuition.html">Start with the intuition page.</a></p>
+
+<div class="still-open">
+<span class="boxlabel">Still to confirm</span>
+<p>These stay blank. The tutorial does not fill them.</p>
+<ul>
+  <li>Helpdesk fusion method: RRF, a weighted sum, or something else.</li>
+  <li>Helpdesk vector store. Not assumed to be Foundry IQ.</li>
+  <li>Helpdesk embedding model.</li>
+  <li>Who judged the helpdesk manual evaluation. Not named.</li>
+  <li>Whether the 90%+ unit was a document, a chunk, or a passage.</li>
+  <li>Company-secretary index settings: <code>m</code>, <code>efConstruction</code>, <code>efSearch</code>, metric, exhaustive query mode, and whether hybrid search is enabled on that index. No claim that HNSW was tuned in production, and no claim that ANN was benchmarked against exact search.</li>
+  <li>Company-secretary retrieval evaluation. Still in progress. No score.</li>
+  <li>The concrete helpdesk guardrail controls, beyond guardrails and citation-backed answers existing.</li>
+</ul>
+<p>Already confirmed, so not on this list: the November “semantic search” note meant adding BM25 to vector search; the helpdesk figure is 90%+ retrieval accuracy from a manual evaluation of 100+ queries; recall was not calculated.</p>
+</div>
+
+<h2>Check the split</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. Which system used HNSW?</p>
+  <button class="opt" data-key="a">Helpdesk RAG, because hybrid search needs an ANN graph</button>
+  <button class="opt" data-key="b">Company-secretary agent. Foundry IQ (Azure AI Search) provided the HNSW index. The helpdesk did not use HNSW.</button>
+  <button class="opt" data-key="c">Both. The helpdesk used a smaller m.</button>
+  <button class="opt" data-key="d">Neither. HNSW is the embedding model.</button>
+  <p class="why">HNSW belongs to the company-secretary agent only. The Helpdesk RAG is BM25 plus vector search on about 20 documents, on hold, with no HNSW.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. Where does 90%+ retrieval accuracy belong?</p>
+  <button class="opt" data-key="a">Helpdesk RAG only. Manual evaluation, 100+ queries, after BM25 was added to vector search. Recall was not calculated.</button>
+  <button class="opt" data-key="b">Company-secretary agent, because that corpus is larger</button>
+  <button class="opt" data-key="c">Both systems</button>
+  <button class="opt" data-key="d">It is a Foundry IQ benchmark of the HNSW index</button>
+  <p class="why">The figure is helpdesk retrieval accuracy. It is not a recall@k number, and it is not a score for the company-secretary agent, whose retrieval evaluation is still in progress.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="01-intuition.html">next</a> · <a href="../../index.html">AB-100 study hub</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Malkov and Yashunin, “Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs,” <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>, DOI <a href="https://doi.org/10.1109/TPAMI.2018.2889473">10.1109/TPAMI.2018.2889473</a>. Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/search/whats-new">What’s New — Foundry IQ (Azure AI Search)</a> and the <a href="https://learn.microsoft.com/en-us/azure/search/search-faq-frequently-asked-questions">search FAQ</a>. These sources describe the algorithm and the product. They do not endorse this page.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Hybrid retrieval</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>Hybrid retrieval</h1>
+<p class="subtitle">HNSW study — exact tokens, paraphrases, and a fusion step he still has to name</p>
+
+<aside class="systems-reminder">
+  <article class="system-card helpdesk">
+    <h3>Helpdesk RAG</h3>
+    <p>This page teaches the pattern confirmed for the helpdesk: BM25 plus dense vectors. The snippets below are fictional. The helpdesk did not run on Foundry IQ, as far as these notes know.</p>
+  </article>
+  <article class="system-card secretary">
+    <h3>Company-secretary agent</h3>
+    <p>Separate system. Foundry IQ (Azure AI Search) can run a hybrid query and merge with RRF. That is product behaviour. It is not a description of the helpdesk, and it is not a tuning claim.</p>
+  </article>
+</aside>
+
+<h2>Why both legs exist</h2>
+<ul>
+  <li><strong>Lexical / BM25</strong> is for exact tokens: <code>INC004821</code>, <code>error 809</code>, product names, policy clause numbers.</li>
+  <li><strong>Dense vectors</strong> are for paraphrases: “I can’t get into my account” against a document titled “Password reset procedure”, even when the tokens barely overlap.</li>
+  <li><strong>Combined</strong> results cover misses that each method makes alone. Fusion is required because the scores are not on one scale. BM25 is unbounded. Cosine or a dot product lives on another scale.</li>
+</ul>
+<p>Semantic-aware document parsing, confirmed on the helpdesk, is chunking and parsing so the embeddings are cleaner. It is a different idea from this query-time hybrid. HNSW is also a different idea: it is one way to find approximate nearest <em>vectors</em> when <code>n</code> is large. It does not replace the lexical leg, and it was not what made hybrid useful on twenty documents.</p>
+
+<h2>Fusion, taught as methods, not as his setting</h2>
+<p><strong>Reciprocal Rank Fusion</strong> (Cormack, Clarke, and Büttcher, SIGIR 2009):</p>
+<p><code>RRFscore(d) = Σ 1 / (k_rrf + rank_r(d))</code>, with <code>k_rrf = 60</code> in that paper. They noted the choice was not critical. This <code>k</code> is not the nearest-neighbour <code>k</code>.</p>
+<p>A <strong>weighted sum</strong> of normalised scores is the other common pattern. The widget uses equal weights after min-max normalisation, as a teaching choice.</p>
+<p><strong>Foundry IQ (Azure AI Search)</strong> hybrid behaviour, when you are talking about that product: one request can carry both <code>search</code> (BM25) and <code>vectorQueries</code>, the two searches run, and the lists are merged with RRF. An optional semantic ranker can run as a later stage. Use that description for the product. Do not say the helpdesk used Foundry IQ hybrid, and do not say the helpdesk fusion was RRF, unless that is later confirmed. It is not confirmed.</p>
+
+<div class="recall">
+<span class="boxlabel">If asked what “hybrid” meant</span>
+<p>On the helpdesk: BM25 plus vector search. If asked how the two lists were fused, name the method that was actually implemented. This tutorial does not have that detail. Do not use “hybrid” to mean the IKEA hybrid-cloud CDP. The November note “semantic search” meant adding BM25 to vector search. It did not mean Microsoft’s semantic ranker. Microsoft renamed “semantic search” to “semantic ranker” in November 2023 to describe L2 reranking of a result set that already exists. The AB-100 glossary in this repo defines hybrid search as vector plus keyword plus semantic ranker. That is Microsoft course language. It is not the helpdesk design, and it is not reused as if it were.</p>
+</div>
+
+<div id="w-hybrid" class="widget" tabindex="0" aria-label="Toy hybrid retrieval on fictional IT snippets"></div>
+
+<p>The six snippets are fictional IT helpdesk text, written for the widget. They are not his Word files. Highlighted words are tokens the BM25 leg actually shared with the query. The vector column is a hand-assigned concept vector: toy similarity, not a production embedding model.</p>
+
+<div class="win">
+<span class="boxlabel">Today’s win</span>
+<p>You can explain why both legs exist, with a concrete toy query, without claiming a fusion algorithm you cannot name.</p>
+</div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">1. Hybrid retrieval on the helpdesk is:</p>
+  <button class="opt" data-key="a">BM25 plus dense vectors. The fusion method is still to confirm. It is not the hybrid-cloud CDP, and the helpdesk is not assumed to have run on Foundry IQ.</button>
+  <button class="opt" data-key="b">The AB-100 glossary line: vector + keyword + semantic ranker, applied to his helpdesk</button>
+  <button class="opt" data-key="c">HNSW on 20 documents</button>
+  <button class="opt" data-key="d">Keyword search only. The 90%+ figure came from BM25 with no vectors.</button>
+  <p class="why">The confirmed design is BM25 plus vector search. The 90%+ figure appeared after BM25 was added to vector search, so both legs are in the story. Fusion, the vector store, and the embedding model are still blank. HNSW is the other system.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. What did the November note “semantic search” mean for the helpdesk?</p>
+  <button class="opt" data-key="a">Adding BM25 to vector search — the hybrid change that the 90%+ figure came after</button>
+  <button class="opt" data-key="b">Turning on Microsoft’s semantic ranker in Foundry IQ</button>
+  <button class="opt" data-key="c">Semantic-aware parsing only, with no change to retrieval</button>
+  <button class="opt" data-key="d">Enabling HNSW</button>
+  <p class="why">He has defined that note as the hybrid change: BM25 added to vector search. Semantic-aware parsing is a separate, earlier idea about chunking. The semantic ranker is a Microsoft L2 reranker. HNSW was not part of this system.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="04-when-exact-is-enough.html">prev</a> · <a href="06-evaluation.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Cormack, Clarke, and Büttcher, “Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,” SIGIR 2009. <code>k = 60</code> in <code>1/(k + rank)</code>. Foundry IQ hybrid behaviour: <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">hybrid search overview</a> and <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking">hybrid search scoring</a>. Product behaviour is not a claim about the helpdesk fusion.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

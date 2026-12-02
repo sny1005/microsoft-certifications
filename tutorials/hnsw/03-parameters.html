@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — M, efConstruction, efSearch</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>M, efConstruction, efSearch</h1>
+<p class="subtitle">HNSW study — three knobs, and three different sets of defaults</p>
+
+<aside class="systems-reminder">
+  <article class="system-card helpdesk">
+    <h3>Helpdesk RAG</h3>
+    <p>No HNSW, so these knobs are not helpdesk settings. Hybrid there is BM25 plus vectors.</p>
+  </article>
+  <article class="system-card secretary">
+    <h3>Company-secretary agent</h3>
+    <p>HNSW was provided by Foundry IQ (Azure AI Search). <code>m</code>, <code>efConstruction</code>, and <code>efSearch</code> for that index are not stated here.</p>
+  </article>
+</aside>
+
+<p>You have now seen a path. The parameters are how that path gets its edges, and how wide the query is willing to look.</p>
+
+<div class="table-scroll">
+<table class="param-table">
+  <tr>
+    <th>Parameter</th>
+    <th>What it controls</th>
+    <th>Paper / general idea</th>
+    <th>hnswlib</th>
+    <th>FAISS IndexHNSW</th>
+    <th>Foundry IQ (Azure AI Search) documented API</th>
+  </tr>
+  <tr>
+    <td><code>M</code> / <code>m</code></td>
+    <td>How many bidirectional links a new node tries to add. Graph degree, memory, build time, and usually recall.</td>
+    <td>Construction parameter. Also the caps <code>Mmax</code> and <code>Mmax0</code>.</td>
+    <td>Default <code>M = 16</code>. <code>maxM0 = 2M</code>. Docs describe a reasonable range of about 2–100. Graph-link memory is roughly <code>M × 8–10</code> bytes per element, not including the stored vectors.</td>
+    <td><code>IndexHNSWFlat(d, M)</code>. Examples often use <code>M = 32</code>. <code>Mmax = M</code>, <code>Mmax0 = 2M</code>.</td>
+    <td>Parameter <code>m</code>: default <strong>4</strong>, range <strong>4–10</strong>.</td>
+  </tr>
+  <tr>
+    <td><code>efConstruction</code></td>
+    <td>Width of the candidate list <em>while the graph is built</em>.</td>
+    <td>Same role as <code>ef</code>, at insert time. Higher usually means a better graph and a slower build.</td>
+    <td>Default <strong>200</strong>. Enforced to be at least <code>M</code>.</td>
+    <td>Default <strong>40</strong> (<code>HNSW.h</code>).</td>
+    <td>Default <strong>400</strong>, range 100–1000.</td>
+  </tr>
+  <tr>
+    <td><code>ef</code> / <code>efSearch</code></td>
+    <td>Width of the candidate list <em>at query time</em>.</td>
+    <td>Algorithm 5. hnswlib documents that it cannot be smaller than <code>K</code>.</td>
+    <td>Default <strong><code>ef = 10</code></strong>, set at query time with <code>set_ef</code>.</td>
+    <td>Default <strong><code>efSearch = 16</code></strong>, set on the index before search.</td>
+    <td>Default <strong>500</strong>, range 100–1000.</td>
+  </tr>
+</table>
+</div>
+
+<div class="recall">
+<span class="boxlabel">Read this aloud before quoting a number</span>
+<p>These are <strong>documented defaults and ranges</strong>, for teaching. They are <strong>not</strong> Stanley’s company-secretary index settings. He has not provided <code>m</code>, <code>efConstruction</code>, or <code>efSearch</code> values, and this tutorial does not claim he tuned HNSW in production. Foundry IQ’s allowed <code>m</code> (4–10) is also <strong>narrower</strong> than hnswlib’s usual advice. If someone asks about “typical M”, separate paper and library practice from this product’s API.</p>
+</div>
+
+<p>Foundry IQ vector algorithms are <code>hnsw</code> or <code>exhaustiveKnn</code>. Microsoft documents that a field indexed with HNSW can still be queried with exhaustive kNN by setting <code>"exhaustive": true</code>. A field built only for <code>exhaustiveKnn</code> cannot run an HNSW query, because the graph is not there. That is a useful product fact. It is not a claim about which mode the company-secretary index uses.</p>
+
+<details>
+<summary>hnswlib’s optional recall check</summary>
+<p>One check suggested in the hnswlib parameter notes: look at M-NN recall with <code>ef = ef_construction</code>. If that recall is below 0.9, <code>ef_construction</code> may have room to move. This is library guidance. It is not something this tutorial claims was run on either system.</p>
+</details>
+
+<div id="w-params" class="widget" tabindex="0" aria-label="Parameter toy: M, efConstruction, and efSearch"></div>
+
+<div class="win">
+<span class="boxlabel">Today’s win</span>
+<p>You can explain the three knobs and the trade-off — recall against latency, memory, and build time — and you can say: the service provided HNSW; I understand the knobs; I am not claiming I tuned them on the 700k-document agent.</p>
+</div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. Which knob is a query-time setting?</p>
+  <button class="opt" data-key="a">M / m, because it sets the degree used during search only</button>
+  <button class="opt" data-key="b">efConstruction</button>
+  <button class="opt" data-key="c">efSearch (ef)</button>
+  <button class="opt" data-key="d">The embedding dimension</button>
+  <p class="why">M and efConstruction are spent when the graph is built. efSearch is how wide each query looks. Changing efSearch does not require a rebuild; changing M or efConstruction does.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. Foundry IQ documents m = 4, efConstruction = 400, efSearch = 500. What are those numbers?</p>
+  <button class="opt" data-key="a">The company-secretary index settings</button>
+  <button class="opt" data-key="b">Documented product defaults and ranges, not a claim about his index</button>
+  <button class="opt" data-key="c">The helpdesk configuration</button>
+  <button class="opt" data-key="d">The same defaults hnswlib ships with</button>
+  <p class="why">hnswlib’s common defaults are M = 16, efConstruction = 200, ef = 10. FAISS differs again. Foundry IQ’s m range is 4–10. None of those columns is a production dump of the company-secretary agent.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="02-search.html">prev</a> · <a href="04-when-exact-is-enough.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. hnswlib <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md">ALGO_PARAMS.md</a> and constructor defaults in <a href="https://github.com/nmslib/hnswlib/blob/master/hnswlib/hnswalg.h">hnswalg.h</a> (<code>M = 16</code>, <code>ef_construction = 200</code>, <code>ef_ = 10</code>, <code>maxM0 = 2M</code>). FAISS <a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes/">indexes wiki</a> and <code>HNSW.h</code> (<code>efConstruction = 40</code>, <code>efSearch = 16</code>). Foundry IQ: <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-create-index">create a vector index</a>, <a href="https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/get">HnswParameters</a>, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-ranking">vector relevance and ranking</a>. Defaults cited above were taken from those documents for teaching. They are not his index JSON.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Groundedness and guardrails</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>Groundedness, citations, guardrails</h1>
+<p class="subtitle">HNSW study — what he can say about controls, and what Circular 24EC55 is for</p>
+
+<aside class="systems-reminder">
+  <article class="system-card helpdesk">
+    <h3>Helpdesk RAG</h3>
+    <p>Citation-backed answers, guardrails, and LangGraph orchestrator-worker flows for guided resolution. Internal IT. On hold. The concrete control list is not filled in here.</p>
+  </article>
+  <article class="system-card secretary">
+    <h3>Company-secretary agent</h3>
+    <p>Separate system. Retrieval evaluation still in progress. No guardrail inventory and no score are invented for it. OCR path: an Azure Function sends Foundry IQ (Azure AI Search) requests to Content Understanding.</p>
+  </article>
+</aside>
+
+<h2>Helpdesk — what is confirmed</h2>
+<p>He can discuss citation-backed answers, guardrails, and LangGraph orchestrator-worker flows that enforce a guided resolution. The corpus is internal IT material. The assistant is on hold. The documents are not regulatory text and not client investment advice.</p>
+<p>He should name the controls he actually built. This page teaches categories. It does not invent a deny-topic list, a PII filter, a jailbreak filter, or any other control he has not named. “Human oversight” was too broad and was dropped from the CV. If a review process exists, he should describe that process. He should not revive the slogan.</p>
+
+<h2>Categories, as general practice</h2>
+<p>These are the ideas worth having language for. They become his checklist only where he can point at something he built.</p>
+<ul>
+  <li><strong>Groundedness / faithfulness.</strong> The model should use retrieved text, not invent a policy. A citation should point at a passage that supports the claim. Retrieval accuracy of 90%+ on the helpdesk does not measure this. A relevant document can still be ignored.</li>
+  <li><strong>Relevance.</strong> The right document, not merely a fluent answer. This is the retrieval question. On the helpdesk it was measured manually as retrieval accuracy. On the company-secretary agent it is still in progress.</li>
+  <li><strong>Safety.</strong> No leaking of another person’s ticket. No unsafe instructions. A refusal when the corpus does not contain the answer.</li>
+  <li><strong>Accountability.</strong> Who can change the corpus, who reviews failures, what happens when the assistant is wrong. Describe a real process, or say the process is not specified in these notes.</li>
+  <li><strong>Latency and cost.</strong> On twenty documents he did not need ANN for speed. On the 700k-document agent, latency and capacity are why a platform HNSW index is a reasonable default. That is not a claim that the knobs were tuned, and it is not a claim that ANN was benchmarked against exact search.</li>
+</ul>
+
+<h2>Company-secretary agent</h2>
+<p>If he is asked how he would evaluate groundedness at that scale, he can speak in methods: a sampled audit of citations, contradiction checks, refusal tests. He should not speak in a score. The retrieval evaluation is still in progress. The OCR path is part of getting text into the index. It is not an HNSW tuning story.</p>
+
+<h2>Circular 24EC55 — reading, not legal advice</h2>
+<p>The official circular is external reading so he can talk like someone who has read the regulator’s generative-AI circular: <a href="https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=24EC55">Circular to licensed corporations — Use of generative AI language models</a> (12 November 2024, ref. 24EC55). This page is not legal advice. It does not use SFC logos or official styling. Neither project is framed as “I already implemented 24EC55”, and neither is framed as an SFC high-risk investment-advice use case. The helpdesk corpus is internal IT. The company-secretary agent is a knowledge system whose evaluation is still in progress.</p>
+<p>High-level points from the circular, for that reading:</p>
+<ul>
+  <li>Risk-based application, commensurate with impact and risk (paragraph 7).</li>
+  <li>Core Principle 1: senior management responsibilities and governance across the model lifecycle.</li>
+  <li>Core Principle 2: AI model risk management, including validation, documentation, and ongoing monitoring. Firms remain accountable for output. Hallucination risk is called out.</li>
+  <li>High-risk use cases in the circular include using an AI language model for investment recommendations, investment advice, or investment research to investors or clients, with extra mitigation (paragraphs 8, 18–19), including a human in the loop to review output for factual accuracy before it is relayed to the user in those high-risk cases.</li>
+  <li>Core Principle 3: cybersecurity and data risk management. A footnote flags embeddings and vectors as data to think about. That is useful in a data-and-AI interview. It is not a claim about his architecture.</li>
+  <li>Core Principle 4: third-party provider risk management.</li>
+</ul>
+
+<div class="recall">
+<span class="boxlabel">Recall</span>
+<p>Guardrails and citations are helpdesk facts at the level of “they exist”, plus LangGraph guided resolution. The category list is study language. 24EC55 is reading for the role. The helpdesk 90%+ figure stays a retrieval-accuracy statement from a manual evaluation, not a groundedness score and not a circular-compliance score.</p>
+</div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">1. The helpdesk corpus is:</p>
+  <button class="opt" data-key="a">Internal IT material, on hold. It is not an SFC high-risk investment-advice corpus.</button>
+  <button class="opt" data-key="b">Regulatory markets data used to demonstrate Circular 24EC55 compliance</button>
+  <button class="opt" data-key="c">The same 700k-document company-secretary corpus</button>
+  <button class="opt" data-key="d">An official Microsoft sample for AB-100</button>
+  <p class="why">Keep the corpus in its lane. Internal IT helpdesk documents, about 20 of them, on hold. The company-secretary agent is the other system.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. Circular 24EC55, on this page, is:</p>
+  <button class="opt" data-key="a">Legal advice, and a certificate that his projects implemented the circular</button>
+  <button class="opt" data-key="b">External reading for the role, not a claim that either system implemented the circular</button>
+  <button class="opt" data-key="c">The reason the helpdesk uses HNSW</button>
+  <button class="opt" data-key="d">A Microsoft exam objective from the AB-100 lessons</button>
+  <p class="why">Read it. Do not give legal advice from it, and do not pin it onto the helpdesk or the company-secretary agent as an implementation claim. The helpdesk does not use HNSW.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="06-evaluation.html">prev</a> · <a href="08-interview.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>SFC Circular 24EC55, 12 November 2024: <a href="https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=24EC55">edistribution, refNo=24EC55</a>. Interview reading only. Not legal advice. Not an endorsement of this page. Foundry IQ naming, if the OCR path comes up: <a href="https://learn.microsoft.com/en-us/azure/search/whats-new">What’s New — Foundry IQ (Azure AI Search)</a>.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

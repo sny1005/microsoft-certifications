@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Interview rehearsal</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>Interview rehearsal</h1>
+<p class="subtitle">HNSW study — answers that stay inside what he can defend</p>
+
+<p>Requisition R00375 emphasises hands-on delivery of data, ML, and AI, including RAG, embeddings, vector search, evaluation, and guardrails. Prefer quality, groundedness, relevance, safety, latency, cost, citations, and accountability over graph trivia. LangGraph on the helpdesk is a guided-resolution flow, worth mentioning where he can name the controls, and not as a buzzword. These answers are interview practice. Do not add HNSW, or an accuracy number, to the CV from this tutorial.</p>
+
+<aside class="systems-reminder">
+  <article class="system-card helpdesk">
+    <h3>Helpdesk RAG</h3>
+    <p>~20 Word docs, on hold, BM25 + vector, no HNSW. 90%+ retrieval accuracy, manual, 100+ queries, recall not calculated.</p>
+  </article>
+  <article class="system-card secretary">
+    <h3>Company-secretary agent</h3>
+    <p>Separate. ~700k docs. HNSW provided by Foundry IQ (Azure AI Search). Eval in progress. No score.</p>
+  </article>
+</aside>
+
+<h2>Questions and the direction of an honest answer</h2>
+
+<details>
+<summary>Q1. What is HNSW, and how does a search work?</summary>
+<p>A layered graph over vectors. Start at an enter point on the top layer, walk greedily toward the query, go down a layer, and repeat. On the bottom layer a wider candidate list (<code>ef</code>) reduces the chance of stopping at a local minimum. It is approximate nearest-neighbour search, not exact. If asked for the source, name Malkov and Yashunin. Do not say “I implemented the paper.” The teaching widget is an in-browser demo, not Foundry IQ, hnswlib, FAISS, or the helpdesk stack.</p>
+</details>
+
+<details>
+<summary>Q2. What do M and ef do?</summary>
+<p><code>M</code> / <code>m</code> is the degree of the graph: memory, build time, and usually recall. <code>efConstruction</code> is how hard the builder looks when it hooks a new point in. <code>efSearch</code> is how hard each query looks. The trade-off is recall against latency, memory, and build time. Then: Foundry IQ documents defaults of m=4, efConstruction=400, efSearch=500, with tight ranges; hnswlib’s common defaults are different (M=16, efConstruction=200, ef=10). I can explain the knobs. I am not quoting production values, because I have not claimed I set or tuned them on the company-secretary agent.</p>
+</details>
+
+<details>
+<summary>Q3. Why HNSW on only 20 documents?</summary>
+<p>Correct the premise. “I did not use HNSW on the Helpdesk RAG. That system is about twenty Word documents, on hold, and retrieval is BM25 plus vector search. Exact search is enough at that size. HNSW is on a separate system: the company-secretary knowledge agent, on the order of 700,000 documents, where Foundry IQ (Azure AI Search) provides an HNSW index. That is the scale where approximate search matters. I would not claim twenty documents needed ANN for speed.”</p>
+</details>
+
+<details>
+<summary>Q4. What is hybrid search for, and how does it complement ANN?</summary>
+<p>“Hybrid, as I used it on the helpdesk, is BM25 plus dense vectors: exact tokens and IDs versus paraphrases. The two lists have to be fused because the scores are not on the same scale. Common methods are RRF and a weighted sum; I still need to name which one I used.” ANN is a way to find approximate nearest vectors when <code>n</code> is large. It is not a substitute for lexical search, and it was not what made hybrid useful on the small corpus. On the large agent, Foundry IQ can run hybrid queries and, in that product, merge with RRF, and it can use HNSW on the vector leg. Describe that as product behaviour, not as a tuning claim, and not as the helpdesk pipeline. The November “semantic search” note on the helpdesk meant adding BM25 to vector search, not the semantic ranker, and not the IKEA hybrid-cloud CDP.</p>
+</details>
+
+<details>
+<summary>Q5. How did you evaluate retrieval? What about 90%+?</summary>
+<p>Helpdesk only. “Retrieval accuracy was 90%+ on a manual evaluation of 100+ queries. The figure came after BM25 was added to vector search. Recall was not calculated, so I will not quote a recall@k figure. Who judged relevance was not named.” Separate retrieval metrics from groundedness of the generated answer. Company-secretary agent: “Evaluation is still in progress. I am not going to quote a number.”</p>
+</details>
+
+<details>
+<summary>Q6. What would change if the corpus were large?</summary>
+<p>Point at the system that already is large, without merging the stories. “The company-secretary agent is that problem: hundreds of thousands of documents, OCR into the index via Content Understanding, HNSW provided by Foundry IQ. Latency and capacity start to matter. An exhaustive scan of every vector is no longer the obvious default. Evaluation has to be designed, and on that agent it is still in progress. I am not saying I already tuned HNSW there, and I am not saying I benchmarked ANN against exact search.” 700,000 documents is not automatically 700,000 vectors if the documents are chunked. No chunk count is claimed. The scale widget is a teaching model, not a benchmark of that index.</p>
+</details>
+
+<details>
+<summary>Q7. Tell us about guardrails and citations.</summary>
+<p>Helpdesk: citation-backed answers, guardrails, LangGraph guided resolution, on hold, internal IT. Name the actual controls. Do not use a vague “human oversight” slogan, and do not invent a filter list. Transfer to the role: groundedness, relevance, safety, accountability. Circular 24EC55 is reading for the role, not a certificate applied to this helpdesk, and not legal advice. The helpdesk corpus is not client investment advice.</p>
+</details>
+
+<details>
+<summary>Q8. Product naming: Azure AI Search or Foundry IQ?</summary>
+<p>“Same service. Microsoft renamed Azure AI Search to Foundry IQ in November 2026. Docs and the portal say Foundry IQ (Azure AI Search). Endpoints, SDKs, role names, and invoices may still say Azure AI Search or Microsoft.Search. I would not describe them as two products.” The AB-100 lessons in this repo still say Azure AI Search because they predate the rename. Leave them alone.</p>
+</details>
+
+<h2>Draft the 90%+ answer out loud</h2>
+<div class="eval-card" id="eval-interview" tabindex="0" aria-label="Evaluation talk-track recap"></div>
+
+<h2>Claims I can defend, and claims I will not make</h2>
+
+<div class="claims">
+  <article class="system-card helpdesk">
+    <h3>Helpdesk RAG — can defend</h3>
+    <ul>
+      <li>~20 Word documents, ~10 pages each, on hold, internal IT</li>
+      <li>BM25 plus vector search, no HNSW</li>
+      <li>90%+ retrieval accuracy after BM25 was added to vector search</li>
+      <li>Manual evaluation, 100+ queries</li>
+      <li>Recall was not calculated</li>
+      <li>November “semantic search” meant that hybrid change</li>
+      <li>Prompt engineering; semantic-aware parsing (chunking, not hybrid); LangGraph orchestrator-worker flows; guardrails; citation-backed answers</li>
+      <li>LLM/RAG work began in 2026</li>
+    </ul>
+    <h3>Will not make</h3>
+    <ul>
+      <li>That this system used HNSW</li>
+      <li>That it ran on Foundry IQ</li>
+      <li>A recall@k figure, or any metric he did not calculate</li>
+      <li>A named judge, a fusion method, an embedding model, or a vector-store product</li>
+      <li>That the corpus is regulatory, markets, or SFC-like data</li>
+      <li>A loose “human oversight” claim, or a guardrail product list he has not named</li>
+      <li>That 90%+ measures groundedness of the generated answer</li>
+    </ul>
+  </article>
+  <article class="system-card secretary">
+    <h3>Company-secretary agent — can defend</h3>
+    <ul>
+      <li>Separate system, ~700k documents, 8–10 pages each</li>
+      <li>HNSW provided by Foundry IQ (Azure AI Search)</li>
+      <li>An Azure Function sends Foundry IQ requests to Content Understanding for OCR</li>
+      <li>Retrieval evaluation still in progress</li>
+      <li>He can explain the algorithm and the product’s documented parameters</li>
+      <li>700k documents is not the same as 700k vectors if documents are chunked</li>
+    </ul>
+    <h3>Will not make</h3>
+    <ul>
+      <li>Any accuracy number, including 90%+</li>
+      <li>That he tuned <code>m</code>, <code>efConstruction</code>, or <code>efSearch</code></li>
+      <li>That he benchmarked ANN against exact search</li>
+      <li>A chunk count, an SLA, or a guardrail inventory</li>
+      <li>Adding HNSW, or an accuracy number, to the CV</li>
+      <li>Quoting the scale widget as a benchmark of Foundry IQ or of this agent</li>
+    </ul>
+  </article>
+</div>
+
+<div class="still-open">
+<span class="boxlabel">Still to confirm</span>
+<ul>
+  <li>Helpdesk fusion method: RRF, a weighted sum, or something else.</li>
+  <li>Helpdesk vector store. Not assumed to be Foundry IQ.</li>
+  <li>Helpdesk embedding model.</li>
+  <li>Who judged the helpdesk manual evaluation. Not named.</li>
+  <li>Whether the 90%+ unit was a document, a chunk, or a passage.</li>
+  <li>Company-secretary index settings: <code>m</code>, <code>efConstruction</code>, <code>efSearch</code>, metric, exhaustive mode, hybrid on that index. No production tuning claim. No ANN-versus-exact benchmark.</li>
+  <li>Company-secretary evaluation plan. Still in progress. No interim score.</li>
+  <li>Concrete helpdesk guardrail controls, beyond guardrails and citation-backed answers existing.</li>
+</ul>
+<p>Resolved, and not blanks: the November “semantic search” note meant adding BM25 to vector search. The helpdesk figure is 90%+ retrieval accuracy, manual, 100+ queries, and recall was not calculated.</p>
+</div>
+
+<h2>Pitfall quiz</h2>
+<p id="quiz-score">Answered 0 of 10 correctly so far</p>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. “Why did you use HNSW on the 20-document helpdesk?”</p>
+  <button class="opt" data-key="a">Hybrid search requires an ANN graph, so both systems use HNSW.</button>
+  <button class="opt" data-key="b">I did not. The helpdesk is BM25 plus vector search. HNSW is the separate company-secretary agent, where Foundry IQ provides the index.</button>
+  <button class="opt" data-key="c">Both systems use HNSW. The helpdesk uses a smaller m.</button>
+  <button class="opt" data-key="d">The 90%+ figure is the HNSW recall on the helpdesk.</button>
+  <p class="why">Correct the premise. Exact search is enough at helpdesk scale. HNSW belongs to the company-secretary agent only.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. Where does 90%+ belong?</p>
+  <button class="opt" data-key="a">Company-secretary agent, because the corpus is larger</button>
+  <button class="opt" data-key="b">Both systems</button>
+  <button class="opt" data-key="c">Helpdesk RAG only: a manual evaluation of 100+ queries, after BM25 was added to vector search. Recall was not calculated.</button>
+  <button class="opt" data-key="d">It is a Foundry IQ benchmark of the HNSW index</button>
+  <p class="why">One figure, one system. The company-secretary evaluation is still in progress and has no score in this tutorial.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">3. They ask for recall@k behind the 90%+.</p>
+  <button class="opt" data-key="a">Recall@10 was about 0.9 on 100 queries.</button>
+  <button class="opt" data-key="b">Recall was not calculated. I will not produce a recall@k figure.</button>
+  <button class="opt" data-key="c">Accuracy means recall@k, so 90%+ is recall@5.</button>
+  <button class="opt" data-key="d">I can reconstruct k from the CV sentence.</button>
+  <p class="why">The known metric name is retrieval accuracy. Recall was not calculated. Do not invent k, and do not promise a figure that was never computed.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">4. Which statement about HNSW accuracy is sound?</p>
+  <button class="opt" data-key="a">HNSW is more accurate than exhaustive kNN because the graph skips noise.</button>
+  <button class="opt" data-key="b">HNSW approximates exact kNN. Exhaustive search is the accuracy ceiling for a given embedding space.</button>
+  <button class="opt" data-key="c">Raising efSearch above n makes the index more accurate than exact search.</button>
+  <button class="opt" data-key="d">Index recall is the same metric as RAG answer quality.</button>
+  <p class="why">Approximate search trades a chance of missing a true neighbour for speed. It does not beat exhaustive kNN. Index recall is not answer quality.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. What is HNSW, relative to the embedding model?</p>
+  <button class="opt" data-key="a">HNSW is the embedding model used to encode the documents.</button>
+  <button class="opt" data-key="b">HNSW is an approximate nearest-neighbour index over vectors that already exist.</button>
+  <button class="opt" data-key="c">HNSW replaces BM25.</button>
+  <button class="opt" data-key="d">HNSW is Microsoft’s semantic ranker.</button>
+  <p class="why">Chunking, the embedding model, and the index are separate levers. The semantic ranker is an L2 reranker in the Microsoft search stack, not HNSW.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. The November note “semantic search”, on the helpdesk, meant:</p>
+  <button class="opt" data-key="a">Microsoft’s semantic ranker on Foundry IQ</button>
+  <button class="opt" data-key="b">Semantic-aware document parsing only</button>
+  <button class="opt" data-key="c">Adding BM25 to vector search — the hybrid change that the 90%+ figure came after</button>
+  <button class="opt" data-key="d">The IKEA hybrid-cloud CDP</button>
+  <p class="why">He has defined the note as that hybrid change. Parsing, the semantic ranker, and the CDP are three other uses of similar words.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Hybrid search on the helpdesk is:</p>
+  <button class="opt" data-key="a">BM25 plus dense vectors. Fusion is still to confirm. It is not the CDP, and it is not a claim that the helpdesk ran on Foundry IQ.</button>
+  <button class="opt" data-key="b">The AB-100 glossary definition, used as his design: vector + keyword + semantic ranker</button>
+  <button class="opt" data-key="c">HNSW plus BM25 on 20 documents</button>
+  <button class="opt" data-key="d">BM25 alone. Vectors were removed when the 90%+ figure appeared.</button>
+  <p class="why">The confirmed pattern is BM25 plus vectors. The figure appeared after BM25 was added, so the vector leg was already there. Fusion is a blank. The glossary line is course language.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">8. What can you say about m and ef on the company-secretary agent?</p>
+  <button class="opt" data-key="a">Production values were m=4, efConstruction=400, efSearch=500, because those are the defaults, so the index must use them.</button>
+  <button class="opt" data-key="b">I tuned them in production and benchmarked ANN against exact search.</button>
+  <button class="opt" data-key="c">Foundry IQ documents those defaults and ranges. I can explain the knobs. I am not quoting production values, and I am not claiming I tuned HNSW.</button>
+  <button class="opt" data-key="d">The helpdesk used m=16.</button>
+  <p class="why">Documented defaults are product knowledge. They are not a dump of his index, and the helpdesk did not use HNSW.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">9. The helpdesk documents are:</p>
+  <button class="opt" data-key="a">Internal IT material, on hold. Not an SFC high-risk investment-advice corpus.</button>
+  <button class="opt" data-key="b">Regulatory markets data, and evidence that 24EC55 was implemented</button>
+  <button class="opt" data-key="c">The same corpus as the company-secretary agent</button>
+  <button class="opt" data-key="d">An official Microsoft sample</button>
+  <p class="why">Internal IT, about 20 Word documents, on hold. The circular is reading. It is not a compliance claim about this corpus.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">10. Foundry IQ and Azure AI Search are:</p>
+  <button class="opt" data-key="a">Two products. HNSW exists only under the new name.</button>
+  <button class="opt" data-key="b">The same service. Microsoft renamed Azure AI Search to Foundry IQ in November 2026. APIs and invoices may still say Azure AI Search.</button>
+  <button class="opt" data-key="c">The confirmed vector store for the helpdesk</button>
+  <button class="opt" data-key="d">A rename I should mass-correct inside the AB-100 lessons before the interview</button>
+  <p class="why">One service, two names on the page and in the portal. The helpdesk vector store is not assumed to be this product. The AB-100 lessons stay as course material.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="07-grounding-guardrails.html">prev</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Algorithm: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>, DOI <a href="https://doi.org/10.1109/TPAMI.2018.2889473">10.1109/TPAMI.2018.2889473</a>. Product: <a href="https://learn.microsoft.com/en-us/azure/search/whats-new">What’s New — Foundry IQ (Azure AI Search)</a>, <a href="https://learn.microsoft.com/en-us/azure/search/search-faq-frequently-asked-questions">FAQ</a>, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-create-index">vector index</a>, <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">hybrid search</a>. Fusion constant: Cormack, Clarke, and Büttcher, SIGIR 2009. Circular, as reading only: <a href="https://apps.sfc.hk/edistributionWeb/gateway/EN/circular/doc?refNo=24EC55">SFC 24EC55</a>. None of these sources endorse this page.</p>
+</div>
+</footer>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

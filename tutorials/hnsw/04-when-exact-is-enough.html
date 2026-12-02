@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — When exact search is enough</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Personal study / interview prep.</strong> Not an official Microsoft, Foundry IQ, AB-100, or SFC page. Algorithm sources are cited in the page footer.</p>
+
+<h1>When exact search is enough</h1>
+<p class="subtitle">HNSW study — the helpdesk does not need ANN; the company-secretary agent is a different scale</p>
+
+<h2>Helpdesk RAG — when ANN is not required</h2>
+
+<article class="system-card helpdesk">
+  <h3>Helpdesk RAG</h3>
+  <p>~20 Word documents, ~10 pages each. <strong>On hold.</strong> Retrieval: <strong>BM25 + vector search</strong> (hybrid lexical + dense). <strong>No HNSW.</strong> Internal IT material, not regulatory or markets data. LLM/RAG work on this assistant began in 2026.</p>
+</article>
+
+<blockquote>
+<p>CV wording: “Designed and built a RAG assistant for the IT helpdesk on a corpus of ~20 Word documents, applying prompt engineering, embeddings and vector search to reach 90%+ retrieval accuracy, with LangGraph orchestrator-worker flows, guardrails and citation-backed answers; the assistant is on hold.”</p>
+</blockquote>
+<p>Keep that sentence available, and then say what has been confirmed since. Retrieval is BM25 plus vector search, with no HNSW. The 90%+ retrieval-accuracy figure came after BM25 was added to vector search. A November note called that change “semantic search”; it meant this hybrid step, not Microsoft’s semantic ranker. The evaluation was manual, on 100+ queries. Recall was not calculated. Who judged was not named. The evaluation page walks those facts. This page’s job is the scale.</p>
+
+<div class="win">
+<span class="boxlabel">The sentence to have ready</span>
+<p>At this scale, exact BM25 and exact (exhaustive) kNN are enough. I would not claim that twenty documents required an approximate graph index for speed. Hybrid search here is about what we match — exact tokens and IDs versus paraphrases — not about beating a latency problem. HNSW is a different system.</p>
+</div>
+
+<p>Even if the documents are chunked, a 20-document corpus of about 10 pages each is still a small <code>n</code>. This page does not invent a chunk count. An order-of-magnitude aside is enough: even a few hundred chunks is a full scan of no serious cost. At that size he can still compare a vector index with an exhaustive baseline if he ever wants to measure the index itself. BM25 ranks terms. It is strong on exact tokens, error codes, ticket IDs, and rare names, and weak when the user paraphrases and shares no tokens with the procedure. That is why a dense vector can help. The next page makes the contrast concrete on fictional snippets. The helpdesk vector store and embedding model are not named here, and Foundry IQ is not assumed.</p>
+<p>Also confirmed for this system, and not for the company-secretary story: prompt engineering; semantic-aware document parsing, which is chunking and parsing to improve embeddings and is a different idea from query-time hybrid search; LangGraph orchestrator-worker flows for guided resolution; guardrails; citation-backed answers. “Human oversight” was dropped from the CV and is not revived here.</p>
+
+<h2>Company-secretary agent — where HNSW starts to matter</h2>
+
+<article class="system-card secretary">
+  <h3>Company-secretary agent</h3>
+  <p>A <strong>separate</strong> system. ~700,000 documents, 8–10 pages each. HNSW provided by Foundry IQ (Azure AI Search). Retrieval evaluation <strong>still in progress</strong>. An Azure Function sends Foundry IQ requests to Content Understanding for OCR. No accuracy number.</p>
+</article>
+
+<div class="win">
+<span class="boxlabel">The sentence to have ready</span>
+<p>This is a different problem. Hundreds of thousands of documents — and more vectors than documents if you chunk — is the scale where scanning every vector gets expensive, and an ANN graph such as HNSW is a reasonable default for the platform to provide. I used the HNSW index the service provides. Retrieval evaluation on this agent is still in progress, so I am not quoting a quality number. I am not claiming I tuned <code>m</code> or <code>ef</code> in production.</p>
+</div>
+
+<ul>
+  <li>700,000 documents is not the same thing as 700,000 vectors. Chunking would raise <code>n</code>. No chunk count is stated.</li>
+  <li>The widget’s large-<code>n</code> numbers are a <strong>teaching model</strong>, not a benchmark of Foundry IQ and not a benchmark of this agent.</li>
+  <li>Latency also depends on dimensionality, hardware, and replica capacity. No SLA is invented here.</li>
+  <li>Do not add HNSW, or an accuracy number, to the CV from this tutorial.</li>
+</ul>
+
+<div id="w-scale" class="widget" tabindex="0" aria-label="Teaching model of exhaustive work versus approximate work as n grows"></div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. An interviewer asks, “Why did you use HNSW on 20 documents?”</p>
+  <button class="opt" data-key="a">Because hybrid search requires an ANN graph, and 90%+ is the HNSW recall</button>
+  <button class="opt" data-key="b">He did not. The helpdesk is BM25 plus vector search. HNSW is the separate company-secretary agent</button>
+  <button class="opt" data-key="c">Both systems use HNSW; the helpdesk uses a smaller m</button>
+  <button class="opt" data-key="d">Twenty documents is already too large to scan</button>
+  <p class="why">Correct the premise. Exact search is enough on the helpdesk. HNSW is the Foundry IQ index on the company-secretary agent, where the corpus is on the order of 700,000 documents and evaluation is still in progress.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. What is the large-n curve in the widget?</p>
+  <button class="opt" data-key="a">A benchmark of his Foundry IQ index</button>
+  <button class="opt" data-key="b">A teaching model, not a measurement of either system</button>
+  <button class="opt" data-key="c">The helpdesk latency SLA</button>
+  <button class="opt" data-key="d">Evidence that efSearch was tuned in production</button>
+  <p class="why">The sketch is efSearch × M × ln(n) with constants printed on the widget, plus an optional in-browser count on a random 2D toy. Neither number is a Foundry IQ timing or a result from the company-secretary agent.</p>
+</div>
+
+<footer>
+<p>Personal study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="03-parameters.html">prev</a> · <a href="05-hybrid-retrieval.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Scale and algorithm: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. Product name: Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/search/whats-new">What’s New — Foundry IQ (Azure AI Search)</a>. The widget labels its curve as a teaching model. It is not a benchmark of that service.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>
