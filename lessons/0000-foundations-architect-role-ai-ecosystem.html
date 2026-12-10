@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0000 — The architect's role and the Microsoft AI ecosystem</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>The architect's role and the Microsoft AI ecosystem</h1>
+<p class="subtitle">Foundations from the course's opening sessions (Episodes 1–2) — the role, the transformation loop, the stack, and the out-of-the-box rule</p>
+
+<p>This lesson exists because the official course video series spends its first two sessions here, and no other lesson carried the material. Episode 1 is the syllabus (exam weights Plan 25–30% · Design 25–30% · <strong>Deploy 40–45%</strong>; prerequisite Associate certification required to earn the badge; no labs — this is an architecture course). Episode 2 is the content: what the architect actually does, the transformation framework, and the ecosystem you will be placing solutions on. Learn it as the frame every later lesson hangs in.</p>
+
+<h2>The role: strategic, not just technical</h2>
+
+<p>AI transformation is a <strong>strategic shift</strong> — rethinking how the organization operates, decides, and delivers value — touching <em>processes, people, and culture</em>. Your job as the agentic AI architect is to see the big picture and make sure <strong>every AI initiative ties back to a real business outcome</strong>. The production bar the course repeats: <strong>"if your AI solution does not move a business metric, it is not ready for production."</strong> [<a href="https://learn.microsoft.com/en-us/training/modules/introduction-agentic-ai-business-solution-architecture/">source</a>]</p>
+
+<table>
+  <tr><th>Five ways architects drive transformation</th><th>What it means in practice</th></tr>
+  <tr><td><strong>Bridge business strategy ↔ technical implementation</strong></td><td>Translate what executives want into architectures engineers can build</td></tr>
+  <tr><td><strong>Strategic alignment</strong></td><td>Every initiative supports organizational objectives, not "cool technology"</td></tr>
+  <tr><td><strong>Solution design</strong></td><td><strong>Integrate AI into existing systems — not replace everything from scratch</strong></td></tr>
+  <tr><td><strong>Governance and compliance</strong></td><td><strong>Non-negotiable</strong>: frameworks for responsible AI — fairness, transparency, accountability</td></tr>
+  <tr><td><strong>Scalability</strong></td><td>What you design today must grow with the business tomorrow</td></tr>
+</table>
+
+<p>The five core responsibilities (quiz-01 tests these as a set): <strong>Vision &amp; roadmap</strong> (adoption strategy aligned to business priorities) · <strong>Data architecture</strong> (readiness and governance — "even the best AI model is useless without clean, accessible, well-governed data") · <strong>Integration</strong> (connecting AI services with enterprise workflows so they're used daily) · <strong>Security and ethics</strong> (responsible-AI principles in practice) · <strong>Performance monitoring</strong> (KPIs that prove value delivery). Treat the five as a <strong>continuous cycle, not a one-time checklist</strong>. The supporting cast — use-case owner, process owner, knowledge manager, adoption champion — is lesson 3's material.</p>
+
+<h2>The transformation framework</h2>
+
+<p>The lifecycle runs <strong>define business goals → develop AI strategy → design architecture (right services, data flows, integration points) → implement → monitor and optimize continuously</strong> — with one rule that makes it a loop: <strong>always loop back from monitoring to strategy</strong>; what production teaches you informs the next design. The <strong>Cloud Adoption Framework</strong> is the guidance source for this lifecycle approach, and scaling rests on four pillars: <strong>automation</strong> (deploy/monitor without manual toil), <strong>standardization</strong> (common frameworks so teams stop reinventing in silos), <strong>continuous learning</strong> (models evolve with new data), and <strong>user training</strong> ("even the best AI solution fails if people do not know how to use it or do not trust it" — start with the end user).</p>
+
+<h2>The Microsoft AI stack — three components</h2>
+
+<table>
+  <tr><th>Component</th><th>What it is</th><th>Named pieces</th></tr>
+  <tr><td><strong>Azure AI services</strong></td><td>AI capabilities via APIs and platforms; develop, train, deploy models</td><td>Vision / speech / language / decision APIs; <strong>Azure Machine Learning</strong> (custom model development); <strong>Azure OpenAI Service</strong> (generative AI); <strong>Microsoft Foundry</strong> (advanced orchestration)</td></tr>
+  <tr><td><strong>Tools and SDKs</strong></td><td>AI integration and automation, programmatic</td><td><strong>Azure Machine Learning Studio</strong> (visual interface); SDKs, APIs, CLI tools</td></tr>
+  <tr><td><strong>Microsoft Copilot solutions</strong></td><td>AI embedded where work happens</td><td>Embedded across <strong>Microsoft 365 and Dynamics 365</strong>: automates tasks, generates content, actionable insights</td></tr>
+</table>
+
+<p>Read the three as <strong>layers that build on each other</strong>: foundational AI services → integration through tools → user-facing value through Copilot. The layered architecture view: <strong>top</strong> = Copilot solutions in M365/D365 where end users interact daily; <strong>middle</strong> = Azure AI services (Azure ML, Azure OpenAI) providing the intelligence; <strong>foundation</strong> = dev tools, SDKs, infrastructure. The strongest architectures create seamless experiences users never realize span multiple services. The value triad to aim every design at: <strong>productivity, better decision-making, measurable business value</strong>.</p>
+
+<h2>Out-of-the-box first — the ecosystem rule</h2>
+
+<p>OOB resources — <strong>pre-built agents, templates, and the scenario library</strong> — are the starting point, not the end point. Three business reasons: they <strong>reduce development time</strong> (show value faster), <strong>ensure compliance</strong> (governance and security built in), and <strong>enable enterprise scalability from day one</strong>. The catalog and its purpose:</p>
+
+<table>
+  <tr><th>Catalog item</th><th>Purpose</th></tr>
+  <tr><td><strong>Pre-built agents</strong></td><td>Automate universal workflows — customer service, IT help desk, HR inquiries</td></tr>
+  <tr><td><strong>Copilot Studio</strong></td><td>Customize and deploy agents with a low-code approach</td></tr>
+  <tr><td><strong>Azure AI services</strong></td><td>Foundational vision/speech/language/decision capabilities powering the agents</td></tr>
+  <tr><td><strong>Scenario library</strong></td><td>Best practices and adoption guides — don't start from scratch</td></tr>
+</table>
+
+<p>The <strong>top-down mapping rule</strong>: map business requirements onto the ecosystem before designing anything custom — start at the <strong>Copilot layer</strong> (M365/D365/Power Platform) for user-facing experiences, use <strong>pre-built agents</strong> for common workflows, and drop down to <strong>Azure AI services only when the higher layers can't provide the capability</strong>. Document the prebuilt-vs-custom rationale — it builds stakeholder trust and becomes the knowledge base for future decisions. Lesson 1 turns this rule into the five-rung platform ladder.</p>
+
+<div class="recall">
+<span class="boxlabel">Recall before you continue</span>
+From memory: (1) the five core responsibilities; (2) the transformation framework's five steps and where the loop closes; (3) the top-down mapping rule in one sentence. Then check against the tables above.
+</div>
+
+<h2>Check yourself</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A project owner asks why the team shouldn't just build a fully custom agent from scratch. Which framing is the course's?</p>
+  <button class="opt" data-key="a">Custom is always superior because prebuilt agents can't be governed</button>
+  <button class="opt" data-key="b">Solution design integrates AI into existing systems rather than replacing everything</button>
+  <button class="opt" data-key="c">Prebuilt agents eliminate the need for identity and permission configuration</button>
+  <button class="opt" data-key="d">Transformation is a technology upgrade, so pick the newest models first</button>
+  <p class="why">Two course anchors combine: integrate-don't-replace, and OOB-as-starting-point. Prebuilt still needs identity/permission work (quiz-01's distractor), governance is never automatic, and transformation is explicitly "not a simple technology upgrade."</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">2. Teams re-solve the same problems in silos across departments. Which scaling pillar is the named fix?</p>
+  <button class="opt" data-key="a">Automation</button>
+  <button class="opt" data-key="b">Continuous learning</button>
+  <button class="opt" data-key="c">User training</button>
+  <button class="opt" data-key="d">Standardization</button>
+  <p class="why">Teams reinventing solutions in silos is standardization's failure mode — common frameworks and tools across the organization. Automation addresses manual deployment pain; continuous learning addresses models degrading with data; user training addresses adoption and trust.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. A requirement lands on your desk. Per the top-down mapping rule, where do you look first?</p>
+  <button class="opt" data-key="a">The Copilot layer for user-facing value, then prebuilt agents, then Azure AI services only as the fallback</button>
+  <button class="opt" data-key="b">Azure AI services first, since everything else is built on them</button>
+  <button class="opt" data-key="c">The development tools layer, because architecture starts at the foundation</button>
+  <button class="opt" data-key="d">Whatever layer the last project used, for consistency</button>
+  <p class="why">The rule is explicitly top-down: Copilot layer (M365/D365/Power Platform) → pre-built agents/templates → Azure AI services only when higher layers can't provide the capability. It keeps architectures maintainable and cost-effective while delivering value quickly.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">4. In the Microsoft AI stack, which pairing is correct?</p>
+  <button class="opt" data-key="a">Azure Machine Learning ↔ visual interface only; Azure OpenAI ↔ custom hosting</button>
+  <button class="opt" data-key="b">Microsoft Foundry ↔ custom model development; Copilot ↔ orchestration engines</button>
+  <button class="opt" data-key="c">Azure ML ↔ custom model development; Azure OpenAI ↔ generative AI; Foundry ↔ advanced orchestration</button>
+  <button class="opt" data-key="d">Copilot solutions ↔ model training; Azure AI services ↔ embedded task automation</button>
+  <p class="why">The stack's named assignments: Azure ML develops custom models (with ML Studio as the visual interface), Azure OpenAI is the generative-AI service, Foundry provides advanced orchestration, and Copilot solutions embed AI across M365/D365 — they don't train models.</p>
+</div>
+
+<h2>Apply it: map three requirements</h2>
+
+<p>Decide each before opening the reveal.</p>
+
+<p><strong>A.</strong> HR reports employees flood the HR team with policy questions; the answers live in HR's SharePoint; users want self-service in Teams.</p>
+<details><summary>Your mapping?</summary>
+<p><strong>Copilot layer → prebuilt/low-code agent over the HR site</strong> — a SharePoint/Teams-grounded policy assistant (Copilot Studio declarative agent or a prebuilt pattern) covers the need with built-in permission trimming. Custom models and Azure AI services are unjustified at this need level. [<a href="https://learn.microsoft.com/en-us/training/modules/introduction-agentic-ai-business-solution-architecture/">source</a>]</p>
+</details>
+
+<p><strong>B.</strong> Operations managers each spend 45 minutes daily consolidating dashboard, chat, and email updates into a status summary.</p>
+<details><summary>Your mapping?</summary>
+<p><strong>Prebuilt-agent pattern first</strong> (the operations daily-summary assistant is a named course blueprint): summarization over M365 content, consistent output, low customization. Scan with the four-lens test — where people waste time, manual review steps, repeat questions, predictable patterns — and you'd shortlist this without any custom build.</p>
+</details>
+
+<p><strong>C.</strong> A regulated trading desk needs a decision-support agent over proprietary market data, with models that must stay inside a specific geography and full control of behavior.</p>
+<details><summary>Your mapping?</summary>
+<p><strong>Drop to Azure AI services — and likely further</strong>: higher layers can't provide the capability, so the fallback rule fires. Custom models/data-sovereignty requirements point toward Foundry or GPU/containers territory (lesson 1's ladder bottom rungs), with the compliance demand documented in the rationale.</p>
+</details>
+
+<div class="win">
+<span class="boxlabel">Today's win</span>
+You can now describe the architect's five responsibilities, run the transformation loop, name the three stack components, and apply the out-of-the-box-first rule — the frame the course's next twelve lessons build on.
+</div>
+
+<div class="source-box">
+<span class="boxlabel">Primary source to read</span>
+<a href="https://learn.microsoft.com/en-us/training/modules/introduction-agentic-ai-business-solution-architecture/">Introduction to agentic AI business solutions</a> (module 1) — the unit this lesson compresses, with the responsibilities table and the transformation flow.
+</div>
+
+<div class="teacher">
+Anything unclear — a responsibility that feels like it belongs to someone else in your org, or a requirement you'd map differently? Push back; that's how the next revision of this lesson gets built.
+</div>
+
+<footer>
+AB-100 study workspace · Lesson 0000 · Glossary: <a href="../reference/glossary.html">agentic platform terms</a> · Next: <a href="../lessons/0001-extend-configure-or-build.html">lesson 0001 platform ladder</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

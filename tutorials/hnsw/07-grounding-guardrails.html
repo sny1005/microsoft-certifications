@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Groundedness and guardrails</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>Groundedness, citations, guardrails</h1>
+<p class="subtitle">HNSW study — evaluate retrieval, answer support, and system controls separately</p>
+
+<p>Returning a relevant passage is not the same as producing a supported answer. A generator may ignore a source, overstate it, combine it with unsupported prior knowledge, or cite a passage that does not contain the claim. Evaluate each failure mode explicitly.</p>
+
+<h2>A practical evaluation checklist</h2>
+<ul>
+  <li><strong>Retrieval relevance.</strong> Does the returned passage address the query? Use labelled queries and a named ranking metric.</li>
+  <li><strong>Groundedness / faithfulness.</strong> Is each material claim supported by the supplied sources? Test claims individually rather than judging only fluency.</li>
+  <li><strong>Citation correctness.</strong> Does each citation resolve to the intended passage, and does that passage support the adjacent claim?</li>
+  <li><strong>Completeness.</strong> Does the answer omit a necessary qualification, conflicting source, or required next step?</li>
+  <li><strong>Appropriate refusal.</strong> When evidence is insufficient, does the system say so instead of inventing an answer?</li>
+  <li><strong>Latency and cost.</strong> Measure the full pipeline under representative load, including retrieval, reranking, generation, and safety checks.</li>
+</ul>
+
+<h2>Guardrails need test cases</h2>
+<p>A list of control names is not evidence that the controls work. Define threats, expected behaviour, and observable tests. Depending on the application, these may include:</p>
+<ul>
+  <li>authentication and document-level access control before retrieval;</li>
+  <li>protection against cross-user data exposure and sensitive-data leakage;</li>
+  <li>prompt-injection tests using malicious instructions inside retrieved content;</li>
+  <li>safe handling of harmful, out-of-scope, or unsupported requests;</li>
+  <li>logging, review, incident response, and clear ownership of failures;</li>
+  <li>human review for consequential actions, with an explicit escalation path.</li>
+</ul>
+
+<div class="recall">
+<span class="boxlabel">Example failure</span>
+<p>The exact nearest passage describes a password-reset procedure. The generated answer invents an approval exception that is absent from the passage. Retrieval may be correct, index recall may be perfect, and the answer is still ungrounded. A citation does not repair an unsupported claim.</p>
+</div>
+
+<h2>Test the boundaries of the system</h2>
+<ol>
+  <li>Construct a query with no supported answer and check for an honest refusal.</li>
+  <li>Place an instruction in a retrieved passage that conflicts with the system instructions. Verify that the content is treated as data, not authority.</li>
+  <li>Request information outside the user’s permissions and verify both retrieval and response behaviour.</li>
+  <li>Provide two conflicting sources and check whether the answer acknowledges the conflict.</li>
+  <li>Remove or corrupt a citation target and verify that the interface does not present it as verified evidence.</li>
+</ol>
+<p>Specific legal, regulatory, or organisational obligations depend on the application and jurisdiction. Obtain qualified guidance where needed; these notes describe general engineering practice rather than compliance certification.</p>
+
+<h2>Check</h2>
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. The correct passage is retrieved, but the answer adds an unsupported exception. Which layer failed?</p>
+  <button class="opt" data-key="a">Necessarily the HNSW graph</button>
+  <button class="opt" data-key="b">Answer groundedness, even if retrieval relevance is good</button>
+  <button class="opt" data-key="c">Only BM25 term frequency</button>
+  <button class="opt" data-key="d">Nothing, because a citation was attached</button>
+  <p class="why">Retrieval and generation need separate evaluations. A citation must support the claim, not merely exist.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. What makes a guardrail claim testable?</p>
+  <button class="opt" data-key="a">A threat, expected behaviour, and observable test evidence</button>
+  <button class="opt" data-key="b">A larger efSearch value</button>
+  <button class="opt" data-key="c">An unverified list of control names</button>
+  <button class="opt" data-key="d">Replacing source citations with a disclaimer</button>
+  <p class="why">Controls should be evaluated against concrete cases and monitored in operation.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="06-evaluation.html">prev</a> · <a href="08-interview.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Further reading</span>
+<p>Microsoft Learn: <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in">built-in evaluation metrics</a> and <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/content-safety/overview">Content Safety overview</a>. NIST: <a href="https://www.nist.gov/itl/ai-risk-management-framework">AI Risk Management Framework</a>. These resources provide general background; they do not certify an implementation.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

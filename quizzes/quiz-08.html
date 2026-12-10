@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 8: Analyze, monitor, and tune AI-powered business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 8 quiz</h1>
+<p class="subtitle">Monitor, analyze, tune · covers <a href="../lessons/0009-monitoring-telemetry-tuning.html">lesson 0009</a> — pillars, the improvement loop, the monitoring stack, and the signal→cause→lever map</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. In many sessions, the agent triggered the End of Conversation topic, the confirmation question appeared, the user never replied, and the session timed out. How are those sessions classified?</p>
+  <button class="opt" data-key="a">Unengaged sessions with outcome None</button>
+  <button class="opt" data-key="b">Engaged sessions with outcome Resolved</button>
+  <button class="opt" data-key="c">Engaged sessions with outcome Escalated</button>
+  <button class="opt" data-key="d">Engaged sessions with outcome Abandoned</button>
+  <p class="why">An engaged session where the user doesn't answer the end-of-conversation confirmation and lets it time out counts as <em>implied success</em> — Resolved. Unengaged sessions (outcome None) are ones the user never meaningfully engaged with at all.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. Which of these is NOT one of the four pillars of continuous optimization?</p>
+  <button class="opt" data-key="a">Monitoring</button>
+  <button class="opt" data-key="b">Analysis</button>
+  <button class="opt" data-key="c">Correction</button>
+  <button class="opt" data-key="d">Improvement</button>
+  <p class="why">The pillars are Monitor, Analyze, Communicate, Improve — "correction" isn't one; remediation lives inside Improvement. A classic exam distractor that swaps a near-synonym into a named list.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. A bank's provisioned-throughput Foundry deployment starts returning HTTP 429 errors at the noon peak. Which Azure Monitor metric confirms the capacity condition?</p>
+  <button class="opt" data-key="a">Provisioned Utilization at or above 100 percent</button>
+  <button class="opt" data-key="b">Model Availability Rate below 99 percent</button>
+  <button class="opt" data-key="c">Normalized Time Between Tokens above target</button>
+  <button class="opt" data-key="d">Tokens Cache Match Rate above baseline</button>
+  <p class="why">Provisioned Utilization is (PTUs consumed ÷ PTUs deployed) × 100, and at ≥100% calls are throttled with error 429. Availability and latency metrics describe other dimensions; a cache-match rate isn't a throttle signal.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">4. An SRE sees metrics in Azure Monitor for a Foundry model deployment, but Log Analytics shows no request-response logs; the workspace itself is healthy. What's missing?</p>
+  <button class="opt" data-key="a">Metrics explorer scoping to Foundry Tools</button>
+  <button class="opt" data-key="b">A diagnostic setting routing resource logs</button>
+  <button class="opt" data-key="c">Cost Management's five-hour refresh cycle</button>
+  <button class="opt" data-key="d">A Reader role on the Log Analytics workspace</button>
+  <p class="why">Metrics are collected automatically, but resource logs (RequestResponse, Trace, Audit) reach Log Analytics only after a diagnostic setting routes them there. Reader access affects what people can see, not what flows.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">5. An analytics reviewer notices the Monitor page shows no active-user metrics for an agent. What's the likely cause?</p>
+  <button class="opt" data-key="a">The agent isn't set to require authentication</button>
+  <button class="opt" data-key="b">The agent lacks a managed environment license</button>
+  <button class="opt" data-key="c">The agent wasn't published to the Teams channel</button>
+  <button class="opt" data-key="d">The analytics window hasn't reached 360 days</button>
+  <p class="why">Active-user metrics (DAU/MAU) are only supported when the agent requires authentication under Settings → Security. Channel, licensing tier, and window length don't gate active-user tracking.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. A generative-orchestration service agent needs topic-level insight, but topic Monitor is classic-mode-only. What replaces it?</p>
+  <button class="opt" data-key="a">The classic topic Monitor panel anyway</button>
+  <button class="opt" data-key="b">Kit Conversation KPI reports</button>
+  <button class="opt" data-key="c">Conversation outcomes and themes on the Monitor page</button>
+  <button class="opt" data-key="d">PPAC connector telemetry</button>
+  <p class="why">For generative-orchestration agents, conversation outcomes plus themes on the Monitor page replace per-topic analytics. PPAC watches environments and connectors; the Kit adds regression and KPI tooling on top.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">7. A code-first support agent runs in Foundry. Operations wants a dashboard with token consumption, latency, and response quality — each chart drillable into the underlying log query. Which setup?</p>
+  <button class="opt" data-key="a">Copilot Studio Monitor page analytics</button>
+  <button class="opt" data-key="b">Microsoft 365 admin usage reports</button>
+  <button class="opt" data-key="c">Power Platform admin center telemetry</button>
+  <button class="opt" data-key="d">Application analytics on Application Insights via Azure Workbooks</button>
+  <p class="why">The Foundry Application analytics dashboard is built on Application Insights queried through Azure Workbooks — every tile exposes its KQL query ("Open query link") and supports creating alert rules. The other surfaces don't attach to a Foundry project's telemetry.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. Which backlog category fits: "the agent keeps citing a deprecated refund policy that was replaced last quarter"?</p>
+  <button class="opt" data-key="a">Governance &amp; compliance — DLP conflict</button>
+  <button class="opt" data-key="b">Integration — connector limit</button>
+  <button class="opt" data-key="c">Accuracy &amp; reasoning — logic defect</button>
+  <button class="opt" data-key="d">Knowledge — outdated content</button>
+  <p class="why">Stale or superseded source content is the Knowledge category's named failure mode. The reasoning is fine — the agent faithfully reports a bad source; governance and integration describe plumbing, not content.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Draw the improvement loop from memory: Plan → Pilot delivery → ? → Impact evaluation. Fill the blank, then annotate each stage with the artifact it consumes and produces — if stage 3's artifacts (transcripts, usage analytics, feedback) aren't in your answer, revisit the signal→tool table.</p>
+<p><strong>B.</strong> For your own tenant, sketch the monitoring stack: name which tool owns conversation quality, adoption, component health, model internals, and sponsor-facing reporting. Then check against lesson 0009's six-layer table — the most common real-world gap is "nobody owns the business-reporting layer."</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-b · 2-c · 3-a · 4-b · 5-a · 6-c · 7-d · 8-d — one point each; 7+ is ready for module 9.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 8 · Lesson: <a href="../lessons/0009-monitoring-telemetry-tuning.html">lesson 0009</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-07.html">module 7</a> · Next: <a href="quiz-09.html">module 9</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

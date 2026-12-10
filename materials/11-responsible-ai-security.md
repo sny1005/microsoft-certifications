@@ -1,0 +1,57 @@
+# Module 11: Design responsible AI, security, governance, risk, and compliance
+
+Source: https://learn.microsoft.com/en-us/training/modules/design-responsible-secure-compliant-ai-solutions/ (11 units)
+Learning stage: Guiding the journey (Deploy domain)
+
+## Message
+Responsible AI is distributed ownership in practice: it cannot be one person's afterthought. Microsoft's principles are operationalized as shared responsibilities spanning design, deployment, and operations, and the agent architecture (who owns what) determines whether principles actually get enforced.
+
+## Purpose
+Design security, governance, RAI, risk, and compliance for agents in business solutions. Core skills:
+
+- **Security for agents**: build on zero-trust foundations — identity (Microsoft Entra ID, managed identity, RBAC), conditional access, network isolation, plus AI-specific controls (OWASP LLM threat categories, tool-permission scoping, threat modeling agents).
+- **Governance for agents**: AI governance goes beyond standard IT governance — new roles (AI CoE, risk owners), plus policies that assign accountability for agent decisions and version history.
+- **Model security**: manage model access and licensing; monitor model use; protect model endpoints; separate duties between model builders and reviewers; govern tuning-data access and provenance.
+- **Model tuning**: training data needs governance (data contracts, access control on fine-tuning sets, provenance records).
+- **Model dependencies**: inventory models and their data dependencies; watch licensing terms of each model vendor.
+- **Vulnerability & abuse**: prompt injection / prompt manipulation is the canonical agent vulnerability: untrusted content instructs the agent; mitigations include prompt shields, input validation, least-privilege tool scoping, and human approval gates for high-impact actions.
+- **Residency & movement compliance**: know where data is processed and stored per region/service; enforce with region pinning, residency policies, and connector DLP.
+- **Access controls on grounding data + model tuning data**: users never gain broader data access through the agent than they have directly (permission-trimmed retrieval); tuning data access mirrors production data governance.
+- **Audit trails for models + data changes**: log config changes, prompt/model versions, data-source changes; trace decisions for accountability (Foundry control plane + evaluation runs; Copilot Studio activity logs; Purview audit).
+
+## Core facts (verified)
+- Microsoft RAI principles (six): Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability.
+- RAI review process: Impact Assessment → Risk prioritization → Mitigation → Measurement; iterate at design reviews.
+- Mitigations for prompt injection: prompt shields, content filters + blocklists, tool permission scoping, and human-in-the-loop approval for consequential actions; validation of retrieved content as untrusted input.
+- Transparency and accountability in practice: users can ask the agent to reveal its instructions; agent actions carry audit trails; system prompts are not secrets to hide from humans — clarity of what the agent is and does is a design requirement.
+- Data governance for tuning: classification, labels, DLP; provenance of every training artifact; no PII without purpose and retention rules.
+- Residency: service/region capabilities vary (Copilot Studio environments, Foundry regional deployments, D365 regional availability); validate compliance by mapping data flows service-by-service, not by assumption.
+
+## Prompt library (retrieval practice)
+1. Name all six RAI principles in order. (Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability.)
+2. Which vulnerability class lets untrusted text steer your agent? (Prompt injection / prompt manipulation.)
+3. What ensures the agent can't widen a user's data reach? (Permission-trimmed grounding + least-privilege tool scoping.)
+
+## References
+- Course unit: https://learn.microsoft.com/en-us/training/modules/design-responsible-secure-compliant-ai-solutions/
+- Microsoft Responsible AI Standard: https://www.microsoft.com/en-us/ai/principles-and-approach
+- CAF AI responsible AI: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/responsible-ai/
+- Copilot Studio responsible AI overview: https://learn.microsoft.com/en-us/microsoft-copilot-studio/responsible-ai-overview
+- Power Platform WAF security: https://learn.microsoft.com/en-us/power-platform/well-architected/security/
+- Purview audit & compliance for AI: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+- OWASP Top 10 for LLM applications: https://genai.owasp.org/llm-top-10/
+
+## Course-video checkpoints (official AB-100 video series, Ep 14 — Georgia Kalyva)
+- **Agent security baseline**: every agent/tool/pipeline gets a **unique cloud identity per environment** — managed identities preferred (no embedded secrets); authorization golden rule = "least privileged at the narrowest scope": acting **for a user** → inherit that user's permissions and never exceed them; acting **autonomously** → dedicated minimal role. **Separation of duties**: makers build, publishers release, environment admins manage infrastructure, security admins enforce policy — formal approvals required to publish high-risk capabilities.
+- **Data handling**: separate internal vs external-facing workloads; confidential data never reaches external-facing agents; DLP restricts connectors/data movement + sensitivity labels on knowledge sources — **when an agent pulls from multiple sources it should surface the highest classification in its response**; define retention windows for logs/memory/training data and **automate cleanup**; transparency duties: disclose AI interaction, explain data use, provide deletion paths.
+- **Inventory & cost as security telemetry**: registry of every agent (owner, version, environment, purpose, risk level, data access); tag resources by agent + cost center; token-spend alerts double as early-warning (a spend spike can signal a runaway agent, prompt injection, or an inefficient workflow). **Dormant agents with active credentials are a security liability** — define retirement criteria.
+- **Six-step agent security action plan (in order)**: identities & access (managed identities) → data hardening (DLP + residency) → centralized observability → threat protection + **red-team before production and after every major change (release gated on closure of critical findings)** → environment governance (peer review + automated checks) → incident response (documented + rehearsed via tabletop exercises).
+- **Model security**: separate **training permissions from deployment/inference**; fully segregate dev/test/prod endpoints; restrict modify/retrain/redeploy to a small authorized set with multi-step approvals; three control layers — **identity boundaries → model execution → data boundaries** — each must hold independently; protect training data, memory stores, logs, outputs (minimize, redact PII during pre-processing, encrypt incl. intermediate artifacts, DLP on outputs); hardening = private endpoints/isolated networks, secure build pipelines, block inbound public traffic unless documented; **poisoning defense** = lineage + validation of newly introduced data + automated anomaly detection on behavior/outputs; route alerts to SOC workflows (Sentinel-class SIEM).
+- **Prompt-manipulation attack taxonomy (4 techniques)**: overwrite system instructions; create deceptive context; multi-step coercion; embed hidden instructions in files. Impacts: data exposure, unintended actions, harmful hallucinations, compromised automations. "Design your defenses assuming prompt manipulation will be attempted — because it will."
+- **Five-layer defense (all mandatory)**: identity & access boundaries; secure data governance; model evaluation & testing; monitoring & anomaly detection; incident-response readiness. Input filtering blocks code-execution attempts/unsafe HTML/embedded prompts; output filtering catches harmful or policy-violating content; **limit accepted file types** (every format is a potential attack vector).
+- Structured evaluation pipelines ("non-negotiable") test four things: **prompt resilience, safety behavior (refusals), version impacts after retraining, abnormal response detection** — run before every release and regularly after.
+- **RAI review structure**: purpose/intended-use (4 dimensions: business specification; user personas/actions; data used for reasoning/training; boundaries communicated); data/privacy/security (5 areas: classification, minimization, retention, PII protection, isolation + least privilege); behavior evaluation via structured tasks (5 areas: hallucination patterns, prompt adherence, edge-case safety, graceful fallback, no harmful content under any conditions); fairness review (differential impact, representativeness, mitigations, synthetic + real data); transparency elements; continuous oversight (AI incident-response plan, drift/log reviews, governance board for major updates, sunset criteria).
+- **Data residency**: map **input, processing, storage/logging, and backup/DR regions** explicitly — "without this map you cannot verify compliance, and you cannot prove it to auditors"; Copilot Studio enforces regional boundaries but you still validate prompt-processing location, unpublished agents, connector-driven movement, cross-region inference; **verify with actual data-flow testing**; Purview = enforcement layer (labels as hard transmission boundaries, DLP blocks in prompts/outputs, audit verification).
+- **Grounding-data access architecture**: identity (RBAC/managed identity) → **grounding-data gateway (policy enforcement point)** → role-aligned data partitions (finance/HR/product/documentation); four retrieval requirements: connection-level authorization, structured query filtering, **DLP + labels across ALL stores (not just primary)**, region-aligned access rules; retrieval flow: prompt → policy check → search index → sanitization layer → model context injection.
+- **Model-tuning controls (5)**: segregate environments completely; approval workflows before introducing any new training dataset; verify lineage + documentation per tuning dataset; **security-scan tuning inputs (poisoned training data is a real threat vector)**; restrict promoting tuned models to production with explicit sign-off.
+- **Audit trails**: three properties — **continuous, immutable, integrated into the control plane**; audit model lifecycle events (registration, tuning/fine-tuning + evaluation runs, promotion, rollbacks, deployments, every access attempt incl. unauthorized); **logs capture metadata, not content**; log requirements: immutable, timestamped, identity-linked, structured (JSON), capturing approvals. **Microsoft Foundry**: **activity logs** (administrative actions across workspaces/registries/deployments — export to Azure Monitor, Log Analytics, SIEM tools like Sentinel) vs **diagnostics and tracing** (execution-level: model calls, pipeline activities, tool interactions, failures/latency spikes). Tracing fields: correlation IDs, model version IDs, non-sensitive input metadata, prompt categories, response latency, downstream tool usage, safety-eval outcomes. **Retention guidance: 90 days (low risk) / up to 24 months (regulated) / indefinite (incident archives)**.

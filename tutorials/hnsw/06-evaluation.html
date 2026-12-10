@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Retrieval evaluation</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>Retrieval evaluation</h1>
+<p class="subtitle">HNSW study — define the unit, labels, and metric before reporting a result</p>
+
+<p>A percentage without a metric definition is difficult to interpret or reproduce. Start by writing down the retrieval target and evaluation procedure. Then report the score with its dataset, cutoff, and limitations.</p>
+
+<h2>Build an evaluation set</h2>
+<ol>
+  <li><strong>Choose the unit of retrieval.</strong> A document, chunk, or passage is not interchangeable. The gold labels must use the same unit as the ranked results.</li>
+  <li><strong>Collect representative queries.</strong> Include exact identifiers, natural-language paraphrases, ambiguous requests, multi-constraint questions, and cases with no relevant item.</li>
+  <li><strong>Create gold labels.</strong> Record which items are relevant and how judgements were made. For multiple judges, document adjudication and consider agreement.</li>
+  <li><strong>Freeze a comparison.</strong> Evaluate the lexical, vector, hybrid, and index variants on the same queries and labels. Keep a held-out set for checks after tuning.</li>
+  <li><strong>Report the conditions.</strong> Include the metric, cutoff, corpus version, index settings, and whether the result measures retrieval or generated answers.</li>
+</ol>
+
+<h2>Common metrics</h2>
+<div class="table-scroll">
+<table>
+  <tr><th>Metric</th><th>Question it answers</th><th>Required definition</th></tr>
+  <tr><td>recall@k</td><td>What fraction of all relevant items appears in the top <code>k</code>?</td><td>Relevant-item set, cutoff <code>k</code>, aggregation across queries.</td></tr>
+  <tr><td>precision@k</td><td>What fraction of the top <code>k</code> results is relevant?</td><td>Relevance labels and cutoff <code>k</code>.</td></tr>
+  <tr><td>hit rate@k</td><td>For what fraction of queries is at least one relevant item in the top <code>k</code>?</td><td>Binary per-query hit, cutoff <code>k</code>.</td></tr>
+  <tr><td>MRR</td><td>How early does the first relevant result appear?</td><td>Reciprocal rank of the first relevant item, averaged over queries.</td></tr>
+  <tr><td>nDCG</td><td>How well does the full ranking place graded relevant items?</td><td>Relevance grades, rank discount, ideal ranking, cutoff if used.</td></tr>
+  <tr><td>index recall@k</td><td>How many exhaustive nearest neighbours does the approximate index return?</td><td>Exhaustive reference neighbours, <code>k</code>, and the same vector set.</td></tr>
+</table>
+</div>
+
+<div class="recall">
+<span class="boxlabel">Three different questions</span>
+<p><strong>Index recall</strong> compares ANN with exact neighbours in the same vector space. <strong>Retrieval relevance</strong> asks whether returned passages answer the query. <strong>Groundedness</strong> asks whether the generated answer is supported by its sources. None of these automatically implies the others.</p>
+</div>
+
+<h2>A small worked example</h2>
+<p>Suppose a query has four relevant passages, and two appear in the top five. Then <code>recall@5 = 2/4 = 0.5</code>. If three of those five results are relevant, <code>precision@5 = 3/5 = 0.6</code>. The query is a hit at five because at least one relevant result appears. If the first relevant result is rank two, its reciprocal rank is <code>1/2</code>.</p>
+<p>To evaluate HNSW itself, compare its result with exhaustive kNN on the same vectors. If exact search returns neighbours <code>{A, B, C}</code> for <code>k = 3</code>, and HNSW returns <code>{A, C, D}</code>, index recall@3 is <code>2/3</code>. This calculation says nothing about whether those passages are useful or whether an answer is faithful.</p>
+
+<div class="eval-card" id="eval-practice" tabindex="0" aria-label="Practice evaluation plan"></div>
+
+<h2>Check</h2>
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A query has four relevant passages and two are in the top five. What is recall@5?</p>
+  <button class="opt" data-key="a">2/5</button>
+  <button class="opt" data-key="b">2/4 = 0.5</button>
+  <button class="opt" data-key="c">5/4</button>
+  <button class="opt" data-key="d">It cannot be calculated from a labelled query set</button>
+  <p class="why">Recall divides retrieved relevant items by all relevant items: 2/4. Precision@5 would use the five returned items as its denominator.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. HNSW returns the exhaustive nearest neighbour for a query. What does that establish?</p>
+  <button class="opt" data-key="a">The generated answer must be grounded</button>
+  <button class="opt" data-key="b">Every returned passage is relevant to the user</button>
+  <button class="opt" data-key="c">The index matched exact search for that neighbour; relevance and groundedness remain separate</button>
+  <button class="opt" data-key="d">The embedding model is necessarily optimal</button>
+  <p class="why">Exact-neighbour agreement evaluates approximation, not the full retrieval and generation pipeline.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="05-hybrid-retrieval.html">prev</a> · <a href="07-grounding-guardrails.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Index recall: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. Ranking metrics: Järvelin and Kekäläinen, <a href="https://dl.acm.org/doi/10.1145/582415.582418">“Cumulated gain-based evaluation of IR techniques,” TOIS 2002</a>. Metric examples on this page are synthetic calculations, not benchmark results.</p>
+</div>
+</footer>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

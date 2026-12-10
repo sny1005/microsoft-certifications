@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 7: Orchestrate configuration of prebuilt agents and apps</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 7 quiz</h1>
+<p class="subtitle">Orchestrate prebuilt agents and apps · covers <a href="../lessons/0008-prebuilt-agents-orchestration.html">lesson 0008</a> — D365 service agents, M365 agent proposals, Copilot for Sales/Service, Power Platform AI, and F&amp;O Copilot</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. A service team wants autonomous handling of intent discovery, case lifecycle automation, and article maintenance, supervised from one admin hub. Which composition?</p>
+  <button class="opt" data-key="a">Copilot in Contact Center plus embedded case-form suggestions</button>
+  <button class="opt" data-key="b">A custom Copilot Studio agent with a case-topic and a knowledge-topic</button>
+  <button class="opt" data-key="c">Agent hub supervising Customer Intent, Case Management, and Knowledge Management agents</button>
+  <button class="opt" data-key="d">Case-centric orchestration with sentiment tagging and predictive escalation</button>
+  <p class="why">The scenario names exactly three autonomous agents — Intent, Case Management, Knowledge Management — supervised by the Agent hub, whose purpose is safe adoption and impact monitoring of autonomous agents. Contact Center Copilot assists humans; custom topics rebuild what prebuilt agents already do.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">2. A pilot agent proposal must state how the agent authenticates, what data it may touch, and who approves releases. Which readiness-checklist domains?</p>
+  <button class="opt" data-key="a">Business value, measurement, and support</button>
+  <button class="opt" data-key="b">Business value, data scope, and measurement</button>
+  <button class="opt" data-key="c">Identity &amp; access, measurement, and support</button>
+  <button class="opt" data-key="d">Identity &amp; access, data scope, and change control</button>
+  <p class="why">The runs-as authentication model is identity &amp; access; permitted data is data scope; release approval is change control. Business value and measurement are their own domains, and support is the runbook/ethics domain — none carries the named requirements.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. A collections coordinator wants account statements summarized next to the customer page, without leaving it. Which F&amp;O experience model?</p>
+  <button class="opt" data-key="a">Embedded AI on the customer page</button>
+  <button class="opt" data-key="b">Sidecar chat over business data models</button>
+  <button class="opt" data-key="c">An outside agent in Teams</button>
+  <button class="opt" data-key="d">A client plugin invoked from the sidecar</button>
+  <p class="why">Customer page summaries are a named embedded capability — in-page contextual AI. The sidecar is chat alongside the app; the outside model works beyond the UI entirely; a client plugin extends the sidecar but isn't needed for a prebuilt summary.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">4. Finance wants F&amp;O Copilot to answer "vendor credit limit" from ERP data, "compliance certificate" from a SharePoint library, and to update payment terms. What's the core design artifact?</p>
+  <button class="opt" data-key="a">Three separate agents stitched by the A2A protocol</button>
+  <button class="opt" data-key="b">A question-to-source map with plugins for actions and KBs</button>
+  <button class="opt" data-key="c">A Computer Use flow navigating the three systems</button>
+  <button class="opt" data-key="d">An MCP contract exposing all vendor entities</button>
+  <p class="why">The interoperability pattern is the question-to-source map: F&amp;O data for credit limits, external KBs for certificates, plugin actions for updates — one agent, grounded synthesis. A2A multiplies agents needlessly; Computer Use violates the API-first golden rule; MCP is about shared semantics, not routing.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. Admins upload process PDFs to the F&amp;O agent's Knowledge tab and must verify ingestion succeeded. What confirms it?</p>
+  <button class="opt" data-key="a">The Publish button becomes clickable</button>
+  <button class="opt" data-key="b">A test session answers one question correctly</button>
+  <button class="opt" data-key="c">The knowledge source shows Ready status</button>
+  <button class="opt" data-key="d">The environment shows the agent as managed</button>
+  <p class="why">The ingest step ends when the uploaded source reaches Ready status — the named completion signal before testing and publishing. Publish comes later in the five-step sequence; a single test answer and solution state don't certify ingestion.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">6. Which grounding set belongs to Copilot for Service?</p>
+  <button class="opt" data-key="a">Case forms, transcripts, knowledge articles, SLA targets</button>
+  <button class="opt" data-key="b">Opportunity fields, email threads, meeting prep notes</button>
+  <button class="opt" data-key="c">Vendor records, approval chains, financial dimensions</button>
+  <button class="opt" data-key="d">Warehouse workloads, demand plans, PO changes</button>
+  <p class="why">Copilot for Service grounds on the service surface: case forms and records, transcripts, knowledge articles, SLA targets, escalation paths, agent notes. Options (b) is Sales grounding, (c) F&amp;O business semantics, (d) Supply Chain capabilities.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">7. The steering committee asks what numbers justify expanding the M365 agent pilot. Which targets are the published ones?</p>
+  <button class="opt" data-key="a">50% weekly active; 60% acceptance; 10% time saved</button>
+  <button class="opt" data-key="b">30% weekly active; 50% acceptance; 50% time saved</button>
+  <button class="opt" data-key="c">40% weekly active; 70% acceptance; 10% time saved</button>
+  <button class="opt" data-key="d">30% weekly active; 70% acceptance; 25% time saved</button>
+  <p class="why">Adoption ≥30% of the target cohort weekly active, quality ≥70% first-output acceptance, speed ≥25% median time saved — with ≤1 policy violation per 1,000 runs and cost within ±10% of baseline. Every distractor mangles at least one number.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">8. A maker needs churn prediction and invoice extraction inside Power Platform, governed centrally with the org's other AI. Which component pair?</p>
+  <button class="opt" data-key="a">Copilot Studio topics with prompt actions</button>
+  <button class="opt" data-key="b">AI Builder custom models, orchestrated via AI Hub</button>
+  <button class="opt" data-key="c">Foundry custom models published to Teams</button>
+  <button class="opt" data-key="d">Copilot in Power Automate generating flows</button>
+  <p class="why">Prediction and document extraction are AI Builder's named model families, and AI Hub is the central management surface — the feature-selection matrix maps both needs there. Prompt actions generate text, not predictions; Foundry is the pro-code rung; flow generation creates automation, not models.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Recite the eight-domain readiness checklist from memory (business value → support). Then score a real agent idea from your organization against all eight — the two weakest domains are your next design work.</p>
+<p><strong>B.</strong> Write the RACI shape for agent governance from memory: who leads triage, who owns data scoping, who approves tool setup, who owns change control. Then check against lesson 0008's grid — the architect leads triage and telemetry; the product owner leads data and change control; security owns tool setup approval.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-c · 2-d · 3-a · 4-b · 5-c · 6-a · 7-d · 8-b — one point each; 7+ is ready for module 8, where the Deploy domain begins.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 7 · Lesson: <a href="../lessons/0008-prebuilt-agents-orchestration.html">lesson 0008</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-06.html">module 6</a> · Next: <a href="quiz-08.html">module 8</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

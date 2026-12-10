@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Practice questions</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>Practice questions</h1>
+<p class="subtitle">HNSW study — concise answers grounded in the worked examples</p>
+
+<p>Use these prompts to practise explaining the concepts. Keep algorithm knowledge, product documentation, and claims about a system you have measured clearly separate. Lead with the design trade-off and evaluation method rather than a list of tool names.</p>
+
+<h2>Questions and model directions</h2>
+<details>
+<summary>Q1. What is HNSW, and how does search work?</summary>
+<p>HNSW is an approximate nearest-neighbour index over existing vectors. Search begins at an enter point on the highest layer. Upper layers use greedy search to approach the query, then layer 0 keeps a candidate list of width <code>efSearch</code>. The list preserves alternatives and reduces the chance of stopping at a local minimum. It is not an embedding model and does not guarantee exact neighbours.</p>
+</details>
+<details>
+<summary>Q2. What do M, efConstruction, and efSearch control?</summary>
+<p><code>M</code> controls graph connectivity and therefore memory and construction cost. <code>efConstruction</code> controls search width while inserting points. <code>efSearch</code> controls search width at query time and can change without rebuilding. Larger values often improve recall but add work; measure the trade-off on representative data. Documented defaults differ across libraries and products.</p>
+</details>
+<details>
+<summary>Q3. When would exhaustive vector search be preferable?</summary>
+<p>When an exhaustive scan meets latency, throughput, and cost targets, it is simpler and returns exact neighbours for the chosen vector space. It is also the reference for measuring ANN recall. The decision depends on vector count, dimension, hardware, filtering, concurrency, and implementation—not a universal document-count threshold.</p>
+</details>
+<details>
+<summary>Q4. How does hybrid retrieval complement ANN?</summary>
+<p>BM25 captures lexical evidence such as exact codes and rare terms. Dense vectors capture semantic similarity under paraphrasing. Fusion combines their result lists using a stated rule such as RRF or normalised weighted scores. ANN controls how the dense vector neighbours are found; it neither supplies lexical matching nor defines fusion.</p>
+</details>
+<details>
+<summary>Q5. How would you evaluate retrieval?</summary>
+<p>Define the unit of retrieval, representative query set, and relevance labels. Select and define metrics such as recall@k, precision@k, hit rate, MRR, or nDCG. Compare variants on the same evaluation set and report cutoffs and aggregation. Evaluate HNSW against exhaustive neighbours separately for index recall. Do not relabel an undefined “accuracy” figure as one of these metrics.</p>
+</details>
+<details>
+<summary>Q6. What changes at larger scale?</summary>
+<p>Full scans become more expensive, so an ANN index may be worthwhile. Build time, memory, updates, filtering, concurrency, and recall/latency trade-offs become important. Documents may map to multiple vectors, so count vectors rather than only documents. Use realistic measurements; the scale widget is a teaching model, not a service benchmark.</p>
+</details>
+<details>
+<summary>Q7. How do guardrails and citations relate to retrieval?</summary>
+<p>A relevant source does not guarantee a supported answer. Evaluate claim-level groundedness and citation correctness, and test insufficient evidence, prompt injection, access control, and harmful requests. Name actual controls and test evidence. Groundedness, relevance, safety, accountability, latency, and cost are related concerns but require distinct measures.</p>
+</details>
+
+<h2>A compact explanation</h2>
+<div class="win">
+<span class="boxlabel">Thirty-second version</span>
+<p>“HNSW builds layered proximity graphs over vectors. Greedy upper-layer walks find the right region, then a wider layer-0 candidate list trades query work for recall. I would benchmark it against exhaustive kNN and evaluate retrieval relevance separately using labelled queries. Hybrid retrieval adds lexical evidence and requires an explicit fusion rule; answer groundedness and safety require further evaluation.”</p>
+</div>
+
+<h2>Pitfall quiz</h2>
+<p id="quiz-score">Answered 0 of 6 correctly so far</p>
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. Does hybrid retrieval require HNSW?</p>
+  <button class="opt" data-key="a">Yes, BM25 is stored in the HNSW graph</button>
+  <button class="opt" data-key="b">No. Hybrid combines lexical and vector signals; vector search can be exact or approximate</button>
+  <button class="opt" data-key="c">Yes, whenever documents are chunked</button>
+  <button class="opt" data-key="d">Only when efSearch equals M</button>
+  <p class="why">Fusion and vector indexing are separate design decisions.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. An experiment reports “excellent accuracy” with no further definition. What is missing?</p>
+  <button class="opt" data-key="a">Only a larger corpus</button>
+  <button class="opt" data-key="b">Only an HNSW parameter table</button>
+  <button class="opt" data-key="c">The unit, query set, labels, metric definition, cutoff, and evaluation conditions</button>
+  <button class="opt" data-key="d">Nothing; any percentage is recall@k</button>
+  <p class="why">A metric name alone is insufficient unless its calculation and dataset are reproducible.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="q">3. Can HNSW exceed the nearest-neighbour accuracy of exhaustive kNN on the same vectors?</p>
+  <button class="opt" data-key="a">Yes, because graph edges remove noise</button>
+  <button class="opt" data-key="b">No. Exhaustive kNN is the exact-neighbour reference; HNSW can miss neighbours</button>
+  <button class="opt" data-key="c">Yes, whenever efSearch is larger than the vector count</button>
+  <button class="opt" data-key="d">It depends only on the answer prompt</button>
+  <p class="why">HNSW approximates nearest-neighbour search. Relevance of the embedding space is a separate question.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="q">4. Which change does not require rebuilding an existing graph?</p>
+  <button class="opt" data-key="a">Changing efSearch</button>
+  <button class="opt" data-key="b">Changing the embedding model and vectors</button>
+  <button class="opt" data-key="c">Changing the construction degree M</button>
+  <button class="opt" data-key="d">Changing all source chunks</button>
+  <p class="why">efSearch is a query-time candidate-list setting.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. Exact search and HNSW return the same top neighbour. What still needs evaluation?</p>
+  <button class="opt" data-key="a">Nothing else</button>
+  <button class="opt" data-key="b">Only the graph’s colour scheme</button>
+  <button class="opt" data-key="c">Passage relevance, answer groundedness, safety, and operational requirements</button>
+  <button class="opt" data-key="d">Whether BM25 has become an embedding model</button>
+  <p class="why">One exact-neighbour match does not evaluate the rest of the system.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="q">6. What should you do with a documented product default?</p>
+  <button class="opt" data-key="a">Assume every deployment uses it and guarantees a quality score</button>
+  <button class="opt" data-key="b">Cite the product document and distinguish it from actual configuration and measured results</button>
+  <button class="opt" data-key="c">Present it as a universal algorithm constant</button>
+  <button class="opt" data-key="d">Use it as a replacement for a query set</button>
+  <p class="why">Documentation, observed configuration, and experimental evidence are different sources of claims.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="07-grounding-guardrails.html">prev</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Algorithm: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. Product references: <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-create-index">vector index</a> and <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">hybrid search</a>. Fusion: Cormack, Clarke, and Büttcher, <a href="https://dl.acm.org/doi/10.1145/1571941.1572114">SIGIR 2009</a>. Sources describe general algorithms and products; they do not endorse these notes.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

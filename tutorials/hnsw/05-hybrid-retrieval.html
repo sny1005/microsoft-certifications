@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Hybrid retrieval</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>Hybrid retrieval</h1>
+<p class="subtitle">HNSW study — exact tokens, paraphrases, and an explicit fusion rule</p>
+
+<h2>Why use both lexical and dense retrieval?</h2>
+<ul>
+  <li><strong>Lexical / BM25</strong> uses term occurrence and document statistics. It is useful for exact identifiers, error codes, rare names, and technical tokens.</li>
+  <li><strong>Dense vectors</strong> can match related meanings when the wording differs, such as “I can’t get into my account” and a password-reset article.</li>
+  <li><strong>Hybrid retrieval</strong> combines the two ranked lists. It can cover different failure modes, but it does not guarantee that the best passage wins.</li>
+</ul>
+<p>BM25 scores and vector similarities are not inherently on the same scale. A fusion step must define how they are combined. HNSW concerns the vector-search stage; it is not the fusion rule and does not replace the lexical stage.</p>
+
+<h2>Two fusion methods</h2>
+<p><strong>Reciprocal Rank Fusion (RRF)</strong> combines ranks rather than raw scores. In the notation used here:</p>
+<p><code>RRFscore(d) = Σ 1 / (k_rrf + rank_r(d))</code></p>
+<p>Cormack, Clarke, and Büttcher evaluated RRF in SIGIR 2009 and used <code>k_rrf = 60</code>. This constant is unrelated to the <code>k</code> in top-<code>k</code> nearest neighbours. An item missing from a list receives no vote from that list in the widget’s implementation.</p>
+<p>A <strong>weighted sum</strong> combines normalised scores, for example <code>0.5 × norm(BM25) + 0.5 × norm(vector)</code>. The widget uses min-max normalisation and equal weights as a transparent teaching choice. Equal weights are not a universal recommendation.</p>
+
+<h2>Do not conflate similar terminology</h2>
+<ul>
+  <li><strong>BM25 + vectors:</strong> the broad hybrid pattern used by the widget.</li>
+  <li><strong>Microsoft semantic ranker:</strong> an optional later reranking stage in the Microsoft search stack, not a synonym for every use of vector or hybrid search.</li>
+  <li><strong>Course glossary definitions:</strong> a course may use “hybrid search” for a specific product pipeline. Record that definition separately from the general retrieval concept.</li>
+  <li><strong>Document parsing and chunking:</strong> ingestion decisions. They can improve the passages available for retrieval but are not query-time fusion.</li>
+</ul>
+<p>In Foundry IQ (Azure AI Search), a hybrid request can carry both text search and vector queries; product documentation describes merging those lists with RRF. Check the relevant API documentation rather than assuming every search library behaves identically.</p>
+
+<div id="w-hybrid" class="widget" tabindex="0" aria-label="Toy hybrid retrieval on fictional IT snippets"></div>
+
+<p>The six snippets are fictional and written for this demo. Highlights show actual shared BM25 tokens. Vector similarities use hand-assigned concept vectors, not an embedding API. Try <strong>error 809</strong>, a paraphrase, and the fictional identifier <strong>TCK-1001 password</strong>, then compare retrieval modes and fusion methods.</p>
+
+<div class="recall">
+<span class="boxlabel">Evaluate the combination</span>
+<p>A hybrid ranker needs its own labelled query set. A good lexical result for an identifier does not establish good paraphrase retrieval, and a plausible vector match does not prove that the answer generator will use it correctly.</p>
+</div>
+
+<h2>Check</h2>
+<div class="quiz-q" data-answer="a">
+  <p class="q">1. Why combine BM25 with dense vectors?</p>
+  <button class="opt" data-key="a">They can cover different cases: exact token matches and semantically related wording</button>
+  <button class="opt" data-key="b">BM25 creates the embedding vectors</button>
+  <button class="opt" data-key="c">Fusion guarantees the true nearest neighbour</button>
+  <button class="opt" data-key="d">Hybrid retrieval removes the need for evaluation</button>
+  <p class="why">The two retrieval signals are complementary, but the combined ranker still needs measurement.</p>
+</div>
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. What does RRF combine?</p>
+  <button class="opt" data-key="a">Raw BM25 and cosine values without transformation</button>
+  <button class="opt" data-key="b">Only the dimensions of the embedding vectors</button>
+  <button class="opt" data-key="c">Contributions based on an item’s rank in each result list</button>
+  <button class="opt" data-key="d">The generated answer’s citations</button>
+  <p class="why">RRF uses ranks with a constant in the denominator; it does not directly add incomparable raw scores.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="04-when-exact-is-enough.html">prev</a> · <a href="06-evaluation.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Cormack, Clarke, and Büttcher, <a href="https://dl.acm.org/doi/10.1145/1571941.1572114">“Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,” SIGIR 2009</a>. Microsoft Learn: <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview">hybrid search overview</a> and <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking">hybrid search scoring</a>. The widget is a small teaching implementation, not a product ranker.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

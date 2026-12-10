@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — M, efConstruction, efSearch</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>M, efConstruction, efSearch</h1>
+<p class="subtitle">HNSW study — build-time connectivity, build-time search, and query-time search</p>
+
+<p>These controls answer different questions. <code>M</code> limits graph connectivity, <code>efConstruction</code> controls the candidate list while inserting, and <code>efSearch</code> controls the candidate list while querying. Increasing them generally costs memory, build work, or query work; it does not guarantee a particular quality score.</p>
+
+<div class="table-scroll">
+<table class="param-table">
+  <tr><th>Parameter</th><th>Role</th><th>Paper / general idea</th><th>hnswlib</th><th>FAISS IndexHNSW</th><th>Foundry IQ (Azure AI Search) documented API</th></tr>
+  <tr>
+    <td><code>M</code> / <code>m</code></td>
+    <td>Graph degree: connectivity, memory, build time, and often recall.</td>
+    <td>Construction parameter. Related degree caps are <code>Mmax</code> and <code>Mmax0</code>.</td>
+    <td>Default <code>M = 16</code>. Base-layer cap <code>maxM0 = 2M</code>. The parameter guide describes a reasonable range of roughly 2–100.</td>
+    <td><code>IndexHNSWFlat(d, M)</code>. Examples often use <code>M = 32</code>; base-layer cap is commonly <code>2M</code>.</td>
+    <td>Parameter <code>m</code>: default <strong>4</strong>, documented range <strong>4–10</strong>.</td>
+  </tr>
+  <tr>
+    <td><code>efConstruction</code></td>
+    <td>Candidate-list width <em>while the graph is built</em>.</td>
+    <td>A wider list can find better neighbours at insertion time, at the cost of build work.</td>
+    <td>Default <strong>200</strong>; constructor enforces at least <code>M</code>.</td>
+    <td>Default <strong>40</strong> in <code>HNSW.h</code>.</td>
+    <td>Default <strong>400</strong>, documented range 100–1000.</td>
+  </tr>
+  <tr>
+    <td><code>ef</code> / <code>efSearch</code></td>
+    <td>Candidate-list width <em>at query time</em>.</td>
+    <td>Algorithm 5 uses this on layer 0. It can be changed without rebuilding the graph.</td>
+    <td>Default <strong><code>ef = 10</code></strong>; query-time <code>set_ef</code>. It should be at least <code>K</code>.</td>
+    <td>Default <strong><code>efSearch = 16</code></strong>, set on the index before search.</td>
+    <td>Default <strong>500</strong>, documented range 100–1000.</td>
+  </tr>
+</table>
+</div>
+
+<div class="recall">
+<span class="boxlabel">Read defaults carefully</span>
+<p>These are documented library and product values for comparison, not settings for any particular deployment. Versions and APIs can change: check the linked source before using a value. A product’s allowed range can be narrower than a library’s typical range.</p>
+</div>
+
+<h2>Changing a value</h2>
+<ul>
+  <li><strong>Increase <code>M</code>:</strong> more links and usually more index memory and construction work. The effect on recall depends on the data and other settings.</li>
+  <li><strong>Increase <code>efConstruction</code>:</strong> more work during insertion. It may improve the graph; it does not directly widen a later query.</li>
+  <li><strong>Increase <code>efSearch</code>:</strong> more alternatives during a query, generally increasing query work and often recall. No graph rebuild is needed.</li>
+  <li><strong>Change the embedding model or chunking:</strong> this changes the objects being indexed, so it is not merely an HNSW parameter adjustment.</li>
+</ul>
+<p>Foundry IQ supports <code>hnsw</code> and <code>exhaustiveKnn</code> vector algorithms. A field indexed with HNSW can be queried exhaustively by setting <code>"exhaustive": true</code>. A field created only for exhaustive kNN has no HNSW graph to query. Consult the product documentation for the request shape supported by your API version.</p>
+
+<details>
+<summary>An optional library recall check</summary>
+<p>The hnswlib parameter notes suggest examining M-NN recall with <code>ef = ef_construction</code>; if it is below 0.9, construction may have room to improve. This is library guidance, not a universal acceptance threshold and not an evaluation of generated answers.</p>
+</details>
+
+<div id="w-params" class="widget" tabindex="0" aria-label="Parameter toy: M, efConstruction, and efSearch"></div>
+
+<h2>Check</h2>
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. Which knob changes query-time candidate width without rebuilding the graph?</p>
+  <button class="opt" data-key="a">M</button>
+  <button class="opt" data-key="b">efConstruction</button>
+  <button class="opt" data-key="c">efSearch (ef)</button>
+  <button class="opt" data-key="d">The embedding dimension</button>
+  <p class="why">M and efConstruction affect construction. efSearch controls the query’s candidate list.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. What can you infer from a table of documented defaults?</p>
+  <button class="opt" data-key="a">Every index uses those exact values</button>
+  <button class="opt" data-key="b">The APIs differ; actual settings must be inspected or measured for a particular index</button>
+  <button class="opt" data-key="c">A larger default always produces better answer quality</button>
+  <button class="opt" data-key="d">Documented defaults replace an evaluation</button>
+  <p class="why">Defaults are reference information, not a configuration dump or a quality guarantee.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="02-search.html">prev</a> · <a href="04-when-exact-is-enough.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. hnswlib <a href="https://github.com/nmslib/hnswlib/blob/master/ALGO_PARAMS.md">ALGO_PARAMS.md</a> and <a href="https://github.com/nmslib/hnswlib/blob/master/hnswlib/hnswalg.h">hnswalg.h</a>. FAISS <a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes/">indexes wiki</a> and <code>HNSW.h</code>. Microsoft Learn: <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-create-index">create a vector index</a>, <a href="https://learn.microsoft.com/en-us/rest/api/searchservice/indexes/get">HnswParameters</a>, and <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-ranking">vector relevance and ranking</a>.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

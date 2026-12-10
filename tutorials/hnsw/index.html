@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW and hybrid retrieval — study notes</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+
+<h1>HNSW and hybrid retrieval</h1>
+<p class="subtitle">Interactive notes on nearest-neighbour search, retrieval, and evaluation</p>
+
+<p>Hierarchical Navigable Small World (HNSW) is an approximate nearest-neighbour index over vectors. This tutorial explains the algorithm with small, reproducible examples and connects it to lexical search, dense retrieval, and evaluation.</p>
+
+<div class="recall">
+<span class="boxlabel">Keep the layers separate</span>
+<p>Chunking shapes the passages. An embedding model produces vectors. An index such as HNSW finds nearby vectors. A generator uses retrieved passages to produce an answer. Quality can change at any of these layers; an index score is not an answer-quality score.</p>
+</div>
+
+<h2>Learning objectives</h2>
+<ul>
+  <li>Contrast exact k-nearest neighbour search with a layered proximity graph.</li>
+  <li>Trace HNSW search from an enter point to the candidate list on layer 0.</li>
+  <li>Explain <code>M</code>, <code>efConstruction</code>, and <code>efSearch</code>, including their trade-offs.</li>
+  <li>Decide when exhaustive search is a useful baseline and when approximate search may help.</li>
+  <li>Explain why lexical and dense retrieval can complement one another.</li>
+  <li>Choose evaluation metrics without confusing index recall, relevance, and groundedness.</li>
+  <li>Practise explaining these ideas using only reproducible examples.</li>
+</ul>
+
+<h2>How to use this tutorial</h2>
+<p>Work in order. The examples use two-dimensional points and fictional IT support snippets so every result can be inspected in the browser. They are not production data, benchmarks, or configuration recommendations.</p>
+<ol>
+  <li><a href="01-intuition.html">Graphs, greedy search, layers</a> — why proximity graphs can be fast, and where greedy search fails.</li>
+  <li><a href="02-search.html">How search works</a> — step through a hand-built graph with different <code>ef</code> values.</li>
+  <li><a href="03-parameters.html">M, efConstruction, efSearch</a> — build-time and query-time controls.</li>
+  <li><a href="04-when-exact-is-enough.html">When exact search is enough</a> — scale, chunking, and an explicit teaching model.</li>
+  <li><a href="05-hybrid-retrieval.html">Hybrid retrieval</a> — BM25, toy dense vectors, and fusion.</li>
+  <li><a href="06-evaluation.html">Retrieval evaluation</a> — define a query set, labels, and a metric before reporting a number.</li>
+  <li><a href="07-grounding-guardrails.html">Groundedness and guardrails</a> — evaluate the answer and its controls separately from retrieval.</li>
+  <li><a href="08-interview.html">Practice questions</a> — concise explanations and a six-question pitfall quiz.</li>
+</ol>
+<p><a href="01-intuition.html">Start with the intuition page.</a></p>
+
+<h2>Reproducible by design</h2>
+<p>The demos run entirely in your browser. The graph builder uses a fixed seed, the scale widget prints its formula, and the hybrid widget labels its hand-assigned vectors. Nothing in these examples should be presented as a measured service latency or a production retrieval score.</p>
+
+<h2>Check your starting point</h2>
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. Which statement correctly separates an embedding model from HNSW?</p>
+  <button class="opt" data-key="a">HNSW converts source text into embeddings</button>
+  <button class="opt" data-key="b">The embedding model creates vectors; HNSW searches vectors that already exist</button>
+  <button class="opt" data-key="c">Both are names for a lexical ranking formula</button>
+  <button class="opt" data-key="d">HNSW guarantees a grounded generated answer</button>
+  <p class="why">Representation, indexing, retrieval, and generation are distinct stages.</p>
+</div>
+<div class="quiz-q" data-answer="a">
+  <p class="q">2. Why do the widgets use small fictional examples?</p>
+  <button class="opt" data-key="a">To make the algorithm and its trade-offs inspectable without relying on private data</button>
+  <button class="opt" data-key="b">To establish universal production defaults</button>
+  <button class="opt" data-key="c">To guarantee the same recall on every dataset</button>
+  <button class="opt" data-key="d">To replace evaluation on real queries</button>
+  <p class="why">The examples teach mechanics. A real system still needs representative queries, labels, and measurements.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="01-intuition.html">next</a> · <a href="../../index.html">AB-100 study hub</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary source</span>
+<p>Malkov and Yashunin, “Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs,” <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>, DOI <a href="https://doi.org/10.1109/TPAMI.2018.2889473">10.1109/TPAMI.2018.2889473</a>. Product references, where used, link to Microsoft Learn. These sources do not endorse these notes.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

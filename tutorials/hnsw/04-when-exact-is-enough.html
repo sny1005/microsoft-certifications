@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — When exact search is enough</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+<h1>When exact search is enough</h1>
+<p class="subtitle">HNSW study — choose an index from measured scale and requirements, not from a buzzword</p>
+
+<h2>Start with an exhaustive baseline</h2>
+<p>Exhaustive kNN compares a query vector with every indexed vector and returns the exact nearest neighbours under the chosen distance or similarity function. On a small dataset this can be both simple and fast. It also provides the reference result for measuring index recall on a larger dataset.</p>
+<p>Approximate search becomes useful when the cost of scanning every vector conflicts with latency, throughput, memory, or cost requirements. There is no universal document count at which the switch must happen. Vector dimension, hardware, filtering, concurrency, index layout, and the service implementation all matter.</p>
+
+<div class="recall">
+<span class="boxlabel">Documents are not necessarily vectors</span>
+<p>If each document is split into several passages, <code>n</code> is the number of indexed vectors, not the number of source documents. Metadata filtering can change the effective candidate set too. Make that unit explicit before comparing query costs.</p>
+</div>
+
+<h2>Hybrid retrieval solves a different problem</h2>
+<p>Combining BM25 with vector search can improve coverage of exact terms and paraphrases. That choice is orthogonal to exact versus approximate vector search: a hybrid system can use exhaustive kNN, HNSW, or another vector index. Do not add a graph merely because retrieval is called “hybrid”.</p>
+
+<h2>A visible teaching model</h2>
+<p>The widget compares exhaustive work <code>n</code> with the sketch <code>W ≈ efSearch × M × ln(n)</code>. This is an intentionally simple shape for intuition, not the paper’s full complexity analysis or a benchmark. Real distance computations also depend on vector dimension, and implementations do not all perform the same work.</p>
+<p>Use the buttons to explore sizes from 100 to 1,000,000 documents. The optional browser measurement runs this repository’s small JavaScript teaching index, so it is also not a service benchmark.</p>
+
+<div id="w-scale" class="widget" tabindex="0" aria-label="Teaching model of exhaustive work versus approximate work as n grows"></div>
+
+<h2>Questions to answer before choosing</h2>
+<ul>
+  <li>How many vectors are searched, and what is their dimension?</li>
+  <li>What latency and throughput targets apply under realistic concurrency?</li>
+  <li>How do metadata filters affect the searchable set?</li>
+  <li>What recall loss is acceptable relative to exhaustive kNN?</li>
+  <li>What are the build, update, memory, and operational costs?</li>
+  <li>Does a lexical or hybrid baseline already meet the retrieval requirement?</li>
+</ul>
+
+<h2>Check</h2>
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A small collection needs vector search. What is a sound starting point?</p>
+  <button class="opt" data-key="a">HNSW is mandatory for every vector query</button>
+  <button class="opt" data-key="b">Measure an exhaustive baseline; it is exact and may already meet the requirement</button>
+  <button class="opt" data-key="c">Choose the largest possible efSearch without testing</button>
+  <button class="opt" data-key="d">Hybrid retrieval automatically requires an approximate graph</button>
+  <p class="why">Start simple, measure, and add approximation only when the trade-off is justified.</p>
+</div>
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. What does the scale curve establish?</p>
+  <button class="opt" data-key="a">A universal latency threshold at a particular document count</button>
+  <button class="opt" data-key="b">The shape of an explicit toy model; production choices still require measurement</button>
+  <button class="opt" data-key="c">A guaranteed recall score for every index</button>
+  <button class="opt" data-key="d">That a document always maps to one vector</button>
+  <p class="why">The formula and constants are printed precisely so the model cannot be mistaken for a measured service result.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="03-parameters.html">prev</a> · <a href="05-hybrid-retrieval.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Algorithm: Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>. Product options: Microsoft Learn, <a href="https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-create-index">create a vector index</a>. The widget’s simplified curve is a teaching model, not a claimed complexity bound or vendor benchmark.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

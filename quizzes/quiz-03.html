@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 3: Design overall AI strategy for business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 3 quiz</h1>
+<p class="subtitle">Design overall AI strategy · covers <a href="../lessons/0003-ai-strategy-caf-lifecycle-coe.html">lesson 0003</a> — CAF mapping, platform strategy, orchestration patterns, SLMs, prompt library, and the AI CoE</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. In the CAF-to-agent-lifecycle mapping, the AI <em>Plan</em> phase corresponds to which agent-lifecycle stage?</p>
+  <button class="opt" data-key="a">Build agents</button>
+  <button class="opt" data-key="b">Operate agents</button>
+  <button class="opt" data-key="c">Plan agents</button>
+  <button class="opt" data-key="d">Govern and secure agents</button>
+  <p class="why">AI Strategy and AI Plan both map to Plan agents (outcomes, prioritization, technology plan, readiness criteria); AI Ready seeds the governance foundation; Manage maps to Operate agents. The mapping is the module's spine — the Plan-phase pairing is the literal one.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. Which set names the agent readiness criteria (the Plan-phase exit gate)?</p>
+  <button class="opt" data-key="a">Budget approval, licensing quota, GPU capacity, branding</button>
+  <button class="opt" data-key="b">Data availability, governance readiness, identity model, connectors</button>
+  <button class="opt" data-key="c">Model choice, prompt library, eval harness, telemetry</button>
+  <button class="opt" data-key="d">Champion network, training plan, comms calendar, backlog</button>
+  <p class="why">The readiness criteria are exactly: data availability, governance readiness, identity model, and connectors. They gate the move from planning into building — budget, training, and champion networks are real adoption concerns but not this gate's items.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">3. The "agent governance charter" — capability access, data boundaries, approvals, monitoring — is produced in which phase?</p>
+  <button class="opt" data-key="a">AI Strategy</button>
+  <button class="opt" data-key="b">Build</button>
+  <button class="opt" data-key="c">AI Ready (foundation)</button>
+  <button class="opt" data-key="d">Manage</button>
+  <p class="why">The governance charter is the Ready-phase foundation artifact — it defines capability access, data boundaries, approvals, and monitoring before builds land. Enforcement follows in Govern/Secure; the Agent Ops playbook (SLOs, retraining, deprecation) is the Manage-phase counterpart.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. Which is NOT a trigger for choosing a multi-agent design?</p>
+  <button class="opt" data-key="a">Work crosses security or compliance boundaries</button>
+  <button class="opt" data-key="b">Multiple teams own distinct knowledge and release cycles</button>
+  <button class="opt" data-key="c">The roadmap spans three to five or more functions</button>
+  <button class="opt" data-key="d">One persona with improved retrieval would serve the workload</button>
+  <p class="why">Persona switching, better retrieval, and policy controls inside one agent are the reasons to <em>validate a single agent</em> — the multi-agent triggers are security boundaries, multi-team ownership, a 3–5+ function roadmap, and dependent actions across 2+ workstreams.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">5. A claims agent must transfer control to a specialist fraud agent whenever a risk score crosses a threshold. Which orchestration pattern?</p>
+  <button class="opt" data-key="a">Sequential</button>
+  <button class="opt" data-key="b">Group chat</button>
+  <button class="opt" data-key="c">Handoff</button>
+  <button class="opt" data-key="d">Concurrent</button>
+  <p class="why">Transfer of control to a specialist on a threshold is the handoff pattern's definition. Sequential runs a fixed pipeline; group chat deliberates with a moderator; concurrent runs parallel subtasks and aggregates.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. In generative orchestration, how many knowledge sources does the agent search per response?</p>
+  <button class="opt" data-key="a">5</button>
+  <button class="opt" data-key="b">10</button>
+  <button class="opt" data-key="c">25</button>
+  <button class="opt" data-key="d">500</button>
+  <p class="why">Generative orchestration searches up to 25 knowledge sources with GPT-based relevance filtering. The trap pairings: 5 is the simultaneous unstructured-source limit in classic retrieval, and 500 is the knowledge-object cap per agent — three different numbers the exam loves to swap.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">7. Which statement about customized small language models is true?</p>
+  <button class="opt" data-key="a">SLMs are inherently safer than LLMs in all deployments</button>
+  <button class="opt" data-key="b">SLMs eliminate misinformation once tuned on domain data</button>
+  <button class="opt" data-key="c">SLMs remove the need for grounding in enterprise content</button>
+  <button class="opt" data-key="d">SLMs are not always safer; the misinformation-silver-bullet claim is a misconception</button>
+  <p class="why">The module's named misconception: SLMs are NOT always safer than LLMs and don't automatically reduce misinformation. They fit domain-tuned, constrained, low-latency/cost workloads — but overfitting narrow data and poor edge-case generalization remain, and grounding still matters.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">8. Which are the four pillars of the prompt library?</p>
+  <button class="opt" data-key="a">Clarity, Context, Constraints, Output format</button>
+  <button class="opt" data-key="b">Goals, Roles, Rules, Results</button>
+  <button class="opt" data-key="c">Intent, Examples, Temperature, Format</button>
+  <button class="opt" data-key="d">Voice, Tone, Style, Length</button>
+  <p class="why">The prompt library's four pillars: clarity, context, constraints, and output format. Governance metadata (owner, version, risk classification) rides on top — the pillars shape the prompts themselves.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Recite the full CAF-phase ⇄ agent-lifecycle mapping from memory (six phases, four lifecycle stages, including which artifacts each produces: AI Strategy brief, Agent Technology Plan, readiness criteria, governance charter, Agent Ops playbook). Anything you hedged on, re-read lesson 0003's mapping table.</p>
+<p><strong>B.</strong> You're the AI CoE lead. A business unit wants an SLM for expense-report categorization, claiming it will "eliminate misinformation." Write the two-sentence response using this module's facts: what you'd require before approving (Business/Model/Data/Cost/Operational fit), and what you'd mandate instead if RAG over a catalog model suffices.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-c · 2-b · 3-c · 4-d · 5-c · 6-c · 7-d · 8-a — one point each; 7+ is ready for module 4.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 3 · Lesson: <a href="../lessons/0003-ai-strategy-caf-lifecycle-coe.html">lesson 0003</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-02.html">module 2</a> · Next: <a href="quiz-04.html">module 4</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

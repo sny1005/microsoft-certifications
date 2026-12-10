@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — How search works</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+
+<h1>How search works</h1>
+<p class="subtitle">HNSW study — enter point, greedy descent, then a wider list on the base layer</p>
+
+<h2>The procedure</h2>
+<p>This is K-NN-SEARCH from Malkov and Yashunin (Algorithm 5), and the widget follows it.</p>
+<ol>
+  <li>Start at the graph’s <strong>enter point</strong>, the point that sits on the highest layer. When a newly inserted point draws a higher level than the current enter point, it becomes the enter point (Algorithm 1). In this teaching graph the enter point is A.</li>
+  <li>From the top layer down to layer 1, run SEARCH-LAYER with <strong><code>ef = 1</code></strong>. That is pure greedy search. The closest point found becomes the enter point for the layer below.</li>
+  <li>On <strong>layer 0</strong>, run SEARCH-LAYER with the chosen <strong><code>ef</code></strong> (<code>efSearch</code>). Return the <code>K</code> closest points in that candidate list.</li>
+</ol>
+<p>SEARCH-LAYER (Algorithm 2) keeps a candidate set <code>C</code> and a dynamic list <code>W</code> of up to <code>ef</code> nearest points found so far. Always expand the closest candidate that has not been expanded. Stop when every remaining candidate is farther than the farthest point in <code>W</code>. A neighbour of the expanded node can enter <code>W</code> if <code>W</code> is not yet full, or if it is closer than the current worst point in <code>W</code>. Neighbours are considered in id order here so the demo does not depend on object-key order.</p>
+
+<h2>Construction, lightly</h2>
+<p>Points are inserted one at a time. Each point draws a random level, the search descends with <code>ef = 1</code> until that level, and from that level downward the builder searches with <code>efConstruction</code> and connects up to <code>M</code> neighbours. Links are bidirectional. Upper layers are usually capped at <code>Mmax = M</code>. hnswlib and FAISS often use a larger base-layer cap, <code>Mmax0 = 2M</code>. That is common library behaviour, not a setting copied from a particular index. The diversity heuristic (Algorithm 4) can prefer a spread of neighbours over the pure nearest set; the in-browser builder on the next page uses the simple nearest-<code>M</code> rule (Algorithm 3) and says so.</p>
+
+<h2>The teaching graph</h2>
+<p>Euclidean distance in 2D. Query <strong>Q = (7.5, 2.8)</strong>. Enter point <strong>A</strong>. True nearest neighbour <strong>I</strong> (distance 0.943). This graph was hand-built to show a local minimum. It is not the output of a particular <code>M</code> or a production index. A point appears on every layer up to its <code>max_level</code>.</p>
+
+<div class="table-scroll">
+<table>
+  <tr><th>id</th><th>x</th><th>y</th><th>max level</th><th>distance to Q</th></tr>
+  <tr><td>A</td><td>1.0</td><td>8.0</td><td>2</td><td>8.324</td></tr>
+  <tr><td>B</td><td>5.0</td><td>8.0</td><td>1</td><td>5.770</td></tr>
+  <tr><td>C</td><td>9.0</td><td>8.0</td><td>0</td><td>5.412</td></tr>
+  <tr><td>D</td><td>2.0</td><td>5.0</td><td>1</td><td>5.924</td></tr>
+  <tr><td>E</td><td>5.0</td><td>5.5</td><td>0</td><td>3.680</td></tr>
+  <tr><td>F</td><td>8.0</td><td>5.0</td><td>1</td><td>2.256</td></tr>
+  <tr><td>G</td><td>2.0</td><td>2.0</td><td>0</td><td>5.558</td></tr>
+  <tr><td>H</td><td>5.0</td><td>2.5</td><td>0</td><td>2.518</td></tr>
+  <tr><td>I</td><td>8.0</td><td>2.0</td><td>0</td><td>0.943 (true NN)</td></tr>
+  <tr><td>J</td><td>6.5</td><td>3.5</td><td>0</td><td>1.221</td></tr>
+  <tr><td>T</td><td>7.2</td><td>3.85</td><td>0</td><td>1.092 (local trap)</td></tr>
+</table>
+</div>
+
+<p><strong>Edges, bidirectional.</strong> Layer 2: A only, no edges. Layer 1 nodes: A, B, D, F. Edges: A–B, A–D, B–F. Layer 0: A–B, A–D, B–C, B–E, B–F, C–F, D–E, D–G, E–F, E–H, F–T, F–J, G–H, H–J, J–I, T–E. T is not connected to I or to J. I is reached from F through J (or by a longer path through H).</p>
+
+<h2>The walk the widget must match</h2>
+<p><strong>Upper layers, <code>ef = 1</code>.</strong> Layer 2 is A. On layer 1 the walk goes A → B → F, because B is closer to Q than D, and F is closer than B. F is the layer-1 local minimum. Descend to layer 0 at F.</p>
+<p><strong>Layer 0, <code>ef = 1</code>, misses I.</strong> From F, T (1.092) is closer than J (1.221). The list holds one point, so it keeps T and leaves F. T’s neighbours are F and E, both already visited and both farther than T. The next candidate, J, is farther than T, so the search stops at <strong>T</strong>. True nearest neighbour I is missed. The takeaway: greedy search can stop at a local minimum, so <code>ef = 1</code> on the base layer is not enough in this graph.</p>
+<p><strong>Layer 0, <code>ef = 3</code>, finds I.</strong> After expanding F, W holds T (1.092), J (1.221), and F (2.256). E is a neighbour of F and is scored, but E (3.680) is farther than F, so E does not stay in the list of three. Expanding T does not improve the list, and J is still a candidate. Expanding J reveals I (0.943). I becomes the best, and F drops out. For <code>K = 3</code> the result is <strong>I, then T, then J</strong>. A larger <code>ef</code> keeps alternative candidates, so the walk can recover from a tempting neighbour that is not the true nearest.</p>
+<p>On this same graph, <code>ef = 2</code> already reaches I, because J stays in the list of two long enough to be expanded. The contrast the page is built around is <code>ef = 1</code> versus <code>ef = 3</code>.</p>
+
+<div id="w-search" class="widget" tabindex="0" aria-label="Layered graph search, teaching demo"></div>
+
+<details>
+<summary>Try it yourself on paper</summary>
+<p>Use Q = (7.5, 2.8). Distances are in the table above.</p>
+<ol>
+  <li>Start at A on layer 2. There is nowhere to walk. Descend at A.</li>
+  <li>Layer 1: from A, B (5.770) beats D (5.924). From B, F (2.256) beats A. F has no closer layer-1 neighbour. Descend at F.</li>
+  <li><code>ef = 1</code> on layer 0: from F, keep T and not J. T cannot see I. Stop at T.</li>
+  <li><code>ef = 3</code> on layer 0: from F, keep T, J, and F. Expand T (no improvement), then J, which is linked to I. Result I, T, J.</li>
+</ol>
+<p>The widget’s transcript is this walk, generated by the same SEARCH-LAYER rules. Drag Q, or pick another preset, when you want a different query. The hand graph does not move.</p>
+</details>
+
+<div class="recall">
+<span class="boxlabel">Recall</span>
+<p>Upper layers in the paper’s search use <code>ef = 1</code> on purpose: they only have to land near the right region. The wider list is spent on layer 0, where the short links and the local minima actually live. <code>ef</code> cannot usefully be smaller than <code>K</code> if you need <code>K</code> results; hnswlib documents that constraint. This demo does not silently raise <code>ef</code> when <code>K</code> is larger, so you can see the list run out of room.</p>
+</div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. On this teaching graph, what does ef = 1 do on layer 0 for the canonical query?</p>
+  <button class="opt" data-key="a">It returns I, the true nearest neighbour</button>
+  <button class="opt" data-key="b">It stops at T, a local minimum, and misses I</button>
+  <button class="opt" data-key="c">It scans every point, so it matches exhaustive search</button>
+  <button class="opt" data-key="d">It always returns every point in distance order</button>
+  <p class="why">From F the one-slot list keeps T (1.092) rather than J (1.221). T is not linked to I, so the walk stops. The example is deliberately approximate, not exhaustive.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. Why do upper layers use ef = 1 in the paper’s search procedure?</p>
+  <button class="opt" data-key="a">Upper layers are exact, so a wider list would reduce recall</button>
+  <button class="opt" data-key="b">Foundry IQ forbids any other value on layers above 0</button>
+  <button class="opt" data-key="c">They are a greedy zoom-in. The wider candidate list is reserved for layer 0</button>
+  <button class="opt" data-key="d">ef = 1 makes the result more accurate than exhaustive kNN</button>
+  <p class="why">Algorithm 5 uses ef = 1 above the base layer and the user-chosen ef on layer 0. That is the paper’s search procedure, not a product restriction.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="01-intuition.html">prev</a> · <a href="03-parameters.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a>, Algorithms 1 (INSERT), 2 (SEARCH-LAYER), and 5 (K-NN-SEARCH). The in-browser code is a teaching demo of those procedures on a fixed graph. It is not a production implementation of Foundry IQ, hnswlib, or FAISS.</p>
+</div>
+</footer>
+<script src="assets/demo-data.js"></script>
+<script src="assets/hnsw-core.js"></script>
+<script src="assets/widgets.js"></script>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

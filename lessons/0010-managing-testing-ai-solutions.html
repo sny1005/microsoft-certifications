@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0010 — Managing the testing of AI solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Managing the testing of AI solutions</h1>
+<p class="subtitle">Test plans, quality metrics, the evaluation toolset, prompt validation, and regression — confidence before release</p>
+
+<p>Lesson 10 of your AB-100 course. Testing's job is stated plainly in the module: validate <strong>accuracy, consistency, safety, and governance</strong> across diverse inputs and scenarios — perfection at first pass is not achievable, so the goal is <em>harm prevention</em>, not zero-error promises. What makes AI testing architect-level work: you design the <em>plan</em> (what to test, with what data, against which criteria), select the <em>toolset</em> per agent type, and define the <em>gates</em> — coverage, thresholds, regression — that releases must clear. [<a href="https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/">source</a>]</p>
+
+<div class="recall">
+<span class="boxlabel">Recall so far</span>
+<p>Don't scroll back to earlier lessons. Answer each from memory, then open the reveal.</p>
+<p><strong>1.</strong> (Lesson 9) What are the three session outcomes Copilot Studio classifies — and why do they matter to testing?</p>
+<details><summary>Reveal</summary>
+<p><strong>Resolved / Escalated / Abandoned.</strong> They matter because effectiveness targets are set per outcome, and outcome rates are the acceptance evidence your tests must predict: a test plan that never rehearses resolution paths can't promise containment.</p>
+</details>
+<p><strong>2.</strong> (Lesson 8) A team wants to pilot-test an agent without polluting production analytics. What do you tell them?</p>
+<details><summary>Reveal</summary>
+<p>Test-canvas (test panel) sessions are excluded from Monitor analytics — they're the safe rehearsal space; scripted testing beyond that belongs in a separate environment.</p>
+</details>
+<p><strong>3.</strong> (Lesson 5) Which two hard knowledge limits shape how you build knowledge-test fixtures?</p>
+<details><summary>Reveal</summary>
+<p><strong>500 knowledge objects per agent</strong> and ≤<strong>five unstructured sources in simultaneous retrieval</strong> — fixtures must respect them or the test passes in a config that can't ship.</p>
+</details>
+</div>
+
+<h2>The test plan: six elements</h2>
+
+<p>A complete agent test plan carries six elements — memorize the list, because the exam asks "what's missing from this plan": [<a href="https://learn.microsoft.com/en-us/training/modules/manage-testing-ai-powered-business-solutions/">source</a>]</p>
+
+<ol>
+  <li><strong>Test data</strong> — controlled, representative, synthetic where needed; multiple personas and scenarios.</li>
+  <li><strong>Input quality checks</strong> — incomplete, conflicting, malicious, and ambiguous inputs; test stability, safety, graceful degradation.</li>
+  <li><strong>Output validation</strong> — accuracy, relevance, format, tone.</li>
+  <li><strong>Human oversight</strong> — HITL checkpoints, approval gates, human validation of outputs.</li>
+  <li><strong>Transparency &amp; traceability</strong> — log inputs, decisions, actions, versions; test records must be auditable.</li>
+  <li><strong>Safety &amp; ethics</strong> — misuse tests, bias and unsafe-output checks, RAI policy adherence.</li>
+</ol>
+
+<h2>The toolset — matched to agent type</h2>
+
+<p>Selection criteria first: agent type (conversational / task / autonomous), lifecycle stage, risk profile, governance needs, automation scale. Then the two platform families: [<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-approach-gen-ai">source</a>, <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">source</a>]</p>
+
+<table>
+  <tr><th>Testing need</th><th>Foundry agents</th><th>Copilot Studio / Power Platform agents</th></tr>
+  <tr><td><strong>Simulation</strong></td><td>Adversarial and edge-case simulation pipelines</td><td>Conversation simulation + the interactive test canvas</td></tr>
+  <tr><td><strong>Prompt &amp; behavior</strong></td><td>Evaluation pipelines — standard and custom evaluators</td><td>AI Evaluations (accuracy, relevance, groundedness, safety); test plans and scenario suites</td></tr>
+  <tr><td><strong>Prebuilt-agent checks</strong></td><td><strong>Agent Evaluators</strong>: task navigation, intent resolution, tool invocation, groundedness, safety</td><td>Topic-level test cases; fallback behavior checks</td></tr>
+  <tr><td><strong>Regression</strong></td><td>Pipelines re-run eval suites on change</td><td><strong>Copilot Agent Kit</strong> — automated regression via Kit test runs over Conversation KPIs</td></tr>
+  <tr><td><strong>Safety</strong></td><td>Red-teaming; guardrail testing</td><td>Guardrail bypass attempts; edge-case review</td></tr>
+  <tr><td><strong>Performance/load</strong></td><td>Load testing</td><td>Conversation KPI thresholds (per-turn latency)</td></tr>
+  <tr><td><strong>Logging/tracing</strong></td><td>Tracing + Azure Monitor</td><td>Transcript analysis in Dataverse</td></tr>
+  <tr><td><strong>Model comparison</strong></td><td>Benchmarking against alternative models; data-drift detection</td><td>—</td></tr>
+</table>
+
+<p><strong>Conversation KPIs</strong> deserve the exact definition: the Copilot Agent Kit aggregates sessions, turns, and outcomes (including partially resolved) into Dataverse with sample Power BI reports — <strong>generated automatically twice per day</strong> (auto runs process up to 75,000 transcripts; on-demand runs up to 50,000) with indefinite retention. Per-turn thresholds belong to the Kit's test runs: assert "under 2 seconds," never "1.83 seconds." [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-conversation-kpi">source</a>]</p>
+
+<h2>Quality metrics: the six categories</h2>
+
+<table>
+  <tr><th>Category</th><th>What it measures</th></tr>
+  <tr><td><strong>Accuracy</strong></td><td>Factual correctness, correct reasoning, valid conclusions, no hallucinations</td></tr>
+  <tr><td><strong>Consistency</strong></td><td>Stable responses across runs, inputs, and contexts; absence of drift</td></tr>
+  <tr><td><strong>Relevance</strong></td><td>Alignment with the user goal; no unnecessary assumptions</td></tr>
+  <tr><td><strong>Tone</strong></td><td>Clarity, professionalism, empathy in service scenarios, brand alignment</td></tr>
+  <tr><td><strong>Grounding</strong></td><td>Source accuracy, data-quality adherence, policy alignment</td></tr>
+  <tr><td><strong>Safety</strong></td><td>No harmful content, compliance, guardrail adherence, appropriate refusals</td></tr>
+</table>
+
+<p>Accuracy and effectiveness are not the same metric: a factually correct answer can still cause an abandonment or an escalation. The lesson's sequence for building the metric set: human-comprehensible one-shot checking first — read transcripts, label outcomes — then automate the labeled cases.</p>
+
+<h2>Designing evaluation tests</h2>
+
+<p>Five steps: <strong>(1)</strong> identify core behaviors — navigation, reasoning, comprehension, tool usage, escalation, response formulation; <strong>(2)</strong> create scenario suites — persona-based, simple→complex, multi-turn, boundary/edge cases; <strong>(3)</strong> simulate inputs — well-formed, incomplete, conflicting, unusual phrasing, multilingual; <strong>(4)</strong> validate outputs — rule alignment, stable format, correct tone, compliant actions; <strong>(5)</strong> evaluate tool interactions — confirm expected API calls, data lookups, and workflows in the logs. Always include boundary conditions, stress and adversarial cases, multi-turn conversations, and real-world variability.</p>
+
+<h2>Validation criteria for custom AI models</h2>
+
+<p>When a custom model enters the solution (lesson 7's five justifications), validation gets stricter: evaluation metrics against task-specific thresholds; safety testing and red-teaming before release; quality gates enforced per environment; regression suites re-run on model version changes; and drift monitoring after deployment, with documented retraining triggers. The gate order matters — <strong>no release until thresholds are met in a validated environment</strong>, and every validation run leaves an auditable record (the traceability element).</p>
+
+<h2>Prompt testing and validation</h2>
+
+<p>Generative prompts are tested like code with confidence intervals. Variables: <strong>prompt variants</strong> (structure, style, detail level; A/B testing), <strong>temperature</strong> (lower for consistency and precision, higher for creativity), and <strong>output structure</strong> (length, formatting, step-by-step adherence to rules). In Copilot Studio you modify and generate prompts, preview results, save variant drafts, align outputs with rules, and compare variants systematically. M365 Copilot prompts add organizational tone, operational rules, restrictions, and formatting standards.</p>
+
+<p>Common failure modes and their fixes: ambiguity/misinterpretation → clarify instructions; inconsistent style → structured guidance; over-reliance on unsupported assumptions → explicit constraints; missing context → require grounding. The optimization loop: define evaluation criteria (accuracy, consistency, tone, relevance, grounding) → test variants → measure against criteria → iterate with small targeted changes → monitor in production → adjust for drift and emerging patterns.</p>
+
+<h2>Regression and change impact</h2>
+
+<p>Agents regress when logic changes, integrations break, reasoning degrades, or data access shifts. The regression framework: <strong>baseline behaviors</strong> (expected responses, tool interactions, workflow sequences, compliance rules); <strong>retesting</strong> (full functional suite, critical paths first, new plus old cases); <strong>automation</strong> (repeatable simulations, automated comparison, integrated into update cycles); <strong>environment consistency</strong> (config parity, controlled data inputs, isolated test environments). <strong>Change impact analysis</strong> comes first: identify modified elements, determine affected workflows, adjust test priorities, and expand scope when upstream dependencies change.</p>
+
+<div class="recall">
+<span class="boxlabel">Recall before you continue</span>
+Close your scroll position. From memory: <strong>(1)</strong> the six test-plan elements; <strong>(2)</strong> the six quality-metric categories; <strong>(3)</strong> what Conversation KPIs aggregate and how often they generate. Two "six lists" in one lesson — don't blend them.
+</div>
+
+<h2>End-to-end scenarios and Copilot-built test cases</h2>
+
+<p>The exam names two more skills. <strong>End-to-end test scenarios across multiple D365 apps:</strong> design the journey as the orchestration models taught it — case-centric, interaction-centric, multi-system — then script the full path across apps: a case created in Customer Service, a Field Service work order generated, an F&amp;O credit check via plugin, Power Automate approvals fired, and every step's log evidence verified. The test asserts the <em>sequence</em> and each hop's data contract, not just the final answer.</p>
+
+<p><strong>The strategy for creating test cases using Copilot:</strong> draft scenarios and edge cases with Copilot assistance from requirements and transcripts, but treat generated cases as drafts for human review — they inherit the same validation criteria as any other output. Use transcripts (lesson 9) as the seed corpus: real failure paths become regression cases; label outcomes first, automate second.</p>
+
+<h2>Check yourself</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A test plan covers happy paths with clean data but nothing else. Which element is missing?</p>
+  <button class="opt" data-key="a">Human oversight with approval gates</button>
+  <button class="opt" data-key="b">Input quality checks for incomplete and malicious inputs</button>
+  <button class="opt" data-key="c">Transparency logs for auditability</button>
+  <button class="opt" data-key="d">Safety and ethics misuse tests</button>
+  <p class="why">Clean-data-only happy paths skip input quality checks — incomplete, conflicting, malicious, and ambiguous inputs with stability and graceful-degradation assertions. Oversight, transparency, and misuse tests may also be thin, but the named gap for "only clean happy paths" is the input-quality element.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. Which toolset replays user/bot turns and asserts per-turn latency and intent accuracy?</p>
+  <button class="opt" data-key="a">Foundry Agent Evaluators</button>
+  <button class="opt" data-key="b">AI Evaluations in Copilot Studio</button>
+  <button class="opt" data-key="c">Conversation KPIs in the Copilot Agent Kit</button>
+  <button class="opt" data-key="d">Red-teaming simulation pipelines</button>
+  <p class="why">Conversation KPIs are the Kit's regression telemetry — sessions, turns, and outcomes aggregated into Dataverse (including partially resolved), generating automatically twice per day. Agent Evaluators score prebuilt-agent behaviors; AI Evaluations score response quality; red-teaming hunts safety failures.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. An agent answers factually but users still abandon and escalate. What does this prove about metrics?</p>
+  <button class="opt" data-key="a">Accuracy and effectiveness are separate measurements</button>
+  <button class="opt" data-key="b">Tone was never tested</button>
+  <button class="opt" data-key="c">Grounding thresholds were set too low</button>
+  <button class="opt" data-key="d">The test data lacked multilingual inputs</button>
+  <p class="why">A factually correct answer can still drive abandonment and escalation — effectiveness targets are per outcome (resolved/escalated/abandoned), not factuality alone. That's why metric categories and outcome targets coexist; testing accuracy alone would have passed this agent.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. Before releasing a fine-tuned claims-classification model, which gate order is correct?</p>
+  <button class="opt" data-key="a">Deploy to prod, monitor drift, red-team if issues appear</button>
+  <button class="opt" data-key="b">Red-team in production, then set thresholds from results</button>
+  <button class="opt" data-key="c">Set thresholds after release, validate in UAT later</button>
+  <button class="opt" data-key="d">Meet task-specific metric thresholds, safety/red-team first, in a validated environment</button>
+  <p class="why">Custom-model validation: evaluation metrics against task thresholds, safety testing and red-teaming before release, quality gates per environment, and auditable records — no release until thresholds are met in a validated environment. Every distractor reverses the gate order.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. Prompt variants pass accuracy but produce inconsistent formatting across runs. Which lever first?</p>
+  <button class="opt" data-key="a">Raise temperature for more natural output</button>
+  <button class="opt" data-key="b">Lower temperature and tighten output-structure constraints</button>
+  <button class="opt" data-key="c">Add more knowledge sources for context</button>
+  <button class="opt" data-key="d">Increase prompt detail with creative phrasing</button>
+  <p class="why">Consistency is temperature's low end plus explicit output-structure constraints — length, formatting, step rules. Raising temperature worsens variance; knowledge and creative detail don't constrain format.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. An upstream connector schema changed and case creation started failing intermittently. Which regression practice catches this fastest?</p>
+  <button class="opt" data-key="a">Full functional retest of every topic quarterly</button>
+  <button class="opt" data-key="b">Manual review of transcripts weekly</button>
+  <button class="opt" data-key="c">Automated regression suites integrated into update cycles, critical paths first</button>
+  <button class="opt" data-key="d">Load testing before each release</button>
+  <p class="why">Automated regression integrated into update cycles with critical paths prioritized is the framework's answer — schema changes are upstream dependency changes, exactly when change impact analysis expands scope. Quarterly full suites and weekly manual reads are too slow; load testing measures a different property.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Which statement about using Copilot to create test cases is correct?</p>
+  <button class="opt" data-key="a">Generated cases are drafts requiring human validation like any output</button>
+  <button class="opt" data-key="b">Generated cases ship directly since they follow templates</button>
+  <button class="opt" data-key="c">Generated cases replace regression suites entirely</button>
+  <button class="opt" data-key="d">Generated cases must avoid adversarial inputs</button>
+  <p class="why">The strategy: Copilot drafts scenarios and edge cases from requirements and transcripts, but the drafts go through human review and the same validation criteria as any agent output. They supplement — never replace — regression suites, and adversarial coverage is a goal, not a taboo.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. An E2E test spans Customer Service, Field Service, an F&amp;O plugin credit check, and a Power Automate approval. What must the test assert?</p>
+  <button class="opt" data-key="a">Only the final case-resolution message</button>
+  <button class="opt" data-key="b">Only each app's UI renders correctly</button>
+  <button class="opt" data-key="c">Only total session latency under a threshold</button>
+  <button class="opt" data-key="d">The sequence of hops and each step's data contract and logs</button>
+  <p class="why">End-to-end multi-app scenarios assert the orchestrated sequence — each hop's expected calls, data passing, and log evidence — not just the last message. UI rendering and aggregate latency are partial views that would pass a broken handoff.</p>
+</div>
+
+<h2>Apply it: build the release gate</h2>
+
+<p>Decide before opening the reveal.</p>
+
+<p><strong>A.</strong> Northwind's returns agent (lesson 9's case) now has a fix pending: refreshed policy knowledge plus a repaired order-lookup connector. The release board asks what proves the fix is safe to ship. Design the test and regression package.</p>
+<details><summary>Your design?</summary>
+<p><strong>Change impact analysis first:</strong> two modified elements — knowledge sources and the order-lookup connector — so affected workflows are returns-policy answers and refund-status lookups; test priorities focus there, with the full suite re-run after. <strong>Test package:</strong> (1) scenario suites replaying the real failure transcripts from the baseline as regression cases — superseded-policy questions must now cite current policy; lookup sessions must complete without timeout; (2) input quality checks with incomplete and ambiguous refund requests; (3) Kit test runs asserting latency thresholds on the lookup path; (4) AI Evaluations for accuracy, relevance, groundedness, tone on sample outputs; (5) safety/adversarial edge cases on refund exceptions. <strong>Gates:</strong> coverage of topics/tools/fallback, thresholds met in a validated environment, auditable records retained, rollback plan ready. <strong>Then</strong> ship, and validate with before/after telemetry against lesson 9's baseline — the testing loop and the monitoring loop meet here. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">source</a>]</p>
+</details>
+
+<div class="ai103">
+<span class="boxlabel">AI-103 accelerator</span>
+The Foundry column is AI-103 territory at implementation depth: you'll run <strong>evaluation pipelines</strong> with standard and custom evaluators (groundedness, relevance, coherence, fluency), execute <strong>red-teaming</strong> against adversarial suites, configure <strong>tracing</strong> for tool-call forensics, and load-test model endpoints. The AB-100-level judgment you keep: which evaluator set matches which risk, and what threshold gates a release — the same six quality categories, enforced in code.
+</div>
+
+<div class="win">
+<span class="boxlabel">Today's win</span>
+You can now write a complete agent test plan — six elements, matched toolset, six quality metrics, threshold-based gates — and defend it to a release board with a regression and change-impact story.
+</div>
+
+<div class="source-box">
+<span class="boxlabel">Primary source to read</span>
+<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-overview">Copilot Agent Kit overview</a> (~20 min) — the regression, batch-test, and Conversation KPI machinery this lesson's automation story rests on.
+</div>
+
+<div class="teacher">
+Which gate would your last production release have failed — coverage, thresholds, or auditable records? Push back; next lesson moves the same discipline upstream into ALM: environments, pipelines, and rollback.
+</div>
+
+<footer>
+AB-100 study workspace · Lesson 0010 · Prev: <a href="0009-monitoring-telemetry-tuning.html">lesson 0009</a> · Glossary: <a href="../reference/glossary.html">testing terms</a> · Quiz: <a href="../quizzes/quiz-09.html">module 9</a> · Next: lesson 0011 — designing ALM
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

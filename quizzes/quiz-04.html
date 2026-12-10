@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 4: Evaluate costs and benefits of AI solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 4 quiz</h1>
+<p class="subtitle">Evaluate costs and benefits · covers <a href="../lessons/0004-roi-tco-model-router.html">lesson 0004</a> — ROI math, TCO drivers, build/buy/extend, and the model router</p>
+
+<p>Eight questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. An email-triage agent saves 1.8 minutes per message on 50,000 messages/month at 60% adoption, with labor at $45/hour. Which formula computes the annual benefit?</p>
+  <button class="opt" data-key="a">(Minutes saved ÷ 60) × Total messages × Labor rate</button>
+  <button class="opt" data-key="b">(Minutes saved ÷ 60) × Adopted messages × Labor rate</button>
+  <button class="opt" data-key="c">Minutes saved × Adopted messages × Labor rate</button>
+  <button class="opt" data-key="d">Adopted messages × Labor rate ÷ Minutes saved</button>
+  <p class="why">The formula: Annual_Benefit = (Minutes_Saved_per_Run ÷ 60) × Runs_per_Year × Labor_Rate — and runs per year counts only adopted runs (60% of 50,000 here). Omitting the adoption factor (a) inflates savings; skipping the ÷60 (c) yields a nonsense unit; (d) is dimensionally wrong.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. An initiative has $300k first-year TCO and $486k annual benefit. What is the payback period?</p>
+  <button class="opt" data-key="a">About 16.2 months</button>
+  <button class="opt" data-key="b">About 3.7 months</button>
+  <button class="opt" data-key="c">About 7.4 months</button>
+  <button class="opt" data-key="d">About 12.0 months</button>
+  <p class="why">Payback = Initial one-time cost ÷ Net monthly benefit = 300,000 ÷ (486,000 ÷ 12) ≈ 7.4 months. Option (a) divides TCO by monthly benefit naively; (b) divides the other way; (d) assumes the TCO equals one year of benefit.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. Which set lists the five TCO drivers?</p>
+  <button class="opt" data-key="a">Infrastructure; development &amp; integration; data quality &amp; preparation; expertise &amp; staffing; operations &amp; licensing</button>
+  <button class="opt" data-key="b">Hardware, software, people, process, governance</button>
+  <button class="opt" data-key="c">Development, deployment, monitoring, retraining, decommissioning</button>
+  <button class="opt" data-key="d">Compute, storage, networking, licensing, support</button>
+  <p class="why">The five TCO drivers: infrastructure; development and integration; data quality and preparation; expertise and staffing; operations and licensing. The lifecycle stages (development/deployment/operational/change/decommissioning) are a different cut of cost — don't blend the two lists.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. Across the build/buy/extend TCO grid, which cost driver is HIGH for all three paths?</p>
+  <button class="opt" data-key="a">Infrastructure</button>
+  <button class="opt" data-key="b">Development and integration</button>
+  <button class="opt" data-key="c">Expertise and staffing</button>
+  <button class="opt" data-key="d">Data quality and preparation</button>
+  <p class="why">Data preparation is HIGH across build, buy, and extend — grounding data must be curated no matter who writes the model. Infrastructure and development vary (H/L/M), and expertise is H/L/M; data is the inescapable driver.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. A company wants Copilot to adopt its internal business logic, has a base model that works well, and wants balanced cost with faster time-to-value than building. Which path?</p>
+  <button class="opt" data-key="a">Build</button>
+  <button class="opt" data-key="b">Extend</button>
+  <button class="opt" data-key="c">Buy</button>
+  <button class="opt" data-key="d">Rebuild</button>
+  <p class="why">That is the extend profile word for word: the platform should adopt internal logic via grounding, connectors, and plugins — balanced cost, faster than build, more flexible than buy. Build fits differentiation and full-control needs; buy fits standardization and low AI maturity.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. A team wants 20% of traffic to try a new model while the rest keeps the current one. Which routing rule type?</p>
+  <button class="opt" data-key="a">Static</button>
+  <button class="opt" data-key="b">Fallback</button>
+  <button class="opt" data-key="c">Weighted</button>
+  <button class="opt" data-key="d">Version-based</button>
+  <p class="why">Splitting traffic by percentage across models is the weighted rule's job — A/B tests and gradual rollouts. Static hard-maps attributes to models; fallback reacts to failures; version-based steers by model version for stable-vs-experimental cohorts.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Model Router delivers cost optimization primarily by:</p>
+  <button class="opt" data-key="a">Sending simple tasks to SLMs and reserving LLMs for when needed</button>
+  <button class="opt" data-key="b">Caching all responses to avoid repeated inference</button>
+  <button class="opt" data-key="c">Discounting token prices across the model catalog</button>
+  <button class="opt" data-key="d">Batching all requests into nightly processing windows</button>
+  <p class="why">The unified endpoint routes by task type, capabilities, cost, and latency — the cost win is the SLM-for-simple-tasks pattern. Caching, discounts, and batching are not model-router mechanics.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. Which ROI category does "fewer compliance violations per quarter" belong to?</p>
+  <button class="opt" data-key="a">Productivity gains</button>
+  <button class="opt" data-key="b">Cost savings</button>
+  <button class="opt" data-key="c">Revenue impact</button>
+  <button class="opt" data-key="d">Risk reduction</button>
+  <p class="why">Compliance violations avoided are risk reduction — alongside error reduction. Productivity is time saved; cost savings is labor and ticket volume; revenue impact is conversion, retention, upsell.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Build the one-slide executive ROI summary from memory: problem/scope, intervention, measured impact, financials, confidence/risks, pilot→scale decision. Then compute a full example of your own choosing — baseline, minutes saved, runs, labor rate, adoption factor, TCO across all five drivers, ROI%, payback — and check your arithmetic the way lesson 0004's worked example does.</p>
+<p><strong>B.</strong> Write a routing-rule design sketch for a three-model estate (SLM, base LLM, fine-tuned finance model): one static rule, one weighted rule, one fallback rule. Then check them against the definitions — static maps attributes, weighted splits percentages, fallback reacts to failure.</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-b · 2-c · 3-a · 4-d · 5-b · 6-c · 7-a · 8-d — one point each; 7+ is ready for module 5.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 4 · Lesson: <a href="../lessons/0004-roi-tco-model-router.html">lesson 0004</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-03.html">module 3</a> · Next: <a href="quiz-05.html">module 5</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

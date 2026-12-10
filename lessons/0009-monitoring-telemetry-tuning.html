@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 0009 — Monitoring, analyzing, and tuning agents</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Monitoring, analyzing, and tuning agents</h1>
+<p class="subtitle">The Deploy domain opens: pillars, the improvement loop, the monitoring stack, and the signal→cause→lever map</p>
+
+<p>Lesson 9 of your AB-100 course — first of the <strong>Deploy domain, which is worth 40–45% of the exam</strong>. More than one question in three comes from the material starting here. The reframe from the Design domain: an architect doesn't read dashboards, an architect <em>designs the feedback system</em> — which signals exist, which tool surfaces them, who owns the response, and how the loop closes back into tuning. Lesson 1's ladder told you where to build; this lesson tells you how you'll know it worked. [<a href="https://learn.microsoft.com/en-us/training/modules/analyze-monitor-tune-ai-powered-business-solutions/">source</a>]</p>
+
+<div class="recall">
+<span class="boxlabel">Recall so far</span>
+<p>Don't scroll back to earlier lessons. Answer each from memory, then open the reveal.</p>
+<p><strong>1.</strong> (Lesson 8) Name the four D365 Customer Service autonomous agents and the hub that supervises them.</p>
+<details><summary>Reveal</summary>
+<p>Customer Intent Agent (intent discovery from cases/conversations), Case Management Agent (case lifecycle automation), Customer Knowledge Management Agent (article authoring/maintenance), Quality Evaluation Agent (conversation quality scoring) — supervised through the <strong>Agent hub</strong>. Those agents' telemetry is what this lesson monitors.</p>
+</details>
+<p><strong>2.</strong> (Lesson 7) Recite the four Copilot Studio extensibility layers in order.</p>
+<details><summary>Reveal</summary>
+<p>Instruction-level → skill/capability → integration → pro-code (VS Code), in increasing power and cost. The tuning levers in this lesson deliberately climb the same ladder: instructions first, knowledge and skills next, integrations last.</p>
+</details>
+<p><strong>3.</strong> (Lesson 4) In the ROI model, what made a benefit bankable rather than claimed?</p>
+<details><summary>Reveal</summary>
+<p>Own telemetry: usage-anchored savings measured on your tenant, with field research treated as directional only. Monitoring is where those ROI numbers get produced — one more reason this domain is the exam's heaviest.</p>
+</details>
+</div>
+
+<h2>The four pillars and the loop</h2>
+
+<p>The module names four pillars of continuous optimization: <strong>Monitor, Analyze, Communicate, Improve</strong>. "Correction" is not a pillar — remediation lives inside Improve. And the pillars hang on a loop you should be able to draw from memory:</p>
+
+<p><strong>Plan → Pilot delivery → Insights gathering → Impact evaluation → (loop back to) Plan</strong></p>
+
+<p>Insights gathering is the telemetry and feedback collection this lesson designs; impact evaluation is the honest before/after read. Two process commitments make the loop real: <strong>psychological safety</strong> (users must be able to report issues without fear — open feedback culture is how you get useful telemetry from people, not just logs) and <strong>cohort-based rollout</strong> (wave by wave, e.g., ~100 users per month, so impact stays measurable per group). [<a href="https://learn.microsoft.com/en-us/training/modules/analyze-monitor-tune-ai-powered-business-solutions/">source</a>]</p>
+
+<h2>What to measure: agent effectiveness</h2>
+
+<p>Uptime is table stakes; the module's effectiveness measurements are the ones that prove business value:</p>
+
+<table>
+  <tr><th>Measurement</th><th>What it answers</th><th>Notes</th></tr>
+  <tr><td><strong>Business outcomes</strong></td><td>Revenue generated, cost contained</td><td>Tied to systems of record, not vibes</td></tr>
+  <tr><td><strong>Adoption</strong></td><td>Who actually uses the agent, how often</td><td>Weekly active share of the target cohort (lesson 8's ≥30%)</td></tr>
+  <tr><td><strong>User satisfaction</strong></td><td>Do users trust the output</td><td>Surveys, ratings, sentiment in comments</td></tr>
+  <tr><td><strong>Containment rate</strong></td><td>Share of conversations the agent completes <em>without</em> escalation to a human, guardrail violations, or unhandled errors</td><td>The core agentic-support KPI; rises as skills absorb intents</td></tr>
+</table>
+
+<p>Insight management runs as its own micro-loop: <strong>incident → triage → response → conclusion</strong>. And full-stack telemetry means capturing both sides of the story: the <strong>business data</strong> the agent's actions write into systems of record, and the <strong>operational data</strong> the agent platforms emit.</p>
+
+<h2>The Copilot Studio Monitor page — the exam's favorite surface</h2>
+
+<p>Copilot Studio gives every agent a <strong>Monitor</strong> page: an AI-generated summary of insights, engagement metrics, conversation outcomes, satisfaction, and topic-level analytics. The boundary facts are exam-ready: [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview">source</a>]</p>
+
+<table>
+  <tr><th>Fact</th><th>Value</th></tr>
+  <tr><td>Monitor data retention</td><td>Up to <strong>360 days</strong></td></tr>
+  <tr><td>Session details &amp; transcripts</td><td>Last <strong>28 days</strong> (transcripts downloadable for ~29 days, via Dataverse/Power Apps or the Copilot Studio app — not in Teams)</td></tr>
+  <tr><td>Conversation timeout</td><td><strong>30 minutes</strong> of inactivity (3 minutes after End Conversation on telephony)</td></tr>
+  <tr><td>Session (classic mode)</td><td>Tied to the last custom topic triggered — or last system topic if none</td></tr>
+  <tr><td>Session outcomes</td><td><strong>Resolved / Escalated / Abandoned</strong>; hybrid view when both conversational and event-triggered sessions exist</td></tr>
+  <tr><td>Autonomous agents</td><td>Session tracks from trigger payload through the agent's actions; failed triggers never start a session</td></tr>
+  <tr><td>Active users (DAU/MAU)</td><td>Requires the agent to <strong>require authentication</strong></td></tr>
+  <tr><td>Topic-level analytics</td><td>Classic-mode topics only — generative-orchestration agents use <strong>conversation outcomes + themes</strong> instead</td></tr>
+  <tr><td>Test canvas</td><td>Test-panel sessions are <strong>excluded</strong> from analytics</td></tr>
+  <tr><td>Sharing</td><td><strong>Analytics Viewer</strong> role (individuals only, not groups); <strong>Bot Transcript Viewer</strong> adds transcript access</td></tr>
+</table>
+
+<h2>The monitoring stack — which tool answers which question</h2>
+
+<p>The exam hands you a signal and asks where it lives. Map the stack:</p>
+
+<table>
+  <tr><th>Layer</th><th>Tool</th><th>You watch</th></tr>
+  <tr><td>Conversation quality</td><td>Copilot Studio Monitor / conversation transcripts</td><td>Outcomes (resolved/escalated/abandoned), satisfaction, topic triggers, guardrail events</td></tr>
+  <tr><td>M365 usage &amp; adoption</td><td>Microsoft 365 admin analytics; Copilot &amp; agent analytics dashboards</td><td>Usage volume, adoption/engagement, low-usage departments, invocation frequency, task completion</td></tr>
+  <tr><td>Power Platform health</td><td>Power Platform admin center (PPAC)</td><td>Environment health, connector usage/limits, flow telemetry, DLP impact</td></tr>
+  <tr><td>Model &amp; agent internals</td><td>Foundry observability / centralized platforms</td><td>Multisystem logs, event traces, cross-environment dashboards, model execution insights, token usage</td></tr>
+  <tr><td>Component/IT health</td><td>Azure Monitor (Log Analytics, KQL)</td><td>Telemetry, dashboards, alert rules; agent workflows, connector failures, outages, quotas</td></tr>
+  <tr><td>Business reporting</td><td>Power BI custom dashboards</td><td>KPIs, usage heatmaps, drift visualization, compliance trends — the sponsor-facing view</td></tr>
+</table>
+
+<p>Process wrapping the stack: a monitoring operating model (roles, incident response, standardized metric definitions and baselines, review cadence, change management, documented expected behaviors); guardrails with <strong>threshold alerts</strong> (latency, exception volume, unusual activity, tool failures, prompt spikes); regular quality evaluations (HITL spot checks, scenario evals, low-confidence review, compliance validation); and continuous improvement feeding failure patterns into training needs, prompt improvements, and workflow/model retraining.</p>
+
+<h2>Backlog and feedback analysis</h2>
+
+<p>The backlog contains enhancement requests, feature gaps, recurrent failure modes, user friction, operational risks, and governance misalignment. Feedback arrives through conversation transcripts, usage analytics, support tickets, surveys, in-app ratings, and observability dashboards. The framework: <strong>categorize by domain → prioritize by impact/effort → read the feedback signals</strong> (volume, severity, transcript sentiment, missed expectations, suggestions). Six categories: [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/kit-agent-inventory">source</a>]</p>
+
+<ul>
+  <li><strong>Accuracy &amp; reasoning</strong> — wrong answers, bad logic</li>
+  <li><strong>Knowledge</strong> — outdated content, insufficient grounding</li>
+  <li><strong>Performance</strong> — latency, timeouts</li>
+  <li><strong>UX</strong> — confusing prompts and flows</li>
+  <li><strong>Integration</strong> — API failures, connector limits, data access</li>
+  <li><strong>Governance &amp; compliance</strong> — guardrail triggers, DLP conflicts, restricted actions</li>
+</ul>
+
+<p><strong>Transcript analysis</strong> is the core skill: identify the user goal → review the system's interpretation → compare output to expected → mark friction points → propose knowledge/behavior/workflow improvements. Extract failure paths, map them to root causes, identify training or knowledge updates, recommend guardrail or action adjustments, and land it all in an agent improvement plan. Then close the loop: consolidate backlog + feedback → align to strategy → measurable outcomes → improvement releases → validate post-release → watch for drift/regression — and communicate themes, plans, and risks to stakeholders.</p>
+
+<h2>Signal → cause → lever</h2>
+
+<p>Here is the exam's favorite table, merged from the module's issue maps. Read a symptom, name the most likely cause, pick the lever:</p>
+
+<table>
+  <tr><th>Signal</th><th>Most likely cause</th><th>Tuning lever</th></tr>
+  <tr><td>Incorrect responses</td><td>Missing/outdated knowledge</td><td>Update grounding content, restructure sources</td></tr>
+  <tr><td>Slow responses</td><td>Heavy workflows, dependency latency</td><td>Optimize orchestration steps, cache, trim payloads</td></tr>
+  <tr><td>Action failures</td><td>Connector/API constraints, permissions</td><td>Fix connector config, permissions, throttling</td></tr>
+  <tr><td>High abandonment</td><td>Confusing steps, unclear prompts</td><td>UX and prompt clarity, clarifying questions, fallback</td></tr>
+  <tr><td>Guardrail violations</td><td>Policy mismatch</td><td>Adjust DLP, labels, allowed actions</td></tr>
+  <tr><td>Unexpected behavior</td><td>Model logic / instructions</td><td>Refine instructions, add behavioral guardrails</td></tr>
+  <tr><td>Frequent restarts</td><td>Integration instability</td><td>Fix API/connector settings, add retries</td></tr>
+</table>
+
+<div class="recall">
+<span class="boxlabel">Recall before you continue</span>
+Close your scroll position. From memory: <strong>(1)</strong> the four pillars and the loop order; <strong>(2)</strong> the definition of containment rate; <strong>(3)</strong> three rows of the signal→cause→lever table. This table is pure Deploy-domain exam currency.
+</div>
+
+<h2>Generative-AI telemetry: drift, tokens, reliability</h2>
+
+<p>Generative workloads add three monitoring concerns. <strong>Model drift</strong> — shifting response patterns, declining accuracy, more off-topic outputs — is detected by comparing current outputs against baselines on a schedule. <strong>Token consumption</strong> is watched as a cost-performance ratio and prompt-efficiency signal: verbose outputs and bloated prompts burn budget invisibly. <strong>Reliability</strong> covers latency spikes, model-selection effectiveness, and external-dependency errors. [<a href="https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/monitor-applications">source</a>]</p>
+
+<p>The diagnostic workflow: <strong>monitor key metrics against a baseline → identify anomalies → correlate signals → determine root cause (model, integration, or prompt) → apply targeted tuning → validate improvements against before/after telemetry</strong>. The KPI set to report: responsiveness (median response time), accuracy and relevance, reliability (low failure rate), cost-effectiveness (token usage + model selection), and user outcome completion. One pattern from the field worth remembering: where possible, let agents help with the observability itself — cost-attribution agents can bill each agent's consumption back to its owning business unit, which turns telemetry into accountability.</p>
+
+<h2>Check yourself</h2>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">1. A chat agent's sessions show rising Escalated outcomes while deflection claims stay high. Which measurement contradicts the claim?</p>
+  <button class="opt" data-key="a">Adoption rate among licensed users</button>
+  <button class="opt" data-key="b">Average session duration in minutes</button>
+  <button class="opt" data-key="c">Containment rate across conversations</button>
+  <button class="opt" data-key="d">Token consumption per resolved case</button>
+  <p class="why">Containment rate counts conversations completed without escalation, guardrail violations, or unhandled errors — rising Escalated outcomes directly suppress it, no matter what deflection marketing says. Duration and tokens describe cost, adoption describes reach; none contradicts an escalation claim.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. A product manager needs per-topic resolution trends and satisfaction for a classic-mode agent. Where?</p>
+  <button class="opt" data-key="a">Power Platform admin center, environment health</button>
+  <button class="opt" data-key="b">Copilot Studio Monitor, topic-level analytics</button>
+  <button class="opt" data-key="c">Azure Monitor, Log Analytics queries</button>
+  <button class="opt" data-key="d">Microsoft 365 admin center, adoption reports</button>
+  <p class="why">Topic-level Monitor analytics — triggers, outcome trends, satisfaction scores per topic — live on the agent's Monitor page in Copilot Studio for classic-mode topics. PPAC watches environments and connectors; Azure Monitor watches components; M365 admin watches tenant-wide usage, not one agent's topics.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">3. Support wants transcript analysis without polluting production analytics. How do test-canvas sessions behave?</p>
+  <button class="opt" data-key="a">Excluded from Monitor analytics entirely</button>
+  <button class="opt" data-key="b">Counted as Unengaged session outcomes</button>
+  <button class="opt" data-key="c">Counted only when authentication is required</button>
+  <button class="opt" data-key="d">Counted after the 30-minute timeout</button>
+  <p class="why">The Monitor page explicitly does not show analytics for sessions run from the test panel. That's why test-canvas experimentation never distorts production outcome rates — and why load or scripted testing needs its own environment.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">4. A generative-orchestration service agent's answers degraded over weeks; transcripts show more off-topic responses. First diagnostic frame?</p>
+  <button class="opt" data-key="a">Connector throttling on the knowledge source</button>
+  <button class="opt" data-key="b">DAU decline in admin analytics</button>
+  <button class="opt" data-key="c">DLP policy conflicts blocking actions</button>
+  <button class="opt" data-key="d">Model drift against the baseline outputs</button>
+  <p class="why">Shifting response patterns, declining accuracy, and rising off-topic outputs are drift's textbook signature; diagnosis compares current outputs against baselines on a schedule. Connector throttling would show as errors or latency, not quality decay; DAU and DLP are different signals altogether.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. Users abandon a booking agent at the date-picker step; transcripts show repeated clarification loops. Best lever?</p>
+  <button class="opt" data-key="a">Add a fallback topic with a human handoff</button>
+  <button class="opt" data-key="b">Improve prompt clarity and step sequencing (UX)</button>
+  <button class="opt" data-key="c">Raise token budget for longer explanations</button>
+  <button class="opt" data-key="d">Update the knowledge sources with new FAQs</button>
+  <p class="why">High abandonment + confusion at a specific step maps to the UX row: clarify prompts, restructure steps, add clarifying questions. A fallback hides the problem behind handoffs; tokens and knowledge don't address a flow-design defect.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. Leadership wants sponsor-facing dashboards mixing usage heatmaps, drift visualization, and compliance trends. Which layer?</p>
+  <button class="opt" data-key="a">Copilot Studio Monitor page</button>
+  <button class="opt" data-key="b">Foundry observability dashboards</button>
+  <button class="opt" data-key="c">Custom Power BI dashboards</button>
+  <button class="opt" data-key="d">Power Platform admin center reports</button>
+  <p class="why">Custom Power BI dashboards are the stated business-reporting layer — KPIs, usage heatmaps, drift viz, compliance trends — pulling from the platforms beneath. The Monitor page is agent-scoped; Foundry is model-scoped; PPAC is environment-scoped; none mix business and compliance views for sponsors.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Which backlog category fits: "agent keeps citing a deprecated refund policy that was replaced last quarter"?</p>
+  <button class="opt" data-key="a">Knowledge — outdated content</button>
+  <button class="opt" data-key="b">Governance — DLP conflict</button>
+  <button class="opt" data-key="c">Integration — connector limit</button>
+  <button class="opt" data-key="d">Accuracy — reasoning defect</button>
+  <p class="why">Stale or superseded source content is the Knowledge category's named failure mode ("outdated content, insufficient grounding"). Reasoning is fine — the agent faithfully reports a bad source. Governance and integration describe plumbing, not content.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. After a tuning release you must prove improvement honestly. What closes the loop?</p>
+  <button class="opt" data-key="a">A stakeholder announcement of the release notes</button>
+  <button class="opt" data-key="b">A higher containment target set for next quarter</button>
+  <button class="opt" data-key="c">A review of the backlog's impact/effort matrix</button>
+  <button class="opt" data-key="d">Before/after telemetry validation against the baseline</button>
+  <p class="why">Impact evaluation compares post-release telemetry against the pre-change baseline — that's the loop's fourth stage and the honesty mechanism. Announcements, new targets, and backlog reshuffles are communication and planning acts, not validation.</p>
+</div>
+
+<h2>Apply it: triage a degrading service agent</h2>
+
+<p>Decide before opening the reveal.</p>
+
+<p><strong>A.</strong> Northwind's returns agent was excellent at launch. Eight weeks later: containment down 12 points, Escalated outcomes up, CSAT sliding, weekly active users steady. Transcripts show correct intents but answers citing superseded policy pages, plus a spike in "check my refund status" sessions timing out at the order-lookup step. Leadership asks for a one-page plan. Write it.</p>
+<details><summary>Your plan?</summary>
+<p><strong>Categorize the backlog</strong> into the six domains: the stale-policy citations are <strong>Knowledge</strong> (outdated content); the lookup timeouts are <strong>Integration/Performance</strong> (connector or API constraint). <strong>Transcript analysis:</strong> goal identification confirms intents are fine — this is not an accuracy/reasoning problem, so don't touch instructions yet. <strong>Tuning levers, in ladder order:</strong> refresh/restructure the knowledge sources (remove superseded policy pages, reindex), then fix the order-lookup dependency (connector config, throttling, timeout handling, retries). <strong>Guardrails:</strong> add threshold alerts on lookup latency and escalation-rate spikes so the next decay pages someone before CSAT moves. <strong>Close the loop:</strong> ship as an improvement release, validate with before/after telemetry against the 8-week baseline, and communicate themes and plans to stakeholders. Adoption staying steady while quality fell is the tell that this is an agent defect, not an adoption problem — resist retraining users for an engineering fix. [<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview">source</a>]</p>
+</details>
+
+<div class="ai103">
+<span class="boxlabel">AI-103 accelerator</span>
+This lesson's Foundry row is exactly AI-103's "implement monitoring" skills: traces, evaluations, token usage, and quality dashboards for generative apps — there you'll configure OpenTelemetry tracing for agents, build evaluation runs with evaluators (groundedness, relevance, safety), and wire Azure Monitor alerts. The signal→cause→lever table is the same discipline with code-first levers: prompt template changes, retrieval parameter tuning, model version swaps. Your AB-100 answers name the platform surface; your AI-103 work builds the instrumentation.
+</div>
+
+<div class="win">
+<span class="boxlabel">Today's win</span>
+You can now design an agent's feedback system: name the four pillars and the loop, place each signal in the right tool, categorize a backlog, and hand leadership a before/after-validated tuning plan.
+</div>
+
+<div class="source-box">
+<span class="boxlabel">Primary source to read</span>
+<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview">Copilot Studio Monitor overview</a> (~15 min) — the retention, outcomes, and topic-analytics facts this lesson builds on, straight from the source. For model-plane depth, add <a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models">Foundry model-deployment monitoring</a> — where metrics are automatic but resource logs require diagnostic settings.
+</div>
+
+<div class="teacher">
+Which row of the signal→cause→lever table do you distrust most — where would real tenants break the neat mapping? Push back; next lesson turns monitoring inside-out with the testing strategy that catches failures before users do.
+</div>
+
+<footer>
+AB-100 study workspace · Lesson 0009 · Prev: <a href="0008-prebuilt-agents-orchestration.html">lesson 0008</a> · Glossary: <a href="../reference/glossary.html">observability terms</a> · Quiz: <a href="../quizzes/quiz-08.html">module 8</a> · Next: lesson 0010 — managing testing
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

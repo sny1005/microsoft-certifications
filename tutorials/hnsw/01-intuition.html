@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HNSW study — Graphs, greedy search, layers</title>
+<link rel="stylesheet" href="../../assets/lesson.css">
+<link rel="stylesheet" href="assets/hnsw.css">
+</head>
+<body>
+
+<p class="personal-study"><strong>Study notes.</strong> Not official Microsoft material and not part of the AB-100 lessons. Algorithm sources are cited in the page footer.</p>
+
+<h1>Graphs, greedy search, layers</h1>
+<p class="subtitle">HNSW study — what a nearest neighbour is, and why a layered graph exists</p>
+
+<h2>Exact nearest neighbours</h2>
+<p>Exact k-nearest neighbour search compares the query with every vector and keeps the closest <code>k</code>. The work grows with <code>n</code>, the number of vectors. That is a fine plan when <code>n</code> is small. It becomes expensive when <code>n</code> is large. If documents are split into chunks, <code>n</code> is the number of vectors, not the number of documents.</p>
+
+<h2>A proximity graph</h2>
+<p>A proximity graph links each point to some nearby points. Search is then a walk along edges, not a scan of the whole set. The walk is fast when the links point toward the query. It is wrong when they do not.</p>
+
+<h2>Greedy search gets stuck</h2>
+<p>From a start node, step to the neighbour closest to the query, and stop when no neighbour is closer. That is greedy search. It is cheap, and it can stop at a <strong>local minimum</strong>: a point whose own neighbours are all farther away, even though some other point in the graph is closer to the query. The candidate list <code>ef</code> is how HNSW spends extra work to keep alternatives and reduce that risk. The next page walks a graph where <code>ef = 1</code> falls into the trap and a larger <code>ef</code> climbs out.</p>
+
+<h2>Layers</h2>
+<p>Malkov and Yashunin build a hierarchy of proximity graphs on nested subsets. A point’s maximum layer is drawn at random from an exponentially decaying distribution, so upper layers are sparse. Those long-range links are the “zoom in”. Search starts at an enter point on the top layer and descends. The paper notes the similarity to skip lists (Pugh): the same idea of long links above short links, with proximity graphs instead of linked lists. A simple level normalisation they recommend is <code>mL = 1/ln(M)</code>.</p>
+
+<svg viewBox="0 0 460 220" role="img" aria-label="Three layers. Layer 2 has only node A. Layer 1 has A, B, D, and F. Layer 0 has every node, including the true neighbour I and the local trap T." style="width:100%;height:auto;background:#fff;border:1px solid #d8d4c8">
+  <text x="16" y="28" font-family="Georgia, serif" font-size="14">Layer 2 — long range</text>
+  <circle cx="70" cy="58" r="11" fill="#fff" stroke="#1a1a1a"/>
+  <text x="86" y="62" font-family="Georgia, serif" font-size="13">A enter</text>
+  <text x="16" y="100" font-family="Georgia, serif" font-size="14">Layer 1 — zoom in</text>
+  <circle cx="70" cy="128" r="10" fill="#fff" stroke="#1a1a1a"/>
+  <circle cx="150" cy="128" r="10" fill="#fff" stroke="#1a1a1a"/>
+  <circle cx="230" cy="128" r="10" fill="#fff" stroke="#1a1a1a"/>
+  <circle cx="310" cy="128" r="10" fill="#fff" stroke="#1a1a1a"/>
+  <text x="62" y="150" font-family="Georgia, serif" font-size="12">A</text>
+  <text x="142" y="150" font-family="Georgia, serif" font-size="12">B</text>
+  <text x="222" y="150" font-family="Georgia, serif" font-size="12">D</text>
+  <text x="302" y="150" font-family="Georgia, serif" font-size="12">F</text>
+  <text x="16" y="178" font-family="Georgia, serif" font-size="14">Layer 0 — every point, short links</text>
+  <text x="16" y="202" font-family="Georgia, serif" font-size="13">A B C D E F G H I (true NN) J T (local trap)</text>
+</svg>
+<p class="legend">A static sketch of the teaching graph on the next page. Two dimensions make the walk visible; real embeddings are high-dimensional. This is a teaching sketch, not a production index.</p>
+
+<div class="recall">
+<span class="boxlabel">Recall</span>
+<p>HNSW is approximate. The quality metric in the paper is <strong>recall</strong>: the fraction of the true <code>K</code> nearest neighbours that the index returns. That is index recall. It is not “the chatbot was right.” A correct nearest vector can still be the wrong passage for the user’s question, and a retrieved passage can still be ignored by the model.</p>
+<p>HNSW is an index over vectors that already exist. It is not the embedding model. Bad retrieval can come from chunking, from the embeddings, or from the index. Those are separate levers. HNSW is also not more accurate than exact search. Exhaustive kNN is the accuracy ceiling for a given embedding space. Approximate search trades a chance of missing a true neighbour for speed when <code>n</code> is large.</p>
+</div>
+
+<h2>Check</h2>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. What is HNSW, relative to the embedding model?</p>
+  <button class="opt" data-key="a">HNSW is the model that turns text into vectors</button>
+  <button class="opt" data-key="b">HNSW is an approximate nearest-neighbour index over vectors that already exist</button>
+  <button class="opt" data-key="c">HNSW replaces lexical search</button>
+  <button class="opt" data-key="d">HNSW is Microsoft’s semantic ranker</button>
+  <p class="why">The embedding model produces the vectors. HNSW (or an exhaustive scan) searches them. Chunking, embeddings, and the index are different levers.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">2. How does HNSW compare with exhaustive kNN?</p>
+  <button class="opt" data-key="a">HNSW is more accurate, because the graph skips outliers</button>
+  <button class="opt" data-key="b">HNSW approximates exact kNN. Exhaustive search is the accuracy ceiling in that embedding space</button>
+  <button class="opt" data-key="c">They are the same algorithm with different names</button>
+  <button class="opt" data-key="d">Index recall and RAG answer quality are the same number</button>
+  <p class="why">Approximate search can miss a true neighbour. It does not beat the exhaustive result for the same vectors. Index recall is also a different question from whether the generated answer was grounded.</p>
+</div>
+
+<footer>
+<p>Further study · not AB-100 exam content · <a href="index.html">hub</a> · <a href="index.html">prev</a> · <a href="02-search.html">next</a></p>
+<div class="source-box">
+<span class="boxlabel">Primary sources</span>
+<p>Malkov and Yashunin, <a href="https://arxiv.org/abs/1603.09320">arXiv:1603.09320</a> (v4, 14 August 2018); IEEE TPAMI, DOI <a href="https://doi.org/10.1109/TPAMI.2018.2889473">10.1109/TPAMI.2018.2889473</a>. Algorithms 1–5; level <code>l = floor(−ln(uniform) × mL)</code>; recommended <code>mL = 1/ln(M)</code>. The paper’s recall is index recall. These sources do not endorse this page.</p>
+</div>
+</footer>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

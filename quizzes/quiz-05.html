@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz — Module 5: Design AI agents for business solutions</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+
+<h1>Module 5 quiz</h1>
+<p class="subtitle">Design AI agents · covers <a href="../lessons/0005-copilot-studio-orchestration-knowledge.html">lesson 0005</a> — orchestration modes, topics, knowledge, agent flows, prompt actions, generative pages &amp; agent feeds, PP WAF, and success criteria</p>
+
+<p>Ten questions. Answer from memory — no scrolling the lesson mid-quiz. Click an option to lock in your answer and see the explanation; the tally updates as you go. When you finish, open the two tasks and compare with the reveals.</p>
+
+<div id="quiz-score"></div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">1. A loan-application agent must return deterministic, regulation-approved responses to structured commands. Which orchestration mode?</p>
+  <button class="opt" data-key="a">Generative orchestration</button>
+  <button class="opt" data-key="b">Standard NLU</button>
+  <button class="opt" data-key="c">Azure CLU</button>
+  <button class="opt" data-key="d">Deep reasoning</button>
+  <p class="why">Structured commands with regulatory accuracy demand standard NLU — rules, patterns, and training datasets with high precision and low variability. CLU handles varied phrasing within bounded topics; generative orchestration is for unpredictable, unstructured input; deep reasoning is a Copilot Studio reasoning-mode toggle, not an orchestration mode.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">2. A support agent's users phrase the same request a dozen different ways within one bounded topic domain. Which mode fits?</p>
+  <button class="opt" data-key="a">Standard NLU</button>
+  <button class="opt" data-key="b">Classic trigger-phrase matching only</button>
+  <button class="opt" data-key="c">Azure CLU</button>
+  <button class="opt" data-key="d">Generative orchestration</button>
+  <p class="why">Moderate phrasing variability inside bounded topics is CLU's profile — trainable AI classification models with entity extraction and multilingual support. Standard NLU wants low variability; generative orchestration is for unstructured/unpredictable input beyond a bounded domain.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">3. In generative orchestration, what does the auto-created "Conversational boosting" system topic do?</p>
+  <button class="opt" data-key="a">Routes the conversation to a human agent on request</button>
+  <button class="opt" data-key="b">Replays the last topic when the user retries</button>
+  <button class="opt" data-key="c">Translates user input into trigger phrases</button>
+  <button class="opt" data-key="d">Produces dynamic answers from knowledge when no topic matches</button>
+  <p class="why">Conversational boosting is the generative-answers behavior inside generative orchestration: when no authored topic matches, it searches knowledge and composes a grounded answer dynamically. Escalation and disambiguation are other system topics; translation and replay aren't its function.</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">4. What does a well-designed fallback topic do?</p>
+  <button class="opt" data-key="a">Acknowledges the miss, offers alternatives, optionally escalates, captures feedback</button>
+  <button class="opt" data-key="b">Silently retries the trigger-phrase match with lower threshold</button>
+  <button class="opt" data-key="c">Ends the conversation immediately to save capacity</button>
+  <button class="opt" data-key="d">Routes every miss to a human agent by default</button>
+  <p class="why">The fallback topic acknowledges the misunderstanding, offers alternatives, optionally redirects to a human, and captures feedback — and you don't overuse it: strong intent coverage comes first. Universal human routing and silent retries are anti-patterns.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">5. Which statement about agent flows is correct?</p>
+  <button class="opt" data-key="a">They require a Power Automate premium license</button>
+  <button class="opt" data-key="b">They're native to Copilot Studio and bill from Copilot message capacity</button>
+  <button class="opt" data-key="c">They can only trigger manually, one at a time</button>
+  <button class="opt" data-key="d">They replace cloud flows for enterprise integration</button>
+  <p class="why">Agent flows are Copilot Studio-native automation — trigger plus actions, built from natural language or the visual designer — with no Power Automate license required; consumption bills from Copilot message capacity. Triggers include scheduled and system events, and enterprise integration remains cloud flows' territory.</p>
+</div>
+
+<div class="quiz-q" data-answer="c">
+  <p class="q">6. Which set lists the Prompt Coach template sections?</p>
+  <button class="opt" data-key="a">Role, Task, Audience, Tone</button>
+  <button class="opt" data-key="b">Intent, Examples, Temperature, Format</button>
+  <button class="opt" data-key="c">Goal, Context, Instructions/Rules, Examples, Output Format</button>
+  <button class="opt" data-key="d">Purpose, Data, Actions, Guardrails</button>
+  <p class="why">Prompt Coach enforces: goal, context, instructions/rules, optional examples, output format. The distractors echo adjacent vocabularies — the prompt-design framework (intent/context/instruction/examples/output/constraints) and agent-anatomy components (data, actions, guardrails).</p>
+</div>
+
+<div class="quiz-q" data-answer="a">
+  <p class="q">7. Which pillar list matches the Power Platform Well-Architected Framework?</p>
+  <button class="opt" data-key="a">Reliability, Security, Operational Excellence, Performance Efficiency, Experience Optimization</button>
+  <button class="opt" data-key="b">Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency</button>
+  <button class="opt" data-key="c">Scalability, Security, Governance, Performance, Experience</button>
+  <button class="opt" data-key="d">Reliability, Privacy, Governance, Performance, Sustainability</button>
+  <p class="why">PP WAF swaps Azure WAF's Cost Optimization for Experience Optimization — option (b) is the Azure list, the classic trap. PP's five: Reliability, Security, Operational Excellence, Performance Efficiency, Experience Optimization.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">8. A scheduled trigger fires an autonomous agent nightly at 2 a.m. to reconcile inventory. Which design facts apply?</p>
+  <button class="opt" data-key="a">Triggers need no authorization because they're system-scheduled</button>
+  <button class="opt" data-key="b">Trigger payloads never carry data into the run</button>
+  <button class="opt" data-key="c">Scheduled triggers are billed as Power Automate runs</button>
+  <button class="opt" data-key="d">Triggers must be explicitly authorized and they affect billing</button>
+  <p class="why">Event triggers — including schedules — must be explicitly authorized, their payloads carry data/instructions/context into the run, and they affect billing. Authorization applies to system triggers too, and the billing rides Copilot message capacity, not Power Automate.</p>
+</div>
+
+<div class="quiz-q" data-answer="b">
+  <p class="q">9. A maker types "create a customer overview page showing recent orders, open cases, and satisfaction score" into a model-driven app, and the page's layout, data connections, and UI are generated. Which surface produced this?</p>
+  <button class="opt" data-key="a">An agent feed embedded in the app's intelligence layer</button>
+  <button class="opt" data-key="b">A generative page in the model-driven app</button>
+  <button class="opt" data-key="c">A Copilot Studio agent flow</button>
+  <button class="opt" data-key="d">A code-first PCF control authored in Visual Studio Code</button>
+  <p class="why">Generative pages turn a plain-language description into layout, data connections, and UI structure on Dataverse data in model-driven apps. An agent feed is the app's intelligence layer (insights, next-best actions) — it monitors context rather than generating pages. Agent flows automate tasks; PCF controls are the code-first path you escalate to when generative pages can't meet precision, custom-UI, integration, performance, or compliance requirements.</p>
+</div>
+
+<div class="quiz-q" data-answer="d">
+  <p class="q">10. Which set matches the five success-criteria categories for an AI business solution?</p>
+  <button class="opt" data-key="a">Latency, throughput, cost, adoption, sentiment</button>
+  <button class="opt" data-key="b">Scope, schedule, budget, quality, risk</button>
+  <button class="opt" data-key="c">Accuracy, precision, recall, F1, drift</button>
+  <button class="opt" data-key="d">Business value, operational efficiency, user experience, quality &amp; accuracy, risk &amp; compliance</button>
+  <p class="why">Success criteria span business value (e.g., 40% processing-time cut), operational efficiency (30% fewer manual tasks), user experience (20% faster completion), quality &amp; accuracy (≥85% AI accuracy), and risk &amp; compliance (100% reviewed before deployment). Options (a) and (c) are metric vocabularies, (b) is project management — none is the exam's five-category list. Unclear success criteria are the #1 named cause of AI-solution failure.</p>
+</div>
+
+<div class="task">
+<span class="boxlabel">Take it further</span>
+<p><strong>A.</strong> Write the NLU/CLU/generative decision table from memory — for each mode: what it does best, and one scenario. Then check against lesson 0005's table: standard NLU (structured commands, regulated determinism), CLU (varied phrasing, bounded topics, multilingual), generative (unpredictable input, grounding, reasoning, multi-turn).</p>
+<p><strong>B.</strong> Draft a prompt action for "classify this case into one of five categories and return JSON" using all five Prompt Coach sections. Then stress it: what happens with an empty case description, and which section handles that?</p>
+</div>
+
+<div class="key">
+<span class="boxlabel">Answer key</span>
+<p>1-b · 2-c · 3-d · 4-a · 5-b · 6-c · 7-a · 8-d · 9-b · 10-d — one point each; 8+ is ready for module 6.</p>
+</div>
+
+<footer>
+AB-100 study workspace · Quiz module 5 · Lesson: <a href="../lessons/0005-copilot-studio-orchestration-knowledge.html">lesson 0005</a> · Glossary: <a href="../reference/glossary.html">glossary</a> · Prev: <a href="quiz-04.html">module 4</a> · Next: <a href="quiz-06.html">module 6</a>
+</footer>
+
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
